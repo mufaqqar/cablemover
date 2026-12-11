@@ -1,0 +1,335 @@
+﻿generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum ServiceCategory {
+  INTERNET
+  TV
+  HOME_PHONE
+  HOME_SECURITY
+}
+
+enum InternetTechnology {
+  FIBER
+  CABLE
+  DSL
+  FIXED_WIRELESS
+  FIVE_G_HOME
+  SATELLITE
+}
+
+enum PricingStatus {
+  VERIFIED
+  NEEDS_REVIEW
+  EXPIRED
+  UNAVAILABLE
+}
+
+enum AvailabilityLevel {
+  ZIP
+  CITY
+  STATE
+  ADDRESS_REQUIRED
+}
+
+enum AdminRole {
+  ADMIN
+  EDITOR
+}
+
+model Provider {
+  id                  String             @id @default(cuid())
+  name                String
+  slug                String             @unique
+  description         String?
+  shortDescription    String?
+  logoUrl             String?
+  officialWebsite     String?
+  supportPhone        String?
+  supportUrl          String?
+  serviceTypes        String[]           @default([])
+  internetTechnologies InternetTechnology[] @default([])
+  features            String[]           @default([])
+  pros                String[]           @default([])
+  cons                String[]           @default([])
+  isActive            Boolean            @default(true)
+  createdAt           DateTime           @default(now())
+  updatedAt           DateTime           @updatedAt
+
+  categories          ProviderCategory[]
+  plans               Plan[]
+  coverages           ProviderCoverage[]
+  affiliateLinks      AffiliateLink[]
+  priceHistories      PriceHistory[]
+  faqs                Faq[]
+
+  @@index([slug])
+  @@index([isActive])
+}
+
+model ProviderCategory {
+  id         String          @id @default(cuid())
+  providerId String
+  category   ServiceCategory
+  provider   Provider        @relation(fields: [providerId], references: [id], onDelete: Cascade)
+
+  @@unique([providerId, category])
+  @@index([category])
+}
+
+model Plan {
+  id                      String           @id @default(cuid())
+  providerId              String
+  category                ServiceCategory
+  name                    String
+  slug                    String           @unique
+  description             String?
+
+  // Internet-specific
+  downloadSpeedMbps       Int?
+  uploadSpeedMbps         Int?
+  technology              InternetTechnology?
+  dataCapGb               Int?             // null = unlimited/unspecified
+  isUnlimitedData         Boolean          @default(false)
+
+  // TV-specific
+  channelCount            Int?
+  hasSports               Boolean          @default(false)
+  hasLocalChannels        Boolean          @default(false)
+  hasPremiumChannels      Boolean          @default(false)
+  hasDvr                  Boolean          @default(false)
+  dvrStorageHours         Int?
+  simultaneousStreams     Int?
+  streamingAvailable      Boolean          @default(false)
+
+  // Phone-specific
+  hasUnlimitedCalling     Boolean          @default(false)
+  hasInternationalCalling Boolean          @default(false)
+  phoneType               String?          // "voip" | "landline" | "wireless"
+
+  // Security-specific
+  monitoringPrice         Decimal?         @db.Decimal(10,2)
+  equipmentCost           Decimal?         @db.Decimal(10,2)
+  installationCost        Decimal?         @db.Decimal(10,2)
+  hasProfessionalMonitoring Boolean        @default(false)
+  hasSelfMonitoring       Boolean          @default(false)
+  hasCameras              Boolean          @default(false)
+  hasDoorSensors          Boolean          @default(false)
+  hasMotionSensors        Boolean          @default(false)
+  hasSmartHomeIntegration Boolean          @default(false)
+  hasMobileApp            Boolean          @default(false)
+  contractMonths          Int?
+  cancellationTerms       String?
+  trialPeriodDays         Int?
+
+  // Pricing (common)
+  promotionalPrice        Decimal?         @db.Decimal(10,2)
+  regularPrice            Decimal?         @db.Decimal(10,2)
+  priceAfterPromo         Decimal?         @db.Decimal(10,2)
+  promotionDurationMonths Int?
+  equipmentFee            Decimal?         @db.Decimal(10,2)
+  equipmentFeeNote        String?
+  installationFee         Decimal?         @db.Decimal(10,2)
+  installationFeeNote     String?
+  earlyTerminationFee     Decimal?         @db.Decimal(10,2)
+  taxesAndFeesNote        String?
+  autopayDiscount         Decimal?         @db.Decimal(10,2)
+  bundleDiscountNote      String?
+  newCustomerOnly         Boolean          @default(false)
+  contractRequired        Boolean          @default(false)
+
+  // Availability / status
+  availabilityNote        String?
+  pricingStatus           PricingStatus    @default(NEEDS_REVIEW)
+  lastVerifiedAt          DateTime?
+  sourceUrl               String?
+  isActive                Boolean          @default(true)
+  sortOrder               Int              @default(0)
+  createdAt               DateTime         @default(now())
+  updatedAt               DateTime         @updatedAt
+
+  provider                Provider         @relation(fields: [providerId], references: [id], onDelete: Cascade)
+  features                PlanFeature[]
+  priceHistories          PriceHistory[]
+
+  @@index([providerId])
+  @@index([category])
+  @@index([slug])
+  @@index([pricingStatus])
+  @@index([isActive])
+}
+
+model PlanFeature {
+  id      String @id @default(cuid())
+  planId  String
+  label   String
+  value   String?
+  plan    Plan   @relation(fields: [planId], references: [id], onDelete: Cascade)
+
+  @@index([planId])
+}
+
+model State {
+  id        String   @id @default(cuid())
+  code      String   @unique // e.g. TX
+  name      String   @unique
+  slug      String   @unique
+  isActive  Boolean  @default(true)
+  cities    City[]
+  zipCodes  ZipCode[]
+  coverages ProviderCoverage[]
+
+  @@index([slug])
+}
+
+model City {
+  id        String    @id @default(cuid())
+  name      String
+  slug      String    @unique // e.g. houston-tx
+  stateId   String
+  county    String?
+  population Int?
+  isActive  Boolean   @default(true)
+  state     State     @relation(fields: [stateId], references: [id], onDelete: Cascade)
+  zipCodes  ZipCode[]
+  coverages ProviderCoverage[]
+
+  @@index([stateId])
+  @@index([slug])
+}
+
+model ZipCode {
+  id        String    @id @default(cuid())
+  code      String    @unique // 5-digit
+  cityId    String?
+  stateId   String
+  county    String?
+  latitude  Float?
+  longitude Float?
+  timezone  String?
+  population Int?
+  isActive  Boolean   @default(true)
+  city      City?     @relation(fields: [cityId], references: [id], onDelete: SetNull)
+  state     State     @relation(fields: [stateId], references: [id], onDelete: Cascade)
+  coverages ProviderCoverage[]
+
+  @@index([code])
+  @@index([stateId])
+  @@index([cityId])
+}
+
+model ProviderCoverage {
+  id         String            @id @default(cuid())
+  providerId String
+  stateId    String?
+  cityId     String?
+  zipCodeId  String?
+  level      AvailabilityLevel @default(STATE)
+  category   ServiceCategory?
+  notes      String?
+  sourceUrl  String?
+  lastVerifiedAt DateTime?
+
+  provider   Provider  @relation(fields: [providerId], references: [id], onDelete: Cascade)
+  state      State?    @relation(fields: [stateId], references: [id], onDelete: Cascade)
+  city       City?     @relation(fields: [cityId], references: [id], onDelete: Cascade)
+  zipCode    ZipCode?  @relation(fields: [zipCodeId], references: [id], onDelete: Cascade)
+
+  @@index([providerId])
+  @@index([stateId])
+  @@index([cityId])
+  @@index([zipCodeId])
+  @@index([category])
+}
+
+model AffiliateLink {
+  id               String          @id @default(cuid())
+  providerId       String
+  category         ServiceCategory?
+  label            String          @default("Check Availability")
+  affiliateUrl     String?
+  directUrl        String?
+  trackingId       String?
+  campaignId       String?
+  isActive         Boolean         @default(true)
+  createdAt        DateTime        @default(now())
+  updatedAt        DateTime        @updatedAt
+  provider         Provider        @relation(fields: [providerId], references: [id], onDelete: Cascade)
+  clicks           AffiliateClick[]
+
+  @@index([providerId])
+  @@index([category])
+}
+
+model AffiliateClick {
+  id              String        @id @default(cuid())
+  affiliateLinkId String
+  providerSlug    String?
+  category        String?
+  zipCode         String?
+  city            String?
+  state           String?
+  userAgent       String?
+  referrer        String?
+  ipHash          String?
+  createdAt       DateTime      @default(now())
+  affiliateLink   AffiliateLink @relation(fields: [affiliateLinkId], references: [id], onDelete: Cascade)
+
+  @@index([affiliateLinkId])
+  @@index([createdAt])
+  @@index([providerSlug])
+}
+
+model PriceHistory {
+  id               String        @id @default(cuid())
+  planId           String
+  providerId       String
+  promotionalPrice Decimal?      @db.Decimal(10,2)
+  regularPrice     Decimal?      @db.Decimal(10,2)
+  equipmentFee     Decimal?      @db.Decimal(10,2)
+  pricingStatus    PricingStatus
+  sourceUrl        String?
+  note             String?
+  recordedAt       DateTime      @default(now())
+  plan             Plan          @relation(fields: [planId], references: [id], onDelete: Cascade)
+  provider         Provider      @relation(fields: [providerId], references: [id], onDelete: Cascade)
+
+  @@index([planId])
+  @@index([providerId])
+  @@index([recordedAt])
+}
+
+model AdminUser {
+  id           String    @id @default(cuid())
+  email        String    @unique
+  name         String?
+  passwordHash String
+  role         AdminRole @default(ADMIN)
+  isActive     Boolean   @default(true)
+  createdAt    DateTime  @default(now())
+  updatedAt    DateTime  @updatedAt
+}
+
+model Faq {
+  id         String           @id @default(cuid())
+  providerId String?
+  category   ServiceCategory?
+  scope      String           @default("global") // global, provider, category, state, city
+  scopeRef   String?          // e.g. state slug or city slug
+  question   String
+  answer     String
+  sortOrder  Int              @default(0)
+  isActive   Boolean          @default(true)
+  createdAt  DateTime         @default(now())
+  updatedAt  DateTime         @updatedAt
+  provider   Provider?        @relation(fields: [providerId], references: [id], onDelete: SetNull)
+
+  @@index([providerId])
+  @@index([category])
+  @@index([scope])
+}
