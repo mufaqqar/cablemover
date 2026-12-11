@@ -1,0 +1,107 @@
+import { defineField, defineType } from 'sanity'
+import {
+  internetTechnologies,
+  serviceCategories,
+  slugField,
+} from '../constants'
+
+export const provider = defineType({
+  name: 'provider',
+  title: 'Provider',
+  type: 'document',
+  groups: [
+    { name: 'basics', title: 'Basics', default: true },
+    { name: 'services', title: 'Services' },
+    { name: 'marketing', title: 'Marketing' },
+    { name: 'status', title: 'Status' },
+  ],
+  fields: [
+    defineField({
+      name: 'name',
+      title: 'Name',
+      type: 'string',
+      group: 'basics',
+      validation: (rule) => rule.required(),
+    }),
+    slugField('name', 'basics'),
+    defineField({
+      name: 'shortDescription',
+      title: 'Short description',
+      type: 'text',
+      rows: 2,
+      group: 'basics',
+    }),
+    defineField({
+      name: 'description',
+      title: 'Description',
+      type: 'text',
+      rows: 5,
+      group: 'basics',
+    }),
+    defineField({
+      name: 'logoUrl',
+      title: 'Logo URL',
+      type: 'string',
+      description: 'Absolute URL or a path in /public, for example /logos/xfinity.svg.',
+      group: 'basics',
+    }),
+    defineField({ name: 'officialWebsite', title: 'Official website', type: 'url', group: 'basics' }),
+    defineField({ name: 'supportPhone', title: 'Support phone', type: 'string', group: 'basics' }),
+    defineField({ name: 'supportUrl', title: 'Support URL', type: 'url', group: 'basics' }),
+    defineField({
+      name: 'serviceTypes',
+      title: 'Service types',
+      type: 'array',
+      of: [{ type: 'string' }],
+      options: { layout: 'tags' },
+      group: 'services',
+    }),
+    defineField({
+      name: 'internetTechnologies',
+      title: 'Internet technologies',
+      type: 'array',
+      of: [{ type: 'string' }],
+      options: { list: [...internetTechnologies], layout: 'grid' },
+      group: 'services',
+    }),
+    defineField({
+      name: 'categories',
+      title: 'Categories',
+      type: 'array',
+      of: [{ type: 'string' }],
+      options: { list: [...serviceCategories], layout: 'grid' },
+      group: 'services',
+    }),
+    defineField({
+      name: 'features',
+      title: 'Features',
+      type: 'array',
+      of: [{ type: 'string' }],
+      group: 'marketing',
+    }),
+    defineField({
+      name: 'pros',
+      title: 'Pros',
+      type: 'array',
+      of: [{ type: 'string' }],
+      group: 'marketing',
+    }),
+    defineField({
+      name: 'cons',
+      title: 'Cons',
+      type: 'array',
+      of: [{ type: 'string' }],
+      group: 'marketing',
+    }),
+    defineField({
+      name: 'isActive',
+      title: 'Active',
+      type: 'boolean',
+      initialValue: true,
+      group: 'status',
+    }),
+  ],
+  preview: {
+    select: { title: 'name', subtitle: 'shortDescription' },
+  },
+})

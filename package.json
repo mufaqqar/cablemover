@@ -6,12 +6,24 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "typecheck": "tsc --noEmit",
+    "sanity": "sanity",
+    "seed": "tsx scripts/seed-sanity.ts",
+    "locations": "tsx scripts/generate-locations.ts"
   },
   "dependencies": {
+    "@sanity/client": "^8.18.0",
+    "@sanity/image-url": "^2.2.0",
+    "@sanity/vision": "^7.0.0",
+    "jose": "^6.3.1",
     "next": "16.5.1",
+    "next-sanity": "^13.5.2",
     "react": "19.3.1",
-    "react-dom": "19.3.1"
+    "react-dom": "19.3.1",
+    "sanity": "^7.0.0",
+    "styled-components": "^6.7.0",
+    "tailwind-merge": "^3.7.3"
   },
   "devDependencies": {
     "@tailwindcss/turbopack": "4.3.3",
