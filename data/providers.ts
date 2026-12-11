@@ -196,3 +196,60 @@ export const providers: ProviderSeed[] = [
       { name:'5 Gig', slug:'google-fiber-5-gig', category:'INTERNET', downloadSpeedMbps:5000, uploadSpeedMbps:5000, technology:'FIBER', isUnlimitedData:true, promotionalPrice:125, regularPrice:125, equipmentFee:0, contractRequired:false, pricingStatus:'NEEDS_REVIEW', lastVerifiedAt:null, sourceUrl:'https://fiber.google.com/speed/', availabilityNote:'Only available in select cities/buildings.' },
     ]
   },
+  {
+    name: 'Quantum Fiber', slug: 'quantum-fiber', shortDescription: 'Fiber internet from Lumen in select markets.',
+    description: 'Quantum Fiber (Lumen Technologies) offers fiber internet with no annual contracts and simple pricing in select areas.',
+    logoUrl: '/logos/quantum-fiber.svg', officialWebsite: 'https://www.quantumfiber.com', supportPhone: '1-833-250-6306',
+    serviceTypes: ['Internet'], internetTechnologies: ['FIBER'], categories: ['INTERNET'],
+    features: ['No annual contract','Unlimited data','Symmetrical speeds on fiber'], pros: ['Simple pricing','No annual contract'], cons: ['Limited availability','Mostly fiber-only footprint'],
+    coverageStates: ['AZ','CO','FL','IA','ID','MN','NE','NM','NV','OR','UT','WA','WY'],
+    plans: [
+      { name:'Quantum Fiber 500', slug:'quantum-fiber-500', category:'INTERNET', downloadSpeedMbps:500, uploadSpeedMbps:500, technology:'FIBER', isUnlimitedData:true, promotionalPrice:50, regularPrice:null, equipmentFee:0, contractRequired:false, pricingStatus:'NEEDS_REVIEW', lastVerifiedAt:null, sourceUrl:'https://www.quantumfiber.com/internet-plans.html', availabilityNote:'Address-specific fiber availability.' },
+      { name:'Quantum Fiber 940', slug:'quantum-fiber-940', category:'INTERNET', downloadSpeedMbps:940, uploadSpeedMbps:940, technology:'FIBER', isUnlimitedData:true, promotionalPrice:75, regularPrice:null, equipmentFee:0, contractRequired:false, pricingStatus:'NEEDS_REVIEW', lastVerifiedAt:null, sourceUrl:'https://www.quantumfiber.com/internet-plans.html', availabilityNote:'Address-specific fiber availability.' }
+    ]
+  },
+  {
+    name: 'CenturyLink', slug: 'centurylink', shortDescription: 'DSL and fiber internet service in select areas (Lumen).',
+    description: 'CenturyLink offers internet service in many areas, including fiber in select locations and DSL elsewhere. Branding is transitioning in some areas to Quantum Fiber.',
+    logoUrl: '/logos/centurylink.svg', officialWebsite: 'https://www.centurylink.com', supportPhone: '1-800-244-1111',
+    serviceTypes: ['Internet'], internetTechnologies: ['DSL','FIBER'], categories: ['INTERNET'],
+    features: ['Wide legacy footprint','Unlimited data on select plans'], pros: ['Available in rural/legacy areas'], cons: ['DSL speeds can be limited','Fiber not widely available'],
+    coverageStates: ['AZ','CO','FL','IA','ID','MN','MT','ND','NE','NM','NV','OR','SD','UT','WA','WY'],
+    plans: [
+      { name:'Simply Unlimited Internet', slug:'centurylink-simply-unlimited', category:'INTERNET', downloadSpeedMbps:100, uploadSpeedMbps:10, technology:'DSL', isUnlimitedData:true, promotionalPrice:50, regularPrice:50, equipmentFee:15, contractRequired:false, pricingStatus:'NEEDS_REVIEW', lastVerifiedAt:null, sourceUrl:'https://www.centurylink.com/home/internet/', availabilityNote:'Speeds depend on location; DSL speeds vary.' }
+    ]
+  },
+  {
+    name: 'Starlink', slug: 'starlink', shortDescription: 'Low-earth-orbit satellite internet available across most of the US.',
+    description: 'Starlink provides satellite internet using a low-earth-orbit constellation, offering broadband service in areas underserved by wired providers.',
+    logoUrl: '/logos/starlink.svg', officialWebsite: 'https://www.starlink.com', supportPhone: null,
+    serviceTypes: ['Internet'], internetTechnologies: ['SATELLITE'], categories: ['INTERNET'],
+    features: ['Broad rural availability','No annual contract','Self-install kit'], pros: ['Available in many rural locations','Much lower latency than legacy satellite'], cons: ['Higher monthly cost than some wired options','Equipment purchase required','Speeds can vary'],
+    coverageStates: ['AL','AK','AZ','AR','CA','CO','CT','DE','DC','FL','GA','HI','ID','IL','IN','IA','KS','KY','LA','ME','MD','MA','MI','MN','MS','MO','MT','NE','NV','NH','NJ','NM','NY','NC','ND','OH','OK','OR','PA','RI','SC','SD','TN','TX','UT','VT','VA','WA','WV','WI','WY'],
+    plans: [
+      { name:'Starlink Residential', slug:'starlink-residential', category:'INTERNET', downloadSpeedMbps:150, uploadSpeedMbps:20, technology:'SATELLITE', isUnlimitedData:true, promotionalPrice:120, regularPrice:120, equipmentFee:null, equipmentFeeNote:'Starlink kit purchase required (price varies)', installationFee:0, contractRequired:false, pricingStatus:'NEEDS_REVIEW', lastVerifiedAt:null, sourceUrl:'https://www.starlink.com/residential', availabilityNote:'Service capacity varies by area; confirm on Starlink.com.' }
+    ]
+  },
+  {
+    name: 'Viasat', slug: 'viasat', shortDescription: 'Satellite internet for rural and underserved areas.',
+    description: 'Viasat offers satellite internet service across the continental US, often used where wired broadband is unavailable.',
+    logoUrl: '/logos/viasat.svg', officialWebsite: 'https://www.viasat.com', supportPhone: '1-855-463-9333',
+    serviceTypes: ['Internet'], internetTechnologies: ['SATELLITE'], categories: ['INTERNET'],
+    features: ['Wide rural coverage','No hard data cutoff on some plans'], pros: ['Available in many rural areas'], cons: ['High latency','Data thresholds may slow speeds','Contracts may apply'],
+    coverageStates: ['AL','AZ','AR','CA','CO','CT','DE','DC','FL','GA','ID','IL','IN','IA','KS','KY','LA','ME','MD','MA','MI','MN','MS','MO','MT','NE','NV','NH','NJ','NM','NY','NC','ND','OH','OK','OR','PA','RI','SC','SD','TN','TX','UT','VT','VA','WA','WV','WI','WY'],
+    plans: [
+      { name:'Viasat Unleashed', slug:'viasat-unleashed', category:'INTERNET', downloadSpeedMbps:150, uploadSpeedMbps:3, technology:'SATELLITE', isUnlimitedData:true, promotionalPrice:99.99, regularPrice:null, equipmentFee:15, contractRequired:false, pricingStatus:'NEEDS_REVIEW', lastVerifiedAt:null, sourceUrl:'https://www.viasat.com/internet/', availabilityNote:'Speeds and pricing vary by location.' }
+    ]
+  },
+  {
+    name: 'Hughesnet', slug: 'hughesnet', shortDescription: 'Satellite internet available nationwide.',
+    description: 'Hughesnet provides satellite internet across the contiguous US with plans designed for rural and remote locations.',
+    logoUrl: '/logos/hughesnet.svg', officialWebsite: 'https://www.hughesnet.com', supportPhone: '1-844-737-2700',
+    serviceTypes: ['Internet'], internetTechnologies: ['SATELLITE'], categories: ['INTERNET'],
+    features: ['Nationwide satellite coverage','Bonus data zones on some plans'], pros: ['Available almost everywhere'], cons: ['High latency','Limited speeds compared to wired','Contracts common'],
+    coverageStates: ['AL','AZ','AR','CA','CO','CT','DE','DC','FL','GA','ID','IL','IN','IA','KS','KY','LA','ME','MD','MA','MI','MN','MS','MO','MT','NE','NV','NH','NJ','NM','NY','NC','ND','OH','OK','OR','PA','RI','SC','SD','TN','TX','UT','VT','VA','WA','WV','WI','WY'],
+    plans: [
+      { name:'Select', slug:'hughesnet-select', category:'INTERNET', downloadSpeedMbps:50, uploadSpeedMbps:5, technology:'SATELLITE', isUnlimitedData:false, dataCapGb:100, promotionalPrice:49.99, regularPrice:null, contractRequired:true, contractMonths:24, pricingStatus:'NEEDS_REVIEW', lastVerifiedAt:null, sourceUrl:'https://www.hughesnet.com/plans', availabilityNote:'Pricing varies by location and promotion.' },
+      { name:'Elite', slug:'hughesnet-elite', category:'INTERNET', downloadSpeedMbps:100, uploadSpeedMbps:5, technology:'SATELLITE', isUnlimitedData:false, dataCapGb:200, promotionalPrice:64.99, regularPrice:null, contractRequired:true, contractMonths:24, pricingStatus:'NEEDS_REVIEW', lastVerifiedAt:null, sourceUrl:'https://www.hughesnet.com/plans', availabilityNote:'Pricing varies by location and promotion.' }
+    ]
+  },
