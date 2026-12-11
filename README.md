@@ -48,7 +48,7 @@ Open:
 - Providers API: http://localhost:3000/api/providers
 - Locations API: http://localhost:3000/api/locations
 
-If `NEXT_PUBLIC_SANITY_PROJECT_ID` is empty, the app reads from the JSON arrays in `data/` so it still runs before Sanity is connected.
+If `NEXT_PUBLIC_SANITY_PROJECT_ID` is empty, or the configured dataset has not been seeded yet, the app reads from the JSON arrays in `data/` so it still runs before Sanity is connected.
 
 ## Seeding Sanity
 
@@ -70,7 +70,7 @@ Optional admin bootstrap: set `ADMIN_BOOTSTRAP_EMAIL` and `ADMIN_BOOTSTRAP_PASSW
 - `lib/sanity/client.ts` creates the read client.
 - `lib/sanity/queries.ts` contains GROQ queries.
 - `lib/data/providers.ts`, `lib/data/locations.ts`, and `lib/data/faqs.ts` expose cached server functions with `use cache` + `cacheLife('hours')`.
-- When no Sanity project is configured, the same functions fall back to the JSON arrays in `data/`.
+- When no Sanity project is configured, or the configured dataset is still empty, the same functions fall back to the JSON arrays in `data/`.
 
 Use these functions from Server Components, Route Handlers, or other server code:
 

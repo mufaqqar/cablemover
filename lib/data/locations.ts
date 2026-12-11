@@ -10,7 +10,10 @@ export async function getStates(): Promise<State[]> {
   cacheTag('location')
 
   if (!client) return getFallbackStates()
-  return client.fetch<State[]>(locationsQuery)
+
+  const states = await client.fetch<State[]>(locationsQuery)
+  // Keep the site usable against a project that exists but has not been seeded yet.
+  return states.length > 0 ? states : getFallbackStates()
 }
 
 export async function getStateBySlug(slug: string): Promise<State | null> {

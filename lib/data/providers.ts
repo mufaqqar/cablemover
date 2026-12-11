@@ -14,7 +14,10 @@ export async function getProviders(): Promise<Provider[]> {
   cacheTag('provider')
 
   if (!client) return getFallbackProviders()
-  return client.fetch<Provider[]>(providersQuery)
+
+  const providers = await client.fetch<Provider[]>(providersQuery)
+  // Keep the site usable against a project that exists but has not been seeded yet.
+  return providers.length > 0 ? providers : getFallbackProviders()
 }
 
 export async function getProviderBySlug(slug: string): Promise<Provider | null> {
@@ -25,7 +28,14 @@ export async function getProviderBySlug(slug: string): Promise<Provider | null> 
   if (!client) {
     return getFallbackProviders().find((provider) => provider.slug === slug) ?? null
   }
-  return client.fetch<Provider | null>(providerBySlugQuery, { slug })
+
+  const provider = await client.fetch<Provider | null>(providerBySlugQuery, { slug })
+  if (provider) return provider
+
+  // An empty dataset means the project is not seeded yet, so reuse the fallback
+  // list. If the dataset has content, a missing slug is a genuine 404.
+  const providers = await getProviders()
+  return providers.find((item) => item.slug === slug) ?? null
 }
 
 export async function getProviderSlugs(): Promise<string[]> {
@@ -34,5 +44,9 @@ export async function getProviderSlugs(): Promise<string[]> {
   cacheTag('provider')
 
   if (!client) return getFallbackProviders().map((provider) => provider.slug)
-  return client.fetch<string[]>(providerSlugsQuery)
+
+  const slugs = await client.fetch<string[]>(providerSlugsQuery)
+  if (slugs.length > 0) return slugs
+
+  return getFallbackProviders().map((provider) => provider.slug)
 }

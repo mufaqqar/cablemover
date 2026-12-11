@@ -10,5 +10,8 @@ export async function getFaqs(): Promise<Faq[]> {
   cacheTag('faq')
 
   if (!client) return getFallbackFaqs()
-  return client.fetch<Faq[]>(faqsQuery)
+
+  const faqs = await client.fetch<Faq[]>(faqsQuery)
+  // Keep the site usable against a project that exists but has not been seeded yet.
+  return faqs.length > 0 ? faqs : getFallbackFaqs()
 }
