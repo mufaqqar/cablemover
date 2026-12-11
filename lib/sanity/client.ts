@@ -1,10 +1,17 @@
+import 'server-only'
+
 import { createClient, type SanityClient } from 'next-sanity'
 import { apiVersion, dataset, isSanityConfigured, projectId } from './env'
+
+const readToken = process.env.SANITY_API_TOKEN
 
 /**
  * The shared read client. When no project id is configured the app falls back
  * to the JSON arrays in /data, so the codebase still runs before a Sanity
  * project has been connected.
+ *
+ * The read token keeps private datasets working on the server. Every consumer
+ * of this module is server-only, so the token is never shipped to the browser.
  */
 export const client: SanityClient | null = isSanityConfigured
   ? createClient({
@@ -12,6 +19,7 @@ export const client: SanityClient | null = isSanityConfigured
       dataset,
       apiVersion,
       useCdn: true,
+      ...(readToken ? { token: readToken } : {}),
     })
   : null
 

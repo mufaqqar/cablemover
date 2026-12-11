@@ -32,7 +32,7 @@ NEXT_PUBLIC_SANITY_API_VERSION="2026-03-01"
 SANITY_API_TOKEN="editor-write-token"
 ```
 
-`SANITY_API_TOKEN` is only used by server-side scripts and must never be exposed to the browser.
+`SANITY_API_TOKEN` is used by the seed script and the server-only read client. It must never be exposed to the browser. This also lets the app read a private dataset.
 
 ## Getting started
 
@@ -67,7 +67,7 @@ Optional admin bootstrap: set `ADMIN_BOOTSTRAP_EMAIL` and `ADMIN_BOOTSTRAP_PASSW
 
 ## How data is read
 
-- `lib/sanity/client.ts` creates the read client.
+- `lib/sanity/client.ts` creates the server-only read client (using `SANITY_API_TOKEN` when present, so private datasets work).
 - `lib/sanity/queries.ts` contains GROQ queries.
 - `lib/data/providers.ts`, `lib/data/locations.ts`, and `lib/data/faqs.ts` expose cached server functions with `use cache` + `cacheLife('hours')`.
 - When no Sanity project is configured, or the configured dataset is still empty, the same functions fall back to the JSON arrays in `data/`.
