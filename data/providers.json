@@ -2010,5 +2010,3096 @@
         "availabilityNote": "Pricing varies by location and promotion."
       }
     ]
+  },
+  {
+    "name": "Astound Broadband",
+    "slug": "astound-broadband",
+    "shortDescription": "Cable and fiber internet in select regional markets.",
+    "description": "Astound Broadband (powered by RCN, Grande, Wave, and enTouch) offers internet, TV, and phone in select metro areas.",
+    "logoUrl": "/logos/astound.svg",
+    "officialWebsite": "https://www.astound.com",
+    "supportPhone": "1-800-427-8686",
+    "serviceTypes": [
+      "Internet",
+      "TV",
+      "Home Phone"
+    ],
+    "internetTechnologies": [
+      "CABLE",
+      "FIBER"
+    ],
+    "categories": [
+      "INTERNET",
+      "TV",
+      "HOME_PHONE"
+    ],
+    "features": [
+      "Regional value plans",
+      "No contracts on some plans"
+    ],
+    "pros": [
+      "Competitive regional pricing",
+      "Fast speeds in some areas"
+    ],
+    "cons": [
+      "Limited footprint"
+    ],
+    "coverageStates": [
+      "CA",
+      "IL",
+      "MA",
+      "NY",
+      "OR",
+      "PA",
+      "TX",
+      "WA",
+      "DC"
+    ],
+    "plans": [
+      {
+        "name": "Internet 300",
+        "slug": "astound-internet-300",
+        "category": "INTERNET",
+        "downloadSpeedMbps": 300,
+        "uploadSpeedMbps": 20,
+        "technology": "CABLE",
+        "isUnlimitedData": true,
+        "promotionalPrice": 30,
+        "regularPrice": null,
+        "contractRequired": false,
+        "pricingStatus": "NEEDS_REVIEW",
+        "lastVerifiedAt": null,
+        "sourceUrl": "https://www.astound.com/internet/",
+        "availabilityNote": "Regional availability only."
+      },
+      {
+        "name": "Internet 1 Gig",
+        "slug": "astound-internet-1-gig",
+        "category": "INTERNET",
+        "downloadSpeedMbps": 1000,
+        "uploadSpeedMbps": 50,
+        "technology": "CABLE",
+        "isUnlimitedData": true,
+        "promotionalPrice": 60,
+        "regularPrice": null,
+        "contractRequired": false,
+        "pricingStatus": "NEEDS_REVIEW",
+        "lastVerifiedAt": null,
+        "sourceUrl": "https://www.astound.com/internet/",
+        "availabilityNote": "Regional availability only."
+      }
+    ]
+  },
+  {
+    "name": "Mediacom",
+    "slug": "mediacom",
+    "shortDescription": "Cable internet, TV, and phone in smaller cities and towns.",
+    "description": "Mediacom (Xtream) provides cable internet, TV, and phone service primarily in smaller and mid-sized markets.",
+    "logoUrl": "/logos/mediacom.svg",
+    "officialWebsite": "https://www.mediacomcable.com",
+    "supportPhone": "1-855-633-4226",
+    "serviceTypes": [
+      "Internet",
+      "TV",
+      "Home Phone"
+    ],
+    "internetTechnologies": [
+      "CABLE"
+    ],
+    "categories": [
+      "INTERNET",
+      "TV",
+      "HOME_PHONE"
+    ],
+    "features": [
+      "Xtream WiFi",
+      "Large data allowances on higher tiers"
+    ],
+    "pros": [
+      "Serves many smaller markets",
+      "Fast top speeds"
+    ],
+    "cons": [
+      "Data caps on some plans",
+      "Regional availability"
+    ],
+    "coverageStates": [
+      "AL",
+      "AZ",
+      "CA",
+      "DE",
+      "FL",
+      "GA",
+      "IL",
+      "IN",
+      "IA",
+      "KS",
+      "KY",
+      "MD",
+      "MI",
+      "MN",
+      "MS",
+      "MO",
+      "NC",
+      "OH",
+      "TN",
+      "VA",
+      "WI"
+    ],
+    "plans": [
+      {
+        "name": "Internet 300",
+        "slug": "mediacom-internet-300",
+        "category": "INTERNET",
+        "downloadSpeedMbps": 300,
+        "uploadSpeedMbps": 10,
+        "technology": "CABLE",
+        "isUnlimitedData": false,
+        "dataCapGb": 2000,
+        "promotionalPrice": 50,
+        "regularPrice": null,
+        "contractRequired": false,
+        "pricingStatus": "NEEDS_REVIEW",
+        "lastVerifiedAt": null,
+        "sourceUrl": "https://mediacomcable.com/products/internet/",
+        "availabilityNote": "Pricing varies by market."
+      },
+      {
+        "name": "Internet 1 Gig",
+        "slug": "mediacom-internet-1-gig",
+        "category": "INTERNET",
+        "downloadSpeedMbps": 1000,
+        "uploadSpeedMbps": 50,
+        "technology": "CABLE",
+        "isUnlimitedData": false,
+        "dataCapGb": 6000,
+        "promotionalPrice": 70,
+        "regularPrice": null,
+        "contractRequired": false,
+        "pricingStatus": "NEEDS_REVIEW",
+        "lastVerifiedAt": null,
+        "sourceUrl": "https://mediacomcable.com/products/internet/",
+        "availabilityNote": "Pricing varies by market."
+      }
+    ]
+  },
+  {
+    "name": "WOW!",
+    "slug": "wow",
+    "shortDescription": "Fiber and cable internet in select Midwest and Southeast markets.",
+    "description": "WOW! offers internet, TV, and phone services in select markets, with expanding fiber availability.",
+    "logoUrl": "/logos/wow.svg",
+    "officialWebsite": "https://www.wowway.com",
+    "supportPhone": "1-866-496-9669",
+    "serviceTypes": [
+      "Internet",
+      "TV",
+      "Home Phone"
+    ],
+    "internetTechnologies": [
+      "CABLE",
+      "FIBER"
+    ],
+    "categories": [
+      "INTERNET",
+      "TV",
+      "HOME_PHONE"
+    ],
+    "features": [
+      "No data caps",
+      "No contracts on some plans"
+    ],
+    "pros": [
+      "No data caps",
+      "Simple plans"
+    ],
+    "cons": [
+      "Limited footprint"
+    ],
+    "coverageStates": [
+      "AL",
+      "FL",
+      "GA",
+      "MI",
+      "SC",
+      "TN"
+    ],
+    "plans": [
+      {
+        "name": "Internet 300",
+        "slug": "wow-internet-300",
+        "category": "INTERNET",
+        "downloadSpeedMbps": 300,
+        "uploadSpeedMbps": 20,
+        "technology": "CABLE",
+        "isUnlimitedData": true,
+        "promotionalPrice": 30,
+        "regularPrice": null,
+        "contractRequired": false,
+        "pricingStatus": "NEEDS_REVIEW",
+        "lastVerifiedAt": null,
+        "sourceUrl": "https://www.wowway.com/internet",
+        "availabilityNote": "Regional availability."
+      },
+      {
+        "name": "Internet 1 Gig",
+        "slug": "wow-internet-1-gig",
+        "category": "INTERNET",
+        "downloadSpeedMbps": 1000,
+        "uploadSpeedMbps": 50,
+        "technology": "CABLE",
+        "isUnlimitedData": true,
+        "promotionalPrice": 60,
+        "regularPrice": null,
+        "contractRequired": false,
+        "pricingStatus": "NEEDS_REVIEW",
+        "lastVerifiedAt": null,
+        "sourceUrl": "https://www.wowway.com/internet",
+        "availabilityNote": "Regional availability."
+      }
+    ]
+  },
+  {
+    "name": "Ziply Fiber",
+    "slug": "ziply-fiber",
+    "shortDescription": "Fiber internet in the Northwest.",
+    "description": "Ziply Fiber provides fiber internet across the Pacific Northwest with simple plans and no annual contracts.",
+    "logoUrl": "/logos/ziply-fiber.svg",
+    "officialWebsite": "https://ziplyfiber.com",
+    "supportPhone": "1-866-699-4759",
+    "serviceTypes": [
+      "Internet"
+    ],
+    "internetTechnologies": [
+      "FIBER",
+      "DSL"
+    ],
+    "categories": [
+      "INTERNET"
+    ],
+    "features": [
+      "No annual contracts",
+      "No data caps",
+      "Symmetrical fiber"
+    ],
+    "pros": [
+      "Straightforward fiber plans",
+      "No data caps"
+    ],
+    "cons": [
+      "Limited to Northwest"
+    ],
+    "coverageStates": [
+      "WA",
+      "OR",
+      "ID",
+      "MT"
+    ],
+    "plans": [
+      {
+        "name": "Fiber 100/10",
+        "slug": "ziply-fiber-100",
+        "category": "INTERNET",
+        "downloadSpeedMbps": 100,
+        "uploadSpeedMbps": 10,
+        "technology": "FIBER",
+        "isUnlimitedData": true,
+        "promotionalPrice": 20,
+        "regularPrice": null,
+        "contractRequired": false,
+        "pricingStatus": "NEEDS_REVIEW",
+        "lastVerifiedAt": null,
+        "sourceUrl": "https://ziplyfiber.com/internet",
+        "availabilityNote": "Address-specific availability."
+      },
+      {
+        "name": "Fiber Gig",
+        "slug": "ziply-fiber-gig",
+        "category": "INTERNET",
+        "downloadSpeedMbps": 1000,
+        "uploadSpeedMbps": 1000,
+        "technology": "FIBER",
+        "isUnlimitedData": true,
+        "promotionalPrice": 60,
+        "regularPrice": null,
+        "contractRequired": false,
+        "pricingStatus": "NEEDS_REVIEW",
+        "lastVerifiedAt": null,
+        "sourceUrl": "https://ziplyfiber.com/internet",
+        "availabilityNote": "Address-specific availability."
+      }
+    ]
+  },
+  {
+    "name": "Metronet",
+    "slug": "metronet",
+    "shortDescription": "100% fiber internet in select Midwest and Southern cities.",
+    "description": "Metronet delivers 100% fiber-optic internet, TV, and phone in select communities.",
+    "logoUrl": "/logos/metronet.svg",
+    "officialWebsite": "https://www.metronet.com",
+    "supportPhone": "1-877-407-3224",
+    "serviceTypes": [
+      "Internet",
+      "TV",
+      "Home Phone"
+    ],
+    "internetTechnologies": [
+      "FIBER"
+    ],
+    "categories": [
+      "INTERNET",
+      "TV",
+      "HOME_PHONE"
+    ],
+    "features": [
+      "100% fiber",
+      "Symmetrical speeds",
+      "No data caps"
+    ],
+    "pros": [
+      "Fast symmetrical fiber",
+      "No data caps"
+    ],
+    "cons": [
+      "Limited city footprint"
+    ],
+    "coverageStates": [
+      "CO",
+      "FL",
+      "IA",
+      "IL",
+      "IN",
+      "KY",
+      "MI",
+      "MN",
+      "MO",
+      "NC",
+      "OH",
+      "TX",
+      "VA",
+      "WI"
+    ],
+    "plans": [
+      {
+        "name": "100/100",
+        "slug": "metronet-100",
+        "category": "INTERNET",
+        "downloadSpeedMbps": 100,
+        "uploadSpeedMbps": 100,
+        "technology": "FIBER",
+        "isUnlimitedData": true,
+        "promotionalPrice": 34.95,
+        "regularPrice": null,
+        "contractRequired": false,
+        "pricingStatus": "NEEDS_REVIEW",
+        "lastVerifiedAt": null,
+        "sourceUrl": "https://www.metronet.com/residential/internet",
+        "availabilityNote": "Select cities only."
+      },
+      {
+        "name": "1 Gig",
+        "slug": "metronet-1-gig",
+        "category": "INTERNET",
+        "downloadSpeedMbps": 1000,
+        "uploadSpeedMbps": 1000,
+        "technology": "FIBER",
+        "isUnlimitedData": true,
+        "promotionalPrice": 49.95,
+        "regularPrice": null,
+        "contractRequired": false,
+        "pricingStatus": "NEEDS_REVIEW",
+        "lastVerifiedAt": null,
+        "sourceUrl": "https://www.metronet.com/residential/internet",
+        "availabilityNote": "Select cities only."
+      }
+    ]
+  },
+  {
+    "name": "Kinetic by Windstream",
+    "slug": "kinetic",
+    "shortDescription": "Fiber and DSL internet from Windstream in rural and suburban areas.",
+    "description": "Kinetic by Windstream offers fiber and DSL internet service across 18 states, with a focus on rural and suburban communities.",
+    "logoUrl": "/logos/kinetic.svg",
+    "officialWebsite": "https://www.windstream.com",
+    "supportPhone": "1-866-445-8084",
+    "serviceTypes": [
+      "Internet",
+      "Home Phone"
+    ],
+    "internetTechnologies": [
+      "FIBER",
+      "DSL"
+    ],
+    "categories": [
+      "INTERNET",
+      "HOME_PHONE"
+    ],
+    "features": [
+      "No annual contract on many plans",
+      "Fiber in select areas"
+    ],
+    "pros": [
+      "Serves underserved areas",
+      "Growing fiber footprint"
+    ],
+    "cons": [
+      "DSL speeds vary",
+      "Fiber not everywhere"
+    ],
+    "coverageStates": [
+      "AL",
+      "AR",
+      "FL",
+      "GA",
+      "IA",
+      "KY",
+      "MN",
+      "MS",
+      "MO",
+      "NE",
+      "NM",
+      "NY",
+      "NC",
+      "OH",
+      "OK",
+      "PA",
+      "SC",
+      "TX"
+    ],
+    "plans": [
+      {
+        "name": "Kinetic 300",
+        "slug": "kinetic-300",
+        "category": "INTERNET",
+        "downloadSpeedMbps": 300,
+        "uploadSpeedMbps": 300,
+        "technology": "FIBER",
+        "isUnlimitedData": true,
+        "promotionalPrice": 39.99,
+        "regularPrice": null,
+        "contractRequired": false,
+        "pricingStatus": "NEEDS_REVIEW",
+        "lastVerifiedAt": null,
+        "sourceUrl": "https://www.windstream.com/internet",
+        "availabilityNote": "Fiber availability varies."
+      },
+      {
+        "name": "Kinetic 1 Gig",
+        "slug": "kinetic-1-gig",
+        "category": "INTERNET",
+        "downloadSpeedMbps": 1000,
+        "uploadSpeedMbps": 1000,
+        "technology": "FIBER",
+        "isUnlimitedData": true,
+        "promotionalPrice": 69.99,
+        "regularPrice": null,
+        "contractRequired": false,
+        "pricingStatus": "NEEDS_REVIEW",
+        "lastVerifiedAt": null,
+        "sourceUrl": "https://www.windstream.com/internet",
+        "availabilityNote": "Fiber availability varies."
+      }
+    ]
+  },
+  {
+    "name": "Altafiber",
+    "slug": "altafiber",
+    "shortDescription": "Fiber internet (formerly Cincinnati Bell) in OH/KY/IN and Hawaii.",
+    "description": "altafiber (formerly Cincinnati Bell) offers fiber internet and phone services in the Greater Cincinnati area and Hawaii (Hawaiian Telcom).",
+    "logoUrl": "/logos/altafiber.svg",
+    "officialWebsite": "https://www.altafiber.com",
+    "supportPhone": "1-513-565-2210",
+    "serviceTypes": [
+      "Internet",
+      "TV",
+      "Home Phone"
+    ],
+    "internetTechnologies": [
+      "FIBER"
+    ],
+    "categories": [
+      "INTERNET",
+      "HOME_PHONE"
+    ],
+    "features": [
+      "Symmetrical fiber",
+      "No data caps"
+    ],
+    "pros": [
+      "Strong local fiber network"
+    ],
+    "cons": [
+      "Small footprint"
+    ],
+    "coverageStates": [
+      "OH",
+      "KY",
+      "IN",
+      "HI"
+    ],
+    "plans": [
+      {
+        "name": "Fioptics 400",
+        "slug": "altafiber-400",
+        "category": "INTERNET",
+        "downloadSpeedMbps": 400,
+        "uploadSpeedMbps": 400,
+        "technology": "FIBER",
+        "isUnlimitedData": true,
+        "promotionalPrice": 39.99,
+        "regularPrice": null,
+        "contractRequired": false,
+        "pricingStatus": "NEEDS_REVIEW",
+        "lastVerifiedAt": null,
+        "sourceUrl": "https://www.altafiber.com/internet",
+        "availabilityNote": "Regional availability."
+      },
+      {
+        "name": "Fioptics 1 Gig",
+        "slug": "altafiber-1-gig",
+        "category": "INTERNET",
+        "downloadSpeedMbps": 1000,
+        "uploadSpeedMbps": 1000,
+        "technology": "FIBER",
+        "isUnlimitedData": true,
+        "promotionalPrice": 59.99,
+        "regularPrice": null,
+        "contractRequired": false,
+        "pricingStatus": "NEEDS_REVIEW",
+        "lastVerifiedAt": null,
+        "sourceUrl": "https://www.altafiber.com/internet",
+        "availabilityNote": "Regional availability."
+      }
+    ]
+  },
+  {
+    "name": "Breezeline",
+    "slug": "breezeline",
+    "shortDescription": "Cable and fiber internet in the East Coast and Midwest.",
+    "description": "Breezeline (formerly Atlantic Broadband) offers internet, TV, and phone services in select East Coast and Midwest markets.",
+    "logoUrl": "/logos/breezeline.svg",
+    "officialWebsite": "https://www.breezeline.com",
+    "supportPhone": "1-888-536-9600",
+    "serviceTypes": [
+      "Internet",
+      "TV",
+      "Home Phone"
+    ],
+    "internetTechnologies": [
+      "CABLE",
+      "FIBER"
+    ],
+    "categories": [
+      "INTERNET",
+      "TV",
+      "HOME_PHONE"
+    ],
+    "features": [
+      "No data caps on some plans",
+      "Fiber in select areas"
+    ],
+    "pros": [
+      "Competitive regional offers"
+    ],
+    "cons": [
+      "Limited footprint"
+    ],
+    "coverageStates": [
+      "CT",
+      "DE",
+      "FL",
+      "ME",
+      "MD",
+      "MA",
+      "NH",
+      "NY",
+      "OH",
+      "PA",
+      "SC",
+      "VA",
+      "WV"
+    ],
+    "plans": [
+      {
+        "name": "Fast",
+        "slug": "breezeline-fast",
+        "category": "INTERNET",
+        "downloadSpeedMbps": 200,
+        "uploadSpeedMbps": 10,
+        "technology": "CABLE",
+        "isUnlimitedData": true,
+        "promotionalPrice": 39.99,
+        "regularPrice": null,
+        "contractRequired": false,
+        "pricingStatus": "NEEDS_REVIEW",
+        "lastVerifiedAt": null,
+        "sourceUrl": "https://www.breezeline.com/internet",
+        "availabilityNote": "Regional availability."
+      },
+      {
+        "name": "Ultrafast",
+        "slug": "breezeline-ultrafast",
+        "category": "INTERNET",
+        "downloadSpeedMbps": 1000,
+        "uploadSpeedMbps": 50,
+        "technology": "CABLE",
+        "isUnlimitedData": true,
+        "promotionalPrice": 69.99,
+        "regularPrice": null,
+        "contractRequired": false,
+        "pricingStatus": "NEEDS_REVIEW",
+        "lastVerifiedAt": null,
+        "sourceUrl": "https://www.breezeline.com/internet",
+        "availabilityNote": "Regional availability."
+      }
+    ]
+  },
+  {
+    "name": "Consolidated Communications",
+    "slug": "consolidated-communications",
+    "shortDescription": "Fiber and DSL internet in rural and suburban markets.",
+    "description": "Consolidated Communications (Fidium Fiber in many areas) offers internet services across multiple states with a growing fiber network.",
+    "logoUrl": "/logos/consolidated.svg",
+    "officialWebsite": "https://www.consolidated.com",
+    "supportPhone": "1-844-968-7224",
+    "serviceTypes": [
+      "Internet",
+      "Home Phone"
+    ],
+    "internetTechnologies": [
+      "FIBER",
+      "DSL"
+    ],
+    "categories": [
+      "INTERNET",
+      "HOME_PHONE"
+    ],
+    "features": [
+      "Growing fiber network",
+      "No data caps on Fidium Fiber"
+    ],
+    "pros": [
+      "Fiber expansion in underserved areas"
+    ],
+    "cons": [
+      "Legacy DSL still common in some areas"
+    ],
+    "coverageStates": [
+      "CA",
+      "IL",
+      "ME",
+      "MN",
+      "NH",
+      "PA",
+      "TX",
+      "VT"
+    ],
+    "plans": [
+      {
+        "name": "Fidium Fiber 300",
+        "slug": "fidium-fiber-300",
+        "category": "INTERNET",
+        "downloadSpeedMbps": 300,
+        "uploadSpeedMbps": 300,
+        "technology": "FIBER",
+        "isUnlimitedData": true,
+        "promotionalPrice": 35,
+        "regularPrice": null,
+        "contractRequired": false,
+        "pricingStatus": "NEEDS_REVIEW",
+        "lastVerifiedAt": null,
+        "sourceUrl": "https://www.fidiumfiber.com/",
+        "availabilityNote": "Fiber availability varies by address."
+      },
+      {
+        "name": "Fidium Fiber 1 Gig",
+        "slug": "fidium-fiber-1-gig",
+        "category": "INTERNET",
+        "downloadSpeedMbps": 1000,
+        "uploadSpeedMbps": 1000,
+        "technology": "FIBER",
+        "isUnlimitedData": true,
+        "promotionalPrice": 55,
+        "regularPrice": null,
+        "contractRequired": false,
+        "pricingStatus": "NEEDS_REVIEW",
+        "lastVerifiedAt": null,
+        "sourceUrl": "https://www.fidiumfiber.com/",
+        "availabilityNote": "Fiber availability varies by address."
+      }
+    ]
+  },
+  {
+    "name": "Sonic",
+    "slug": "sonic",
+    "shortDescription": "Independent fiber and DSL ISP in California.",
+    "description": "Sonic is an independent California ISP known for fiber internet and privacy-friendly policies.",
+    "logoUrl": "/logos/sonic.svg",
+    "officialWebsite": "https://www.sonic.com",
+    "supportPhone": "1-888-766-4233",
+    "serviceTypes": [
+      "Internet",
+      "Home Phone"
+    ],
+    "internetTechnologies": [
+      "FIBER",
+      "DSL"
+    ],
+    "categories": [
+      "INTERNET",
+      "HOME_PHONE"
+    ],
+    "features": [
+      "Privacy-focused",
+      "Symmetrical fiber",
+      "No data caps"
+    ],
+    "pros": [
+      "Customer-friendly policies",
+      "Great fiber value"
+    ],
+    "cons": [
+      "California only"
+    ],
+    "coverageStates": [
+      "CA"
+    ],
+    "plans": [
+      {
+        "name": "Sonic Fiber 1 Gig",
+        "slug": "sonic-fiber-1-gig",
+        "category": "INTERNET",
+        "downloadSpeedMbps": 1000,
+        "uploadSpeedMbps": 1000,
+        "technology": "FIBER",
+        "isUnlimitedData": true,
+        "promotionalPrice": 49.99,
+        "regularPrice": 49.99,
+        "contractRequired": false,
+        "pricingStatus": "NEEDS_REVIEW",
+        "lastVerifiedAt": null,
+        "sourceUrl": "https://www.sonic.com/",
+        "availabilityNote": "Limited to parts of California."
+      }
+    ]
+  },
+  {
+    "name": "Lumos",
+    "slug": "lumos",
+    "shortDescription": "100% fiber internet in the Mid-Atlantic.",
+    "description": "Lumos provides 100% fiber-optic internet in parts of Virginia, North Carolina, and South Carolina.",
+    "logoUrl": "/logos/lumos.svg",
+    "officialWebsite": "https://www.lumosfiber.com",
+    "supportPhone": "1-855-346-5867",
+    "serviceTypes": [
+      "Internet"
+    ],
+    "internetTechnologies": [
+      "FIBER"
+    ],
+    "categories": [
+      "INTERNET"
+    ],
+    "features": [
+      "100% fiber",
+      "No contracts",
+      "No data caps"
+    ],
+    "pros": [
+      "Simple fiber plans"
+    ],
+    "cons": [
+      "Limited footprint"
+    ],
+    "coverageStates": [
+      "VA",
+      "NC",
+      "SC"
+    ],
+    "plans": [
+      {
+        "name": "Lumos 500",
+        "slug": "lumos-500",
+        "category": "INTERNET",
+        "downloadSpeedMbps": 500,
+        "uploadSpeedMbps": 500,
+        "technology": "FIBER",
+        "isUnlimitedData": true,
+        "promotionalPrice": 45,
+        "regularPrice": null,
+        "contractRequired": false,
+        "pricingStatus": "NEEDS_REVIEW",
+        "lastVerifiedAt": null,
+        "sourceUrl": "https://www.lumosfiber.com/",
+        "availabilityNote": "Address-specific."
+      },
+      {
+        "name": "Lumos 1 Gig",
+        "slug": "lumos-1-gig",
+        "category": "INTERNET",
+        "downloadSpeedMbps": 1000,
+        "uploadSpeedMbps": 1000,
+        "technology": "FIBER",
+        "isUnlimitedData": true,
+        "promotionalPrice": 65,
+        "regularPrice": null,
+        "contractRequired": false,
+        "pricingStatus": "NEEDS_REVIEW",
+        "lastVerifiedAt": null,
+        "sourceUrl": "https://www.lumosfiber.com/",
+        "availabilityNote": "Address-specific."
+      }
+    ]
+  },
+  {
+    "name": "GoNetspeed",
+    "slug": "gonetspeed",
+    "shortDescription": "Fiber internet in select Northeast and Midwest communities.",
+    "description": "GoNetspeed builds and offers 100% fiber internet service in select communities.",
+    "logoUrl": "/logos/gonetspeed.svg",
+    "officialWebsite": "https://gonetspeed.com",
+    "supportPhone": "1-855-891-7291",
+    "serviceTypes": [
+      "Internet"
+    ],
+    "internetTechnologies": [
+      "FIBER"
+    ],
+    "categories": [
+      "INTERNET"
+    ],
+    "features": [
+      "Symmetrical fiber",
+      "No data caps"
+    ],
+    "pros": [
+      "Simple fiber pricing"
+    ],
+    "cons": [
+      "Limited footprint"
+    ],
+    "coverageStates": [
+      "CT",
+      "ME",
+      "MA",
+      "MO",
+      "NY",
+      "PA",
+      "VT",
+      "WV"
+    ],
+    "plans": [
+      {
+        "name": "500 Mbps",
+        "slug": "gonetspeed-500",
+        "category": "INTERNET",
+        "downloadSpeedMbps": 500,
+        "uploadSpeedMbps": 500,
+        "technology": "FIBER",
+        "isUnlimitedData": true,
+        "promotionalPrice": 50,
+        "regularPrice": null,
+        "contractRequired": false,
+        "pricingStatus": "NEEDS_REVIEW",
+        "lastVerifiedAt": null,
+        "sourceUrl": "https://gonetspeed.com/",
+        "availabilityNote": "Select communities only."
+      },
+      {
+        "name": "1 Gig",
+        "slug": "gonetspeed-1-gig",
+        "category": "INTERNET",
+        "downloadSpeedMbps": 1000,
+        "uploadSpeedMbps": 1000,
+        "technology": "FIBER",
+        "isUnlimitedData": true,
+        "promotionalPrice": 65,
+        "regularPrice": null,
+        "contractRequired": false,
+        "pricingStatus": "NEEDS_REVIEW",
+        "lastVerifiedAt": null,
+        "sourceUrl": "https://gonetspeed.com/",
+        "availabilityNote": "Select communities only."
+      }
+    ]
+  },
+  {
+    "name": "Starry Internet",
+    "slug": "starry",
+    "shortDescription": "Fixed wireless home internet in select urban areas.",
+    "description": "Starry provides fixed wireless home internet service in select apartment buildings and urban areas.",
+    "logoUrl": "/logos/starry.svg",
+    "officialWebsite": "https://starry.com",
+    "supportPhone": "1-888-231-9403",
+    "serviceTypes": [
+      "Internet"
+    ],
+    "internetTechnologies": [
+      "FIXED_WIRELESS"
+    ],
+    "categories": [
+      "INTERNET"
+    ],
+    "features": [
+      "No data caps",
+      "No contracts",
+      "Simple pricing"
+    ],
+    "pros": [
+      "Simple pricing",
+      "No long-term contract"
+    ],
+    "cons": [
+      "Very limited building-level availability"
+    ],
+    "coverageStates": [
+      "CA",
+      "CO",
+      "DC",
+      "MA",
+      "NY",
+      "OH",
+      "VA"
+    ],
+    "plans": [
+      {
+        "name": "Starry 200",
+        "slug": "starry-200",
+        "category": "INTERNET",
+        "downloadSpeedMbps": 200,
+        "uploadSpeedMbps": 100,
+        "technology": "FIXED_WIRELESS",
+        "isUnlimitedData": true,
+        "promotionalPrice": 45,
+        "regularPrice": 45,
+        "contractRequired": false,
+        "pricingStatus": "NEEDS_REVIEW",
+        "lastVerifiedAt": null,
+        "sourceUrl": "https://starry.com/",
+        "availabilityNote": "Building-level availability only."
+      }
+    ]
+  },
+  {
+    "name": "DIRECTV",
+    "slug": "directv",
+    "shortDescription": "Satellite TV and streaming TV packages with sports and premium channels.",
+    "description": "DIRECTV offers satellite TV service nationwide and also offers streaming options. Known for sports packages and broad channel lineups.",
+    "logoUrl": "/logos/directv.svg",
+    "officialWebsite": "https://www.directv.com",
+    "supportPhone": "1-800-531-5000",
+    "serviceTypes": [
+      "TV"
+    ],
+    "internetTechnologies": [],
+    "categories": [
+      "TV"
+    ],
+    "features": [
+      "Sports packages",
+      "Local channels",
+      "DVR"
+    ],
+    "pros": [
+      "Wide channel selection",
+      "Strong sports coverage",
+      "Available nationwide for satellite"
+    ],
+    "cons": [
+      "2-year agreement on some plans",
+      "Regional sports fees may apply"
+    ],
+    "coverageStates": [
+      "AL",
+      "AK",
+      "AZ",
+      "AR",
+      "CA",
+      "CO",
+      "CT",
+      "DE",
+      "DC",
+      "FL",
+      "GA",
+      "HI",
+      "ID",
+      "IL",
+      "IN",
+      "IA",
+      "KS",
+      "KY",
+      "LA",
+      "ME",
+      "MD",
+      "MA",
+      "MI",
+      "MN",
+      "MS",
+      "MO",
+      "MT",
+      "NE",
+      "NV",
+      "NH",
+      "NJ",
+      "NM",
+      "NY",
+      "NC",
+      "ND",
+      "OH",
+      "OK",
+      "OR",
+      "PA",
+      "RI",
+      "SC",
+      "SD",
+      "TN",
+      "TX",
+      "UT",
+      "VT",
+      "VA",
+      "WA",
+      "WV",
+      "WI",
+      "WY"
+    ],
+    "plans": [
+      {
+        "name": "Entertainment",
+        "slug": "directv-entertainment",
+        "category": "TV",
+        "channelCount": 75,
+        "hasSports": true,
+        "hasLocalChannels": true,
+        "hasDvr": true,
+        "streamingAvailable": true,
+        "promotionalPrice": 69.99,
+        "regularPrice": null,
+        "promotionDurationMonths": 24,
+        "contractRequired": true,
+        "contractMonths": 24,
+        "pricingStatus": "NEEDS_REVIEW",
+        "lastVerifiedAt": null,
+        "sourceUrl": "https://www.directv.com/packages/",
+        "availabilityNote": "Satellite service broadly available; pricing/fees vary."
+      },
+      {
+        "name": "Choice",
+        "slug": "directv-choice",
+        "category": "TV",
+        "channelCount": 105,
+        "hasSports": true,
+        "hasLocalChannels": true,
+        "hasDvr": true,
+        "streamingAvailable": true,
+        "promotionalPrice": 84.99,
+        "regularPrice": null,
+        "promotionDurationMonths": 24,
+        "contractRequired": true,
+        "contractMonths": 24,
+        "pricingStatus": "NEEDS_REVIEW",
+        "lastVerifiedAt": null,
+        "sourceUrl": "https://www.directv.com/packages/",
+        "availabilityNote": "Includes regional sports networks in many markets."
+      }
+    ]
+  },
+  {
+    "name": "DISH Network",
+    "slug": "dish",
+    "shortDescription": "Satellite TV nationwide with DVR and flexible packages.",
+    "description": "DISH Network offers satellite TV service across the US with a variety of channel packages and the Hopper DVR.",
+    "logoUrl": "/logos/dish.svg",
+    "officialWebsite": "https://www.dish.com",
+    "supportPhone": "1-800-333-3474",
+    "serviceTypes": [
+      "TV"
+    ],
+    "internetTechnologies": [],
+    "categories": [
+      "TV"
+    ],
+    "features": [
+      "Hopper DVR",
+      "Nationwide availability",
+      "Price guarantee options"
+    ],
+    "pros": [
+      "Available nationwide",
+      "Good DVR"
+    ],
+    "cons": [
+      "2-year agreement common",
+      "Satellite installation required"
+    ],
+    "coverageStates": [
+      "AL",
+      "AK",
+      "AZ",
+      "AR",
+      "CA",
+      "CO",
+      "CT",
+      "DE",
+      "DC",
+      "FL",
+      "GA",
+      "HI",
+      "ID",
+      "IL",
+      "IN",
+      "IA",
+      "KS",
+      "KY",
+      "LA",
+      "ME",
+      "MD",
+      "MA",
+      "MI",
+      "MN",
+      "MS",
+      "MO",
+      "MT",
+      "NE",
+      "NV",
+      "NH",
+      "NJ",
+      "NM",
+      "NY",
+      "NC",
+      "ND",
+      "OH",
+      "OK",
+      "OR",
+      "PA",
+      "RI",
+      "SC",
+      "SD",
+      "TN",
+      "TX",
+      "UT",
+      "VT",
+      "VA",
+      "WA",
+      "WV",
+      "WI",
+      "WY"
+    ],
+    "plans": [
+      {
+        "name": "America's Top 120",
+        "slug": "dish-americas-top-120",
+        "category": "TV",
+        "channelCount": 190,
+        "hasSports": true,
+        "hasLocalChannels": true,
+        "hasDvr": true,
+        "streamingAvailable": true,
+        "promotionalPrice": 84.99,
+        "regularPrice": null,
+        "contractRequired": true,
+        "contractMonths": 24,
+        "pricingStatus": "NEEDS_REVIEW",
+        "lastVerifiedAt": null,
+        "sourceUrl": "https://www.dish.com/programming/packages/",
+        "availabilityNote": "Nationwide satellite availability."
+      }
+    ]
+  },
+  {
+    "name": "YouTube TV",
+    "slug": "youtube-tv",
+    "shortDescription": "Live TV streaming service with unlimited DVR.",
+    "description": "YouTube TV is a live TV streaming service offering major broadcast and cable networks, unlimited DVR, and no annual contract.",
+    "logoUrl": "/logos/youtube-tv.svg",
+    "officialWebsite": "https://tv.youtube.com",
+    "supportPhone": null,
+    "serviceTypes": [
+      "TV"
+    ],
+    "internetTechnologies": [],
+    "categories": [
+      "TV"
+    ],
+    "features": [
+      "Unlimited DVR",
+      "No contract",
+      "Live local channels",
+      "Multiple profiles"
+    ],
+    "pros": [
+      "Unlimited DVR",
+      "Easy to use",
+      "No contract"
+    ],
+    "cons": [
+      "Requires good internet",
+      "Price has increased over time"
+    ],
+    "coverageStates": [
+      "AL",
+      "AK",
+      "AZ",
+      "AR",
+      "CA",
+      "CO",
+      "CT",
+      "DE",
+      "DC",
+      "FL",
+      "GA",
+      "HI",
+      "ID",
+      "IL",
+      "IN",
+      "IA",
+      "KS",
+      "KY",
+      "LA",
+      "ME",
+      "MD",
+      "MA",
+      "MI",
+      "MN",
+      "MS",
+      "MO",
+      "MT",
+      "NE",
+      "NV",
+      "NH",
+      "NJ",
+      "NM",
+      "NY",
+      "NC",
+      "ND",
+      "OH",
+      "OK",
+      "OR",
+      "PA",
+      "RI",
+      "SC",
+      "SD",
+      "TN",
+      "TX",
+      "UT",
+      "VT",
+      "VA",
+      "WA",
+      "WV",
+      "WI",
+      "WY"
+    ],
+    "plans": [
+      {
+        "name": "Base Plan",
+        "slug": "youtube-tv-base",
+        "category": "TV",
+        "channelCount": 100,
+        "hasSports": true,
+        "hasLocalChannels": true,
+        "hasDvr": true,
+        "dvrStorageHours": 9999,
+        "simultaneousStreams": 3,
+        "streamingAvailable": true,
+        "promotionalPrice": 72.99,
+        "regularPrice": 82.99,
+        "contractRequired": false,
+        "pricingStatus": "NEEDS_REVIEW",
+        "lastVerifiedAt": null,
+        "sourceUrl": "https://tv.youtube.com/",
+        "availabilityNote": "Streaming service; local channel availability varies by market."
+      }
+    ]
+  },
+  {
+    "name": "Hulu + Live TV",
+    "slug": "hulu-live-tv",
+    "shortDescription": "Live TV streaming bundled with Hulu, Disney+, and ESPN+.",
+    "description": "Hulu + Live TV combines live channels with the Hulu on-demand library and Disney+/ESPN+ bundle options.",
+    "logoUrl": "/logos/hulu.svg",
+    "officialWebsite": "https://www.hulu.com/live-tv",
+    "supportPhone": null,
+    "serviceTypes": [
+      "TV"
+    ],
+    "internetTechnologies": [],
+    "categories": [
+      "TV"
+    ],
+    "features": [
+      "On-demand library",
+      "Disney+ and ESPN+ bundle",
+      "Unlimited DVR"
+    ],
+    "pros": [
+      "Strong bundle value",
+      "On-demand content included"
+    ],
+    "cons": [
+      "Requires internet",
+      "Ads on on-demand content depending on plan"
+    ],
+    "coverageStates": [
+      "AL",
+      "AK",
+      "AZ",
+      "AR",
+      "CA",
+      "CO",
+      "CT",
+      "DE",
+      "DC",
+      "FL",
+      "GA",
+      "HI",
+      "ID",
+      "IL",
+      "IN",
+      "IA",
+      "KS",
+      "KY",
+      "LA",
+      "ME",
+      "MD",
+      "MA",
+      "MI",
+      "MN",
+      "MS",
+      "MO",
+      "MT",
+      "NE",
+      "NV",
+      "NH",
+      "NJ",
+      "NM",
+      "NY",
+      "NC",
+      "ND",
+      "OH",
+      "OK",
+      "OR",
+      "PA",
+      "RI",
+      "SC",
+      "SD",
+      "TN",
+      "TX",
+      "UT",
+      "VT",
+      "VA",
+      "WA",
+      "WV",
+      "WI",
+      "WY"
+    ],
+    "plans": [
+      {
+        "name": "Hulu (With Ads) + Live TV",
+        "slug": "hulu-live-ads",
+        "category": "TV",
+        "channelCount": 95,
+        "hasSports": true,
+        "hasLocalChannels": true,
+        "hasDvr": true,
+        "simultaneousStreams": 2,
+        "streamingAvailable": true,
+        "promotionalPrice": 82.99,
+        "regularPrice": 82.99,
+        "contractRequired": false,
+        "pricingStatus": "NEEDS_REVIEW",
+        "lastVerifiedAt": null,
+        "sourceUrl": "https://www.hulu.com/live-tv",
+        "availabilityNote": "Streaming service; local channel availability varies."
+      }
+    ]
+  },
+  {
+    "name": "Sling TV",
+    "slug": "sling-tv",
+    "shortDescription": "Affordable live TV streaming with flexible packages.",
+    "description": "Sling TV is a live TV streaming service with lower-cost Orange and Blue packages and add-ons.",
+    "logoUrl": "/logos/sling.svg",
+    "officialWebsite": "https://www.sling.com",
+    "supportPhone": null,
+    "serviceTypes": [
+      "TV"
+    ],
+    "internetTechnologies": [],
+    "categories": [
+      "TV"
+    ],
+    "features": [
+      "Flexible packages",
+      "No contract",
+      "Add-ons"
+    ],
+    "pros": [
+      "Lower starting price",
+      "Flexible"
+    ],
+    "cons": [
+      "Fewer local channels in some markets",
+      "DVR/streams depend on plan"
+    ],
+    "coverageStates": [
+      "AL",
+      "AK",
+      "AZ",
+      "AR",
+      "CA",
+      "CO",
+      "CT",
+      "DE",
+      "DC",
+      "FL",
+      "GA",
+      "HI",
+      "ID",
+      "IL",
+      "IN",
+      "IA",
+      "KS",
+      "KY",
+      "LA",
+      "ME",
+      "MD",
+      "MA",
+      "MI",
+      "MN",
+      "MS",
+      "MO",
+      "MT",
+      "NE",
+      "NV",
+      "NH",
+      "NJ",
+      "NM",
+      "NY",
+      "NC",
+      "ND",
+      "OH",
+      "OK",
+      "OR",
+      "PA",
+      "RI",
+      "SC",
+      "SD",
+      "TN",
+      "TX",
+      "UT",
+      "VT",
+      "VA",
+      "WA",
+      "WV",
+      "WI",
+      "WY"
+    ],
+    "plans": [
+      {
+        "name": "Orange",
+        "slug": "sling-orange",
+        "category": "TV",
+        "channelCount": 35,
+        "hasSports": true,
+        "hasLocalChannels": false,
+        "hasDvr": true,
+        "simultaneousStreams": 1,
+        "streamingAvailable": true,
+        "promotionalPrice": 45.99,
+        "regularPrice": 45.99,
+        "contractRequired": false,
+        "pricingStatus": "NEEDS_REVIEW",
+        "lastVerifiedAt": null,
+        "sourceUrl": "https://www.sling.com/service",
+        "availabilityNote": "Streaming service; channel availability varies."
+      },
+      {
+        "name": "Blue",
+        "slug": "sling-blue",
+        "category": "TV",
+        "channelCount": 43,
+        "hasSports": true,
+        "hasLocalChannels": true,
+        "hasDvr": true,
+        "simultaneousStreams": 3,
+        "streamingAvailable": true,
+        "promotionalPrice": 45.99,
+        "regularPrice": 45.99,
+        "contractRequired": false,
+        "pricingStatus": "NEEDS_REVIEW",
+        "lastVerifiedAt": null,
+        "sourceUrl": "https://www.sling.com/service",
+        "availabilityNote": "Local channels in select markets."
+      }
+    ]
+  },
+  {
+    "name": "Fubo",
+    "slug": "fubo",
+    "shortDescription": "Live TV streaming focused on sports.",
+    "description": "Fubo is a live TV streaming service with a strong focus on sports, plus news and entertainment channels.",
+    "logoUrl": "/logos/fubo.svg",
+    "officialWebsite": "https://www.fubo.tv",
+    "supportPhone": null,
+    "serviceTypes": [
+      "TV"
+    ],
+    "internetTechnologies": [],
+    "categories": [
+      "TV"
+    ],
+    "features": [
+      "Sports-focused",
+      "DVR",
+      "No contract"
+    ],
+    "pros": [
+      "Strong sports lineup"
+    ],
+    "cons": [
+      "Higher price than some streaming options"
+    ],
+    "coverageStates": [
+      "AL",
+      "AK",
+      "AZ",
+      "AR",
+      "CA",
+      "CO",
+      "CT",
+      "DE",
+      "DC",
+      "FL",
+      "GA",
+      "HI",
+      "ID",
+      "IL",
+      "IN",
+      "IA",
+      "KS",
+      "KY",
+      "LA",
+      "ME",
+      "MD",
+      "MA",
+      "MI",
+      "MN",
+      "MS",
+      "MO",
+      "MT",
+      "NE",
+      "NV",
+      "NH",
+      "NJ",
+      "NM",
+      "NY",
+      "NC",
+      "ND",
+      "OH",
+      "OK",
+      "OR",
+      "PA",
+      "RI",
+      "SC",
+      "SD",
+      "TN",
+      "TX",
+      "UT",
+      "VT",
+      "VA",
+      "WA",
+      "WV",
+      "WI",
+      "WY"
+    ],
+    "plans": [
+      {
+        "name": "Pro",
+        "slug": "fubo-pro",
+        "category": "TV",
+        "channelCount": 200,
+        "hasSports": true,
+        "hasLocalChannels": true,
+        "hasDvr": true,
+        "simultaneousStreams": 10,
+        "streamingAvailable": true,
+        "promotionalPrice": 79.99,
+        "regularPrice": 79.99,
+        "contractRequired": false,
+        "pricingStatus": "NEEDS_REVIEW",
+        "lastVerifiedAt": null,
+        "sourceUrl": "https://www.fubo.tv/",
+        "availabilityNote": "Streaming service; regional sports availability varies."
+      }
+    ]
+  },
+  {
+    "name": "Philo",
+    "slug": "philo",
+    "shortDescription": "Budget live TV streaming focused on entertainment.",
+    "description": "Philo is a low-cost live TV streaming service focused on entertainment and lifestyle channels (no major sports or local broadcast networks).",
+    "logoUrl": "/logos/philo.svg",
+    "officialWebsite": "https://www.philo.com",
+    "supportPhone": null,
+    "serviceTypes": [
+      "TV"
+    ],
+    "internetTechnologies": [],
+    "categories": [
+      "TV"
+    ],
+    "features": [
+      "Low price",
+      "Unlimited DVR",
+      "No contract"
+    ],
+    "pros": [
+      "Affordable",
+      "Unlimited DVR"
+    ],
+    "cons": [
+      "No sports or local broadcast channels"
+    ],
+    "coverageStates": [
+      "AL",
+      "AK",
+      "AZ",
+      "AR",
+      "CA",
+      "CO",
+      "CT",
+      "DE",
+      "DC",
+      "FL",
+      "GA",
+      "HI",
+      "ID",
+      "IL",
+      "IN",
+      "IA",
+      "KS",
+      "KY",
+      "LA",
+      "ME",
+      "MD",
+      "MA",
+      "MI",
+      "MN",
+      "MS",
+      "MO",
+      "MT",
+      "NE",
+      "NV",
+      "NH",
+      "NJ",
+      "NM",
+      "NY",
+      "NC",
+      "ND",
+      "OH",
+      "OK",
+      "OR",
+      "PA",
+      "RI",
+      "SC",
+      "SD",
+      "TN",
+      "TX",
+      "UT",
+      "VT",
+      "VA",
+      "WA",
+      "WV",
+      "WI",
+      "WY"
+    ],
+    "plans": [
+      {
+        "name": "Philo Core",
+        "slug": "philo-core",
+        "category": "TV",
+        "channelCount": 70,
+        "hasSports": false,
+        "hasLocalChannels": false,
+        "hasDvr": true,
+        "simultaneousStreams": 3,
+        "streamingAvailable": true,
+        "promotionalPrice": 28,
+        "regularPrice": 28,
+        "contractRequired": false,
+        "pricingStatus": "NEEDS_REVIEW",
+        "lastVerifiedAt": null,
+        "sourceUrl": "https://www.philo.com/",
+        "availabilityNote": "Streaming service; no local/sports channels."
+      }
+    ]
+  },
+  {
+    "name": "DIRECTV STREAM",
+    "slug": "directv-stream",
+    "shortDescription": "Streaming version of DIRECTV with no satellite dish.",
+    "description": "DIRECTV STREAM delivers live TV over the internet with packages similar to DIRECTV without a satellite dish.",
+    "logoUrl": "/logos/directv-stream.svg",
+    "officialWebsite": "https://www.directvstream.com",
+    "supportPhone": "1-800-531-5000",
+    "serviceTypes": [
+      "TV"
+    ],
+    "internetTechnologies": [],
+    "categories": [
+      "TV"
+    ],
+    "features": [
+      "No satellite dish",
+      "Local channels",
+      "Sports options"
+    ],
+    "pros": [
+      "No dish required",
+      "Familiar DIRECTV packages"
+    ],
+    "cons": [
+      "More expensive than some streaming options"
+    ],
+    "coverageStates": [
+      "AL",
+      "AK",
+      "AZ",
+      "AR",
+      "CA",
+      "CO",
+      "CT",
+      "DE",
+      "DC",
+      "FL",
+      "GA",
+      "HI",
+      "ID",
+      "IL",
+      "IN",
+      "IA",
+      "KS",
+      "KY",
+      "LA",
+      "ME",
+      "MD",
+      "MA",
+      "MI",
+      "MN",
+      "MS",
+      "MO",
+      "MT",
+      "NE",
+      "NV",
+      "NH",
+      "NJ",
+      "NM",
+      "NY",
+      "NC",
+      "ND",
+      "OH",
+      "OK",
+      "OR",
+      "PA",
+      "RI",
+      "SC",
+      "SD",
+      "TN",
+      "TX",
+      "UT",
+      "VT",
+      "VA",
+      "WA",
+      "WV",
+      "WI",
+      "WY"
+    ],
+    "plans": [
+      {
+        "name": "Entertainment",
+        "slug": "directv-stream-entertainment",
+        "category": "TV",
+        "channelCount": 90,
+        "hasSports": true,
+        "hasLocalChannels": true,
+        "hasDvr": true,
+        "streamingAvailable": true,
+        "promotionalPrice": 79.99,
+        "regularPrice": 86.99,
+        "contractRequired": false,
+        "pricingStatus": "NEEDS_REVIEW",
+        "lastVerifiedAt": null,
+        "sourceUrl": "https://www.directvstream.com/",
+        "availabilityNote": "Streaming service; local availability varies."
+      }
+    ]
+  },
+  {
+    "name": "Ooma",
+    "slug": "ooma",
+    "shortDescription": "VoIP home phone service with low monthly taxes/fees model.",
+    "description": "Ooma provides VoIP home phone service using your internet connection, with affordable plans and optional premier features.",
+    "logoUrl": "/logos/ooma.svg",
+    "officialWebsite": "https://www.ooma.com",
+    "supportPhone": "1-888-711-6662",
+    "serviceTypes": [
+      "Home Phone"
+    ],
+    "internetTechnologies": [],
+    "categories": [
+      "HOME_PHONE"
+    ],
+    "features": [
+      "VoIP",
+      "E911 support",
+      "Low monthly cost"
+    ],
+    "pros": [
+      "Low ongoing cost",
+      "Easy setup"
+    ],
+    "cons": [
+      "Requires internet",
+      "Equipment purchase upfront"
+    ],
+    "coverageStates": [
+      "AL",
+      "AK",
+      "AZ",
+      "AR",
+      "CA",
+      "CO",
+      "CT",
+      "DE",
+      "DC",
+      "FL",
+      "GA",
+      "HI",
+      "ID",
+      "IL",
+      "IN",
+      "IA",
+      "KS",
+      "KY",
+      "LA",
+      "ME",
+      "MD",
+      "MA",
+      "MI",
+      "MN",
+      "MS",
+      "MO",
+      "MT",
+      "NE",
+      "NV",
+      "NH",
+      "NJ",
+      "NM",
+      "NY",
+      "NC",
+      "ND",
+      "OH",
+      "OK",
+      "OR",
+      "PA",
+      "RI",
+      "SC",
+      "SD",
+      "TN",
+      "TX",
+      "UT",
+      "VT",
+      "VA",
+      "WA",
+      "WV",
+      "WI",
+      "WY"
+    ],
+    "plans": [
+      {
+        "name": "Ooma Basic",
+        "slug": "ooma-basic",
+        "category": "HOME_PHONE",
+        "hasUnlimitedCalling": true,
+        "hasInternationalCalling": false,
+        "phoneType": "voip",
+        "promotionalPrice": 0,
+        "regularPrice": 0,
+        "equipmentFee": 0,
+        "equipmentFeeNote": "Ooma Telo device purchase required; taxes/fees may apply monthly",
+        "contractRequired": false,
+        "pricingStatus": "NEEDS_REVIEW",
+        "lastVerifiedAt": null,
+        "sourceUrl": "https://www.ooma.com/home-phone-service/",
+        "availabilityNote": "Works anywhere with reliable internet; taxes/fees apply."
+      }
+    ]
+  },
+  {
+    "name": "Vonage",
+    "slug": "vonage",
+    "shortDescription": "VoIP home phone plans with international calling options.",
+    "description": "Vonage offers VoIP home phone service with unlimited domestic calling and international plan options.",
+    "logoUrl": "/logos/vonage.svg",
+    "officialWebsite": "https://www.vonage.com",
+    "supportPhone": "1-888-991-6682",
+    "serviceTypes": [
+      "Home Phone"
+    ],
+    "internetTechnologies": [],
+    "categories": [
+      "HOME_PHONE"
+    ],
+    "features": [
+      "VoIP",
+      "International calling options",
+      "Mobile app"
+    ],
+    "pros": [
+      "International options",
+      "Flexible plans"
+    ],
+    "cons": [
+      "Requires internet"
+    ],
+    "coverageStates": [
+      "AL",
+      "AK",
+      "AZ",
+      "AR",
+      "CA",
+      "CO",
+      "CT",
+      "DE",
+      "DC",
+      "FL",
+      "GA",
+      "HI",
+      "ID",
+      "IL",
+      "IN",
+      "IA",
+      "KS",
+      "KY",
+      "LA",
+      "ME",
+      "MD",
+      "MA",
+      "MI",
+      "MN",
+      "MS",
+      "MO",
+      "MT",
+      "NE",
+      "NV",
+      "NH",
+      "NJ",
+      "NM",
+      "NY",
+      "NC",
+      "ND",
+      "OH",
+      "OK",
+      "OR",
+      "PA",
+      "RI",
+      "SC",
+      "SD",
+      "TN",
+      "TX",
+      "UT",
+      "VT",
+      "VA",
+      "WA",
+      "WV",
+      "WI",
+      "WY"
+    ],
+    "plans": [
+      {
+        "name": "North America",
+        "slug": "vonage-north-america",
+        "category": "HOME_PHONE",
+        "hasUnlimitedCalling": true,
+        "hasInternationalCalling": false,
+        "phoneType": "voip",
+        "promotionalPrice": 9.99,
+        "regularPrice": null,
+        "contractRequired": false,
+        "pricingStatus": "NEEDS_REVIEW",
+        "lastVerifiedAt": null,
+        "sourceUrl": "https://www.vonage.com/personal/home-phone/",
+        "availabilityNote": "Requires internet; taxes/fees may apply."
+      }
+    ]
+  },
+  {
+    "name": "Community Phone",
+    "slug": "community-phone",
+    "shortDescription": "Home phone service that works without internet in many setups.",
+    "description": "Community Phone provides home phone service designed to work over the cellular network with a base unit, not requiring home internet.",
+    "logoUrl": "/logos/community-phone.svg",
+    "officialWebsite": "https://www.communityphone.org",
+    "supportPhone": "1-866-694-3382",
+    "serviceTypes": [
+      "Home Phone"
+    ],
+    "internetTechnologies": [],
+    "categories": [
+      "HOME_PHONE"
+    ],
+    "features": [
+      "No internet required",
+      "Unlimited calling options",
+      "Spam call blocking"
+    ],
+    "pros": [
+      "Works without internet",
+      "Simple setup"
+    ],
+    "cons": [
+      "Monthly cost higher than some VoIP options"
+    ],
+    "coverageStates": [
+      "AL",
+      "AK",
+      "AZ",
+      "AR",
+      "CA",
+      "CO",
+      "CT",
+      "DE",
+      "DC",
+      "FL",
+      "GA",
+      "HI",
+      "ID",
+      "IL",
+      "IN",
+      "IA",
+      "KS",
+      "KY",
+      "LA",
+      "ME",
+      "MD",
+      "MA",
+      "MI",
+      "MN",
+      "MS",
+      "MO",
+      "MT",
+      "NE",
+      "NV",
+      "NH",
+      "NJ",
+      "NM",
+      "NY",
+      "NC",
+      "ND",
+      "OH",
+      "OK",
+      "OR",
+      "PA",
+      "RI",
+      "SC",
+      "SD",
+      "TN",
+      "TX",
+      "UT",
+      "VT",
+      "VA",
+      "WA",
+      "WV",
+      "WI",
+      "WY"
+    ],
+    "plans": [
+      {
+        "name": "Unlimited Talk & Text",
+        "slug": "community-phone-unlimited",
+        "category": "HOME_PHONE",
+        "hasUnlimitedCalling": true,
+        "hasInternationalCalling": false,
+        "phoneType": "wireless",
+        "promotionalPrice": 39,
+        "regularPrice": 39,
+        "contractRequired": false,
+        "pricingStatus": "NEEDS_REVIEW",
+        "lastVerifiedAt": null,
+        "sourceUrl": "https://www.communityphone.org/",
+        "availabilityNote": "Cellular coverage required at location."
+      }
+    ]
+  },
+  {
+    "name": "ADT",
+    "slug": "adt",
+    "shortDescription": "Professional home security monitoring and smart home packages.",
+    "description": "ADT is a long-established home security provider offering professionally monitored systems, cameras, and smart home integrations.",
+    "logoUrl": "/logos/adt.svg",
+    "officialWebsite": "https://www.adt.com",
+    "supportPhone": "1-800-ADT-ASAP",
+    "serviceTypes": [
+      "Home Security"
+    ],
+    "internetTechnologies": [],
+    "categories": [
+      "HOME_SECURITY"
+    ],
+    "features": [
+      "24/7 professional monitoring",
+      "Smart home integration",
+      "Professional installation options"
+    ],
+    "pros": [
+      "Trusted brand",
+      "Professional monitoring"
+    ],
+    "cons": [
+      "Contracts common",
+      "Higher monthly cost than some DIY options"
+    ],
+    "coverageStates": [
+      "AL",
+      "AK",
+      "AZ",
+      "AR",
+      "CA",
+      "CO",
+      "CT",
+      "DE",
+      "DC",
+      "FL",
+      "GA",
+      "HI",
+      "ID",
+      "IL",
+      "IN",
+      "IA",
+      "KS",
+      "KY",
+      "LA",
+      "ME",
+      "MD",
+      "MA",
+      "MI",
+      "MN",
+      "MS",
+      "MO",
+      "MT",
+      "NE",
+      "NV",
+      "NH",
+      "NJ",
+      "NM",
+      "NY",
+      "NC",
+      "ND",
+      "OH",
+      "OK",
+      "OR",
+      "PA",
+      "RI",
+      "SC",
+      "SD",
+      "TN",
+      "TX",
+      "UT",
+      "VT",
+      "VA",
+      "WA",
+      "WV",
+      "WI",
+      "WY"
+    ],
+    "plans": [
+      {
+        "name": "Secure Home",
+        "slug": "adt-secure-home",
+        "category": "HOME_SECURITY",
+        "monitoringPrice": 29.99,
+        "equipmentCost": null,
+        "installationCost": null,
+        "hasProfessionalMonitoring": true,
+        "hasSelfMonitoring": false,
+        "hasCameras": false,
+        "hasDoorSensors": true,
+        "hasMotionSensors": true,
+        "hasSmartHomeIntegration": true,
+        "hasMobileApp": true,
+        "contractMonths": 36,
+        "contractRequired": true,
+        "cancellationTerms": "Early termination fees may apply.",
+        "pricingStatus": "NEEDS_REVIEW",
+        "lastVerifiedAt": null,
+        "sourceUrl": "https://www.adt.com/packages",
+        "availabilityNote": "Equipment and installation costs vary; confirm with ADT."
+      },
+      {
+        "name": "Smart Home",
+        "slug": "adt-smart-home",
+        "category": "HOME_SECURITY",
+        "monitoringPrice": 39.99,
+        "equipmentCost": null,
+        "installationCost": null,
+        "hasProfessionalMonitoring": true,
+        "hasSelfMonitoring": false,
+        "hasCameras": true,
+        "hasDoorSensors": true,
+        "hasMotionSensors": true,
+        "hasSmartHomeIntegration": true,
+        "hasMobileApp": true,
+        "contractMonths": 36,
+        "contractRequired": true,
+        "pricingStatus": "NEEDS_REVIEW",
+        "lastVerifiedAt": null,
+        "sourceUrl": "https://www.adt.com/packages",
+        "availabilityNote": "Equipment and installation costs vary."
+      }
+    ]
+  },
+  {
+    "name": "Vivint",
+    "slug": "vivint",
+    "shortDescription": "Smart home security with professional installation and monitoring.",
+    "description": "Vivint offers professionally installed smart home security systems with monitoring, cameras, and automation.",
+    "logoUrl": "/logos/vivint.svg",
+    "officialWebsite": "https://www.vivint.com",
+    "supportPhone": "1-855-822-1220",
+    "serviceTypes": [
+      "Home Security"
+    ],
+    "internetTechnologies": [],
+    "categories": [
+      "HOME_SECURITY"
+    ],
+    "features": [
+      "Smart home automation",
+      "Professional installation",
+      "Cameras"
+    ],
+    "pros": [
+      "Premium smart home experience",
+      "Professional install"
+    ],
+    "cons": [
+      "Can be expensive",
+      "Contract/financing terms vary"
+    ],
+    "coverageStates": [
+      "AL",
+      "AZ",
+      "AR",
+      "CA",
+      "CO",
+      "CT",
+      "DE",
+      "DC",
+      "FL",
+      "GA",
+      "ID",
+      "IL",
+      "IN",
+      "IA",
+      "KS",
+      "KY",
+      "LA",
+      "MD",
+      "MA",
+      "MI",
+      "MN",
+      "MS",
+      "MO",
+      "NE",
+      "NV",
+      "NH",
+      "NJ",
+      "NM",
+      "NY",
+      "NC",
+      "OH",
+      "OK",
+      "OR",
+      "PA",
+      "RI",
+      "SC",
+      "TN",
+      "TX",
+      "UT",
+      "VA",
+      "WA",
+      "WV",
+      "WI"
+    ],
+    "plans": [
+      {
+        "name": "Smart Security Monitoring",
+        "slug": "vivint-smart-security",
+        "category": "HOME_SECURITY",
+        "monitoringPrice": 29.99,
+        "equipmentCost": null,
+        "installationCost": 0,
+        "hasProfessionalMonitoring": true,
+        "hasSelfMonitoring": false,
+        "hasCameras": true,
+        "hasDoorSensors": true,
+        "hasMotionSensors": true,
+        "hasSmartHomeIntegration": true,
+        "hasMobileApp": true,
+        "contractRequired": false,
+        "pricingStatus": "NEEDS_REVIEW",
+        "lastVerifiedAt": null,
+        "sourceUrl": "https://www.vivint.com/packages",
+        "availabilityNote": "Equipment financing and terms vary."
+      }
+    ]
+  },
+  {
+    "name": "SimpliSafe",
+    "slug": "simplisafe",
+    "shortDescription": "DIY home security with optional professional monitoring.",
+    "description": "SimpliSafe offers easy DIY home security systems with optional 24/7 professional monitoring and no long-term contracts.",
+    "logoUrl": "/logos/simplisafe.svg",
+    "officialWebsite": "https://simplisafe.com",
+    "supportPhone": "1-888-957-4675",
+    "serviceTypes": [
+      "Home Security"
+    ],
+    "internetTechnologies": [],
+    "categories": [
+      "HOME_SECURITY"
+    ],
+    "features": [
+      "DIY install",
+      "No contract",
+      "Optional professional monitoring"
+    ],
+    "pros": [
+      "Easy setup",
+      "No contract required",
+      "Affordable monitoring"
+    ],
+    "cons": [
+      "Equipment cost upfront"
+    ],
+    "coverageStates": [
+      "AL",
+      "AK",
+      "AZ",
+      "AR",
+      "CA",
+      "CO",
+      "CT",
+      "DE",
+      "DC",
+      "FL",
+      "GA",
+      "HI",
+      "ID",
+      "IL",
+      "IN",
+      "IA",
+      "KS",
+      "KY",
+      "LA",
+      "ME",
+      "MD",
+      "MA",
+      "MI",
+      "MN",
+      "MS",
+      "MO",
+      "MT",
+      "NE",
+      "NV",
+      "NH",
+      "NJ",
+      "NM",
+      "NY",
+      "NC",
+      "ND",
+      "OH",
+      "OK",
+      "OR",
+      "PA",
+      "RI",
+      "SC",
+      "SD",
+      "TN",
+      "TX",
+      "UT",
+      "VT",
+      "VA",
+      "WA",
+      "WV",
+      "WI",
+      "WY"
+    ],
+    "plans": [
+      {
+        "name": "Self Monitoring",
+        "slug": "simplisafe-self-monitoring",
+        "category": "HOME_SECURITY",
+        "monitoringPrice": 0,
+        "equipmentCost": null,
+        "hasProfessionalMonitoring": false,
+        "hasSelfMonitoring": true,
+        "hasCameras": true,
+        "hasDoorSensors": true,
+        "hasMotionSensors": true,
+        "hasSmartHomeIntegration": true,
+        "hasMobileApp": true,
+        "contractRequired": false,
+        "pricingStatus": "NEEDS_REVIEW",
+        "lastVerifiedAt": null,
+        "sourceUrl": "https://simplisafe.com/plans",
+        "availabilityNote": "Equipment purchased separately."
+      },
+      {
+        "name": "Fast Protect",
+        "slug": "simplisafe-fast-protect",
+        "category": "HOME_SECURITY",
+        "monitoringPrice": 29.99,
+        "equipmentCost": null,
+        "hasProfessionalMonitoring": true,
+        "hasSelfMonitoring": false,
+        "hasCameras": true,
+        "hasDoorSensors": true,
+        "hasMotionSensors": true,
+        "hasSmartHomeIntegration": true,
+        "hasMobileApp": true,
+        "contractRequired": false,
+        "pricingStatus": "NEEDS_REVIEW",
+        "lastVerifiedAt": null,
+        "sourceUrl": "https://simplisafe.com/plans",
+        "availabilityNote": "Equipment purchased separately."
+      }
+    ]
+  },
+  {
+    "name": "Ring Alarm",
+    "slug": "ring",
+    "shortDescription": "DIY security and cameras from Ring (Amazon).",
+    "description": "Ring offers DIY alarm systems, cameras, and video doorbells with optional professional monitoring.",
+    "logoUrl": "/logos/ring.svg",
+    "officialWebsite": "https://ring.com",
+    "supportPhone": null,
+    "serviceTypes": [
+      "Home Security"
+    ],
+    "internetTechnologies": [],
+    "categories": [
+      "HOME_SECURITY"
+    ],
+    "features": [
+      "DIY install",
+      "Cameras and doorbells",
+      "Optional monitoring"
+    ],
+    "pros": [
+      "Affordable equipment",
+      "Easy DIY setup"
+    ],
+    "cons": [
+      "Best features require subscription"
+    ],
+    "coverageStates": [
+      "AL",
+      "AK",
+      "AZ",
+      "AR",
+      "CA",
+      "CO",
+      "CT",
+      "DE",
+      "DC",
+      "FL",
+      "GA",
+      "HI",
+      "ID",
+      "IL",
+      "IN",
+      "IA",
+      "KS",
+      "KY",
+      "LA",
+      "ME",
+      "MD",
+      "MA",
+      "MI",
+      "MN",
+      "MS",
+      "MO",
+      "MT",
+      "NE",
+      "NV",
+      "NH",
+      "NJ",
+      "NM",
+      "NY",
+      "NC",
+      "ND",
+      "OH",
+      "OK",
+      "OR",
+      "PA",
+      "RI",
+      "SC",
+      "SD",
+      "TN",
+      "TX",
+      "UT",
+      "VT",
+      "VA",
+      "WA",
+      "WV",
+      "WI",
+      "WY"
+    ],
+    "plans": [
+      {
+        "name": "Ring Protect Pro",
+        "slug": "ring-protect-pro",
+        "category": "HOME_SECURITY",
+        "monitoringPrice": 20,
+        "equipmentCost": null,
+        "hasProfessionalMonitoring": true,
+        "hasSelfMonitoring": true,
+        "hasCameras": true,
+        "hasDoorSensors": true,
+        "hasMotionSensors": true,
+        "hasSmartHomeIntegration": true,
+        "hasMobileApp": true,
+        "contractRequired": false,
+        "pricingStatus": "NEEDS_REVIEW",
+        "lastVerifiedAt": null,
+        "sourceUrl": "https://ring.com/protect-plans",
+        "availabilityNote": "Equipment purchased separately."
+      }
+    ]
+  },
+  {
+    "name": "Cove",
+    "slug": "cove",
+    "shortDescription": "DIY home security with professional monitoring.",
+    "description": "Cove offers DIY home security systems with 24/7 professional monitoring and flexible contracts.",
+    "logoUrl": "/logos/cove.svg",
+    "officialWebsite": "https://www.covesmart.com",
+    "supportPhone": "1-855-268-3669",
+    "serviceTypes": [
+      "Home Security"
+    ],
+    "internetTechnologies": [],
+    "categories": [
+      "HOME_SECURITY"
+    ],
+    "features": [
+      "DIY install",
+      "Professional monitoring",
+      "No long contracts required"
+    ],
+    "pros": [
+      "Affordable monitoring",
+      "Easy setup"
+    ],
+    "cons": [
+      "Smaller brand"
+    ],
+    "coverageStates": [
+      "AL",
+      "AK",
+      "AZ",
+      "AR",
+      "CA",
+      "CO",
+      "CT",
+      "DE",
+      "DC",
+      "FL",
+      "GA",
+      "HI",
+      "ID",
+      "IL",
+      "IN",
+      "IA",
+      "KS",
+      "KY",
+      "LA",
+      "ME",
+      "MD",
+      "MA",
+      "MI",
+      "MN",
+      "MS",
+      "MO",
+      "MT",
+      "NE",
+      "NV",
+      "NH",
+      "NJ",
+      "NM",
+      "NY",
+      "NC",
+      "ND",
+      "OH",
+      "OK",
+      "OR",
+      "PA",
+      "RI",
+      "SC",
+      "SD",
+      "TN",
+      "TX",
+      "UT",
+      "VT",
+      "VA",
+      "WA",
+      "WV",
+      "WI",
+      "WY"
+    ],
+    "plans": [
+      {
+        "name": "Cove Basic",
+        "slug": "cove-basic",
+        "category": "HOME_SECURITY",
+        "monitoringPrice": 19.99,
+        "equipmentCost": null,
+        "hasProfessionalMonitoring": true,
+        "hasSelfMonitoring": false,
+        "hasCameras": false,
+        "hasDoorSensors": true,
+        "hasMotionSensors": true,
+        "hasSmartHomeIntegration": false,
+        "hasMobileApp": true,
+        "contractRequired": false,
+        "pricingStatus": "NEEDS_REVIEW",
+        "lastVerifiedAt": null,
+        "sourceUrl": "https://www.covesmart.com/",
+        "availabilityNote": "Equipment purchased separately."
+      }
+    ]
+  },
+  {
+    "name": "Frontpoint",
+    "slug": "frontpoint",
+    "shortDescription": "DIY home security with professional monitoring.",
+    "description": "Frontpoint provides DIY security systems with professional monitoring and smart home integrations.",
+    "logoUrl": "/logos/frontpoint.svg",
+    "officialWebsite": "https://www.frontpointsecurity.com",
+    "supportPhone": "1-877-602-5276",
+    "serviceTypes": [
+      "Home Security"
+    ],
+    "internetTechnologies": [],
+    "categories": [
+      "HOME_SECURITY"
+    ],
+    "features": [
+      "DIY install",
+      "Professional monitoring",
+      "Smart home integrations"
+    ],
+    "pros": [
+      "Flexible DIY setup"
+    ],
+    "cons": [
+      "Monitoring costs can be higher"
+    ],
+    "coverageStates": [
+      "AL",
+      "AK",
+      "AZ",
+      "AR",
+      "CA",
+      "CO",
+      "CT",
+      "DE",
+      "DC",
+      "FL",
+      "GA",
+      "HI",
+      "ID",
+      "IL",
+      "IN",
+      "IA",
+      "KS",
+      "KY",
+      "LA",
+      "ME",
+      "MD",
+      "MA",
+      "MI",
+      "MN",
+      "MS",
+      "MO",
+      "MT",
+      "NE",
+      "NV",
+      "NH",
+      "NJ",
+      "NM",
+      "NY",
+      "NC",
+      "ND",
+      "OH",
+      "OK",
+      "OR",
+      "PA",
+      "RI",
+      "SC",
+      "SD",
+      "TN",
+      "TX",
+      "UT",
+      "VT",
+      "VA",
+      "WA",
+      "WV",
+      "WI",
+      "WY"
+    ],
+    "plans": [
+      {
+        "name": "Monitoring Plan",
+        "slug": "frontpoint-monitoring",
+        "category": "HOME_SECURITY",
+        "monitoringPrice": 49.99,
+        "equipmentCost": null,
+        "hasProfessionalMonitoring": true,
+        "hasSelfMonitoring": false,
+        "hasCameras": true,
+        "hasDoorSensors": true,
+        "hasMotionSensors": true,
+        "hasSmartHomeIntegration": true,
+        "hasMobileApp": true,
+        "contractRequired": false,
+        "pricingStatus": "NEEDS_REVIEW",
+        "lastVerifiedAt": null,
+        "sourceUrl": "https://www.frontpointsecurity.com/",
+        "availabilityNote": "Equipment purchased separately."
+      }
+    ]
+  },
+  {
+    "name": "Brinks Home",
+    "slug": "brinks-home",
+    "shortDescription": "Professionally monitored home security with smart home options.",
+    "description": "Brinks Home offers professionally monitored home security systems and smart home devices.",
+    "logoUrl": "/logos/brinks.svg",
+    "officialWebsite": "https://brinkshome.com",
+    "supportPhone": "1-800-447-9239",
+    "serviceTypes": [
+      "Home Security"
+    ],
+    "internetTechnologies": [],
+    "categories": [
+      "HOME_SECURITY"
+    ],
+    "features": [
+      "Professional monitoring",
+      "Smart home options"
+    ],
+    "pros": [
+      "Professional monitoring"
+    ],
+    "cons": [
+      "Contracts may apply"
+    ],
+    "coverageStates": [
+      "AL",
+      "AK",
+      "AZ",
+      "AR",
+      "CA",
+      "CO",
+      "CT",
+      "DE",
+      "DC",
+      "FL",
+      "GA",
+      "HI",
+      "ID",
+      "IL",
+      "IN",
+      "IA",
+      "KS",
+      "KY",
+      "LA",
+      "ME",
+      "MD",
+      "MA",
+      "MI",
+      "MN",
+      "MS",
+      "MO",
+      "MT",
+      "NE",
+      "NV",
+      "NH",
+      "NJ",
+      "NM",
+      "NY",
+      "NC",
+      "ND",
+      "OH",
+      "OK",
+      "OR",
+      "PA",
+      "RI",
+      "SC",
+      "SD",
+      "TN",
+      "TX",
+      "UT",
+      "VT",
+      "VA",
+      "WA",
+      "WV",
+      "WI",
+      "WY"
+    ],
+    "plans": [
+      {
+        "name": "Smart Security Essential",
+        "slug": "brinks-smart-security-essential",
+        "category": "HOME_SECURITY",
+        "monitoringPrice": 29.99,
+        "equipmentCost": null,
+        "hasProfessionalMonitoring": true,
+        "hasSelfMonitoring": false,
+        "hasCameras": false,
+        "hasDoorSensors": true,
+        "hasMotionSensors": true,
+        "hasSmartHomeIntegration": true,
+        "hasMobileApp": true,
+        "contractRequired": true,
+        "contractMonths": 36,
+        "pricingStatus": "NEEDS_REVIEW",
+        "lastVerifiedAt": null,
+        "sourceUrl": "https://brinkshome.com/",
+        "availabilityNote": "Terms and equipment vary."
+      }
+    ]
+  },
+  {
+    "name": "Abode",
+    "slug": "abode",
+    "shortDescription": "Flexible DIY smart home security with self or pro monitoring.",
+    "description": "Abode offers flexible DIY security systems with optional professional monitoring and strong smart home integrations.",
+    "logoUrl": "/logos/abode.svg",
+    "officialWebsite": "https://goabode.com",
+    "supportPhone": null,
+    "serviceTypes": [
+      "Home Security"
+    ],
+    "internetTechnologies": [],
+    "categories": [
+      "HOME_SECURITY"
+    ],
+    "features": [
+      "DIY install",
+      "Self or pro monitoring",
+      "Smart home integrations"
+    ],
+    "pros": [
+      "Flexible monitoring options"
+    ],
+    "cons": [
+      "Equipment purchased separately"
+    ],
+    "coverageStates": [
+      "AL",
+      "AK",
+      "AZ",
+      "AR",
+      "CA",
+      "CO",
+      "CT",
+      "DE",
+      "DC",
+      "FL",
+      "GA",
+      "HI",
+      "ID",
+      "IL",
+      "IN",
+      "IA",
+      "KS",
+      "KY",
+      "LA",
+      "ME",
+      "MD",
+      "MA",
+      "MI",
+      "MN",
+      "MS",
+      "MO",
+      "MT",
+      "NE",
+      "NV",
+      "NH",
+      "NJ",
+      "NM",
+      "NY",
+      "NC",
+      "ND",
+      "OH",
+      "OK",
+      "OR",
+      "PA",
+      "RI",
+      "SC",
+      "SD",
+      "TN",
+      "TX",
+      "UT",
+      "VT",
+      "VA",
+      "WA",
+      "WV",
+      "WI",
+      "WY"
+    ],
+    "plans": [
+      {
+        "name": "Standard Plan",
+        "slug": "abode-standard",
+        "category": "HOME_SECURITY",
+        "monitoringPrice": 6.99,
+        "equipmentCost": null,
+        "hasProfessionalMonitoring": false,
+        "hasSelfMonitoring": true,
+        "hasCameras": true,
+        "hasDoorSensors": true,
+        "hasMotionSensors": true,
+        "hasSmartHomeIntegration": true,
+        "hasMobileApp": true,
+        "contractRequired": false,
+        "pricingStatus": "NEEDS_REVIEW",
+        "lastVerifiedAt": null,
+        "sourceUrl": "https://goabode.com/",
+        "availabilityNote": "Equipment purchased separately."
+      },
+      {
+        "name": "Pro Plan",
+        "slug": "abode-pro",
+        "category": "HOME_SECURITY",
+        "monitoringPrice": 24.99,
+        "equipmentCost": null,
+        "hasProfessionalMonitoring": true,
+        "hasSelfMonitoring": false,
+        "hasCameras": true,
+        "hasDoorSensors": true,
+        "hasMotionSensors": true,
+        "hasSmartHomeIntegration": true,
+        "hasMobileApp": true,
+        "contractRequired": false,
+        "pricingStatus": "NEEDS_REVIEW",
+        "lastVerifiedAt": null,
+        "sourceUrl": "https://goabode.com/",
+        "availabilityNote": "Equipment purchased separately."
+      }
+    ]
+  },
+  {
+    "name": "Link Interactive",
+    "slug": "link-interactive",
+    "shortDescription": "DIY home security with customizable equipment and monitoring.",
+    "description": "Link Interactive offers DIY security systems with professional monitoring and customizable packages.",
+    "logoUrl": "/logos/link-interactive.svg",
+    "officialWebsite": "https://www.linkinteractive.com",
+    "supportPhone": "1-877-826-5443",
+    "serviceTypes": [
+      "Home Security"
+    ],
+    "internetTechnologies": [],
+    "categories": [
+      "HOME_SECURITY"
+    ],
+    "features": [
+      "DIY install",
+      "Professional monitoring",
+      "Custom packages"
+    ],
+    "pros": [
+      "Customizable"
+    ],
+    "cons": [
+      "Smaller brand"
+    ],
+    "coverageStates": [
+      "AL",
+      "AK",
+      "AZ",
+      "AR",
+      "CA",
+      "CO",
+      "CT",
+      "DE",
+      "DC",
+      "FL",
+      "GA",
+      "HI",
+      "ID",
+      "IL",
+      "IN",
+      "IA",
+      "KS",
+      "KY",
+      "LA",
+      "ME",
+      "MD",
+      "MA",
+      "MI",
+      "MN",
+      "MS",
+      "MO",
+      "MT",
+      "NE",
+      "NV",
+      "NH",
+      "NJ",
+      "NM",
+      "NY",
+      "NC",
+      "ND",
+      "OH",
+      "OK",
+      "OR",
+      "PA",
+      "RI",
+      "SC",
+      "SD",
+      "TN",
+      "TX",
+      "UT",
+      "VT",
+      "VA",
+      "WA",
+      "WV",
+      "WI",
+      "WY"
+    ],
+    "plans": [
+      {
+        "name": "Smart Monitoring",
+        "slug": "link-interactive-smart",
+        "category": "HOME_SECURITY",
+        "monitoringPrice": 30.99,
+        "equipmentCost": null,
+        "hasProfessionalMonitoring": true,
+        "hasSelfMonitoring": false,
+        "hasCameras": true,
+        "hasDoorSensors": true,
+        "hasMotionSensors": true,
+        "hasSmartHomeIntegration": true,
+        "hasMobileApp": true,
+        "contractRequired": false,
+        "pricingStatus": "NEEDS_REVIEW",
+        "lastVerifiedAt": null,
+        "sourceUrl": "https://www.linkinteractive.com/",
+        "availabilityNote": "Equipment purchased separately."
+      }
+    ]
   }
 ]
