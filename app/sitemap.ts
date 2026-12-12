@@ -1,0 +1,95 @@
+import { cacheLife } from 'next/cache'
+import type { MetadataRoute } from 'next'
+import { categoryContent, categoryOrder } from '@/config/site'
+import { getProviders, getStates } from '@/lib/data'
+
+const baseUrl = (
+  process.env.NEXT_PUBLIC_SITE_URL || 'https://cablemover.net'
+).replace(/\/$/, '')
+
+async function getLastModified() {
+  'use cache'
+  cacheLife('days')
+  return new Date()
+}
+
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
+  const [providers, states, lastModified] = await Promise.all([
+    getProviders(),
+    getStates(),
+    getLastModified(),
+  ])
+
+  const staticRoutes: MetadataRoute.Sitemap = [
+    {
+      url: `${baseUrl}/`,
+      lastModified,
+      priority: 1,
+      changeFrequency: 'weekly',
+    },
+    {
+      url: `${baseUrl}/providers`,
+      lastModified,
+      priority: 0.9,
+      changeFrequency: 'weekly',
+    },
+    {
+      url: `${baseUrl}/locations`,
+      lastModified,
+      priority: 0.8,
+      changeFrequency: 'weekly',
+    },
+    {
+      url: `${baseUrl}/about`,
+      lastModified,
+      priority: 0.4,
+      changeFrequency: 'monthly',
+    },
+    {
+      url: `${baseUrl}/privacy`,
+      lastModified,
+      priority: 0.2,
+      changeFrequency: 'yearly',
+    },
+  ]
+
+  const categoryRoutes: MetadataRoute.Sitemap = categoryOrder.map((category) => ({
+    url: `${baseUrl}/${categoryContent[category].slug}`,
+    lastModified,
+    changeFrequency: 'weekly',
+    priority: 0.9,
+  }))
+
+  const providerRoutes: MetadataRoute.Sitemap = providers.map((provider) => ({
+    url: `${baseUrl}/providers/${provider.slug}`,
+    lastModified,
+    changeFrequency: 'weekly',
+    priority: 0.8,
+  }))
+
+  const stateRoutes: MetadataRoute.Sitemap = states.map((state) => ({
+    url: `${baseUrl}/locations/${state.slug}`,
+    lastModified,
+    changeFrequency: 'monthly',
+    priority: 0.6,
+  }))
+
+  const zipRoutes: MetadataRoute.Sitemap = states.flatMap((state) =>
+    state.cities.flatMap((city) =>
+      city.zipCodes.map((zip) => ({
+        url: `${baseUrl}/zip/${zip.code}`,
+        lastModified,
+        changeFrequency: 'monthly' as const,
+        priority: 0.5,
+      })),
+    ),
+  )
+
+  return [
+    ...staticRoutes,
+    ...categoryRoutes,
+    ...providerRoutes,
+    ...stateRoutes,
+    ...zipRoutes,
+  ]
+}

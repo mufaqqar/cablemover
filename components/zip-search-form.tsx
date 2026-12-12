@@ -11,6 +11,7 @@ type ZipSearchFormProps = {
   className?: string
   id?: string
   autoFocus?: boolean
+  defaultValue?: string
 }
 
 export function ZipSearchForm({
@@ -18,11 +19,12 @@ export function ZipSearchForm({
   className,
   id,
   autoFocus,
+  defaultValue = '',
 }: ZipSearchFormProps) {
   const router = useRouter()
   const generatedId = useId()
   const inputId = id ?? generatedId
-  const [value, setValue] = useState('')
+  const [value, setValue] = useState(defaultValue)
   const [error, setError] = useState('')
 
   function handleSubmit(event: FormEvent<HTMLFormElement>) {

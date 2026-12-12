@@ -50,7 +50,13 @@
   --shadow-card: 0 19px 40px -28px rgb(8 16 29 / 0.35);
 
   --animate-float: float 9s ease-in-out infinite;
+  --animate-float-slow: float 13s ease-in-out infinite;
   --animate-fade-up: fade-up 0.6s ease-out both;
+  --animate-marquee: marquee 42s linear infinite;
+  --animate-marquee-slow: marquee 70s linear infinite;
+  --animate-blob: blob 18s ease-in-out infinite;
+  --animate-pulse-soft: pulse-soft 4.5s ease-in-out infinite;
+  --animate-shine: shine 3.6s linear infinite;
 }
 
 @keyframes float {
@@ -60,6 +66,49 @@
   }
   50% {
     transform: translateY(-12px);
+  }
+}
+
+@keyframes marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes blob {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  33% {
+    transform: translate3d(28px, -22px, 0) scale(1.08);
+  }
+  66% {
+    transform: translate3d(-20px, 16px, 0) scale(0.94);
+  }
+}
+
+@keyframes pulse-soft {
+  0%,
+  100% {
+    opacity: 0.45;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.8;
+    transform: scale(1.06);
+  }
+}
+
+@keyframes shine {
+  0% {
+    background-position: 200% center;
+  }
+  100% {
+    background-position: -200% center;
   }
 }
 
@@ -144,6 +193,52 @@ body {
 
   .skip-link:focus {
     transform: translateY(0);
+  }
+
+  .text-gradient {
+    background-image: linear-gradient(100deg, #6ee7d0 0%, #34d3bb 38%, #fcd34d 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  .bg-aurora {
+    background-image:
+      radial-gradient(60% 70% at 12% 8%, rgb(20 184 166 / 0.2) 0%, transparent 60%),
+      radial-gradient(50% 60% at 92% 12%, rgb(251 191 36 / 0.14) 0%, transparent 58%),
+      radial-gradient(60% 70% at 60% 100%, rgb(20 184 166 / 0.12) 0%, transparent 62%);
+  }
+
+  .bg-radial-fade {
+    background-image: radial-gradient(circle at 50% 0%, rgb(20 184 166 / 0.13), transparent 62%);
+  }
+
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+
+  .marquee-mask {
+    mask-image: linear-gradient(to right, transparent, black 8%, black 92%, transparent);
+  }
+
+  .marquee-track:hover {
+    animation-play-state: paused;
+  }
+
+  .card-hover {
+    transition:
+      transform 320ms cubic-bezier(0.22, 1, 0.36, 1),
+      box-shadow 320ms cubic-bezier(0.22, 1, 0.36, 1),
+      border-color 320ms ease;
+  }
+
+  .card-hover:hover {
+    transform: translateY(-4px);
   }
 }
 

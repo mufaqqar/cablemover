@@ -5,9 +5,11 @@ import { cn } from '@/lib/utilities/cn'
 export function SearchForm({
   defaultValue = '',
   className,
+  id = 'site-search',
 }: {
   defaultValue?: string
   className?: string
+  id?: string
 }) {
   return (
     <form
@@ -18,12 +20,12 @@ export function SearchForm({
         className,
       )}
     >
-      <label htmlFor="site-search" className="sr-only">
+      <label htmlFor={id} className="sr-only">
         Search by ZIP code, city, state, or provider
       </label>
       <SearchIcon className="ml-2 size-5 shrink-0 text-ink-400" />
       <input
-        id="site-search"
+        id={id}
         name="q"
         type="search"
         defaultValue={defaultValue}

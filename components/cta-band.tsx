@@ -48,7 +48,7 @@ export function CtaBand({
         </div>
         <div className="rounded-3xl bg-white/5 p-4 ring-1 ring-inset ring-white/10 sm:p-5">
           <p className="mb-3 text-sm font-semibold text-white">
-            See what’s available at your address
+            See what&apos;s available at your address
           </p>
           <ZipSearchForm variant="panel" />
           <p className="mt-2 text-[11px] leading-5 text-ink-400">

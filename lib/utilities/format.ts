@@ -11,6 +11,11 @@ export function formatPricePerMonth(value: number | string | null | undefined): 
   return `${p}/mo`
 }
 
+export function formatCount(value: number | null | undefined): string {
+  if (value === null || value === undefined || Number.isNaN(value)) return '0'
+  return new Intl.NumberFormat('en-US').format(value)
+}
+
 export function formatSpeed(mbps: number | null | undefined): string {
   if (mbps === null || mbps === undefined) return 'N/A'
   if (mbps >= 1000) {

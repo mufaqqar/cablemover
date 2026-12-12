@@ -1,5 +1,7 @@
 ﻿import type { ServiceCategory } from '@/lib/sanity/types'
 
+export { categoryOrder } from '@/lib/catalog'
+
 export const siteConfig = {
   name: 'CableMover',
   domain: 'cablemover.net',
