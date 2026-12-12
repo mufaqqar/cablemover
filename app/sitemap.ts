@@ -1,6 +1,7 @@
 import { cacheLife } from 'next/cache'
 import type { MetadataRoute } from 'next'
 import { categoryContent, categoryOrder } from '@/config/site'
+import { getArticles } from '@/lib/articles'
 import { getProviders, getStates } from '@/lib/data'
 
 const baseUrl = (
@@ -40,6 +41,12 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       changeFrequency: 'weekly',
     },
     {
+      url: `${baseUrl}/blog`,
+      lastModified,
+      priority: 0.8,
+      changeFrequency: 'weekly',
+    },
+    {
       url: `${baseUrl}/about`,
       lastModified,
       priority: 0.4,
@@ -74,6 +81,17 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     priority: 0.6,
   }))
 
+  const articleRoutes: MetadataRoute.Sitemap = getArticles().map((article) => {
+    const modified = new Date(article.modified)
+
+    return {
+      url: `${baseUrl}/blog/${article.slug}`,
+      lastModified: Number.isNaN(modified.getTime()) ? lastModified : modified,
+      changeFrequency: 'monthly',
+      priority: 0.7,
+    }
+  })
+
   const zipRoutes: MetadataRoute.Sitemap = states.flatMap((state) =>
     state.cities.flatMap((city) =>
       city.zipCodes.map((zip) => ({
@@ -89,6 +107,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     ...staticRoutes,
     ...categoryRoutes,
     ...providerRoutes,
+    ...articleRoutes,
     ...stateRoutes,
     ...zipRoutes,
   ]

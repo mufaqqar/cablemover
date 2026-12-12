@@ -16,6 +16,7 @@ const navItems = [
   { label: 'Home Phone', href: '/home-phone' },
   { label: 'Home Security', href: '/home-security' },
   { label: 'Providers', href: '/providers' },
+  { label: 'Guides', href: '/blog' },
   { label: 'Locations', href: '/locations' },
 ]
 

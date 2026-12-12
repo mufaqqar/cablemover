@@ -1,4 +1,56 @@
+import fs from "node:fs";
+import path from "node:path";
 import type { NextConfig } from "next";
+
+type MigratedArticle = {
+  slug: string;
+};
+
+/**
+ * Slugs that already belong to a page on the new site. The article that used
+ * `/home-security/` now lives at `/blog/home-security`, so the root URL must
+ * keep serving the home security comparison page.
+ */
+const reservedRootSlugs = new Set([
+  "about",
+  "api",
+  "blog",
+  "favicon.ico",
+  "home-phone",
+  "home-security",
+  "internet",
+  "locations",
+  "privacy",
+  "providers",
+  "robots.txt",
+  "search",
+  "sitemap.xml",
+  "studio",
+  "tv",
+  "zip",
+]);
+
+function getArticleRedirects() {
+  try {
+    const file = path.join(process.cwd(), "data", "articles.json");
+    const articles = JSON.parse(
+      fs.readFileSync(file, "utf8"),
+    ) as MigratedArticle[];
+
+    return articles
+      .filter(
+        (article) =>
+          Boolean(article.slug) && !reservedRootSlugs.has(article.slug),
+      )
+      .map((article) => ({
+        source: `/${article.slug}`,
+        destination: `/blog/${article.slug}`,
+        permanent: true,
+      }));
+  } catch {
+    return [];
+  }
+}
 
 const nextConfig: NextConfig = {
   /* config options here */
@@ -14,6 +66,9 @@ const nextConfig: NextConfig = {
         as: "*.css",
       },
     },
+  },
+  async redirects() {
+    return getArticleRedirects();
   },
 };
 

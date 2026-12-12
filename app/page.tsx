@@ -11,6 +11,7 @@ import {
   Zap,
 } from 'lucide-react'
 import Link from 'next/link'
+import { ArticleCard } from '@/components/article-card'
 import { CategoryCard } from '@/components/category-card'
 import { CtaBand } from '@/components/cta-band'
 import { FaqAccordion } from '@/components/faq-accordion'
@@ -29,6 +30,7 @@ import { ButtonLink } from '@/components/ui/button'
 import { ZipSearchForm } from '@/components/zip-search-form'
 import { homeFaqs } from '@/config/faqs'
 import { absoluteUrl, categoryContent, categoryOrder, siteConfig } from '@/config/site'
+import { getArticles, toArticleSummary } from '@/lib/articles'
 import { getProviders, getStates } from '@/lib/data'
 import {
   featuredProviders,
@@ -54,6 +56,9 @@ function lowestPrice(
 
 export default async function HomePage() {
   const [providers, states] = await Promise.all([getProviders(), getStates()])
+  const latestGuides = getArticles()
+    .slice(0, 3)
+    .map(toArticleSummary)
 
   const summaries = providers.map(toProviderSummary)
   const featured = featuredProviders(providers, 6).map(toProviderSummary)
@@ -595,6 +600,27 @@ export default async function HomePage() {
         <Reveal delay={0.08} className="mt-10">
           <Testimonials />
         </Reveal>
+      </section>
+
+      {/* Latest guides */}
+      <section className="border-t border-ink-200/70 bg-white">
+        <div className="mx-auto w-full max-w-7xl px-4 py-20 sm:px-6 lg:px-8 lg:py-24">
+          <Reveal>
+            <SectionHeading
+              eyebrow="CableMover guides"
+              title="Read before you choose."
+              description="Practical explainers for decoding bills, fixing slow Wi-Fi, and planning the services your new home needs."
+              action={{ label: 'Browse all guides', href: '/blog' }}
+            />
+          </Reveal>
+          <Reveal delay={0.08} className="mt-10">
+            <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+              {latestGuides.map((article) => (
+                <ArticleCard key={article.slug} article={article} />
+              ))}
+            </div>
+          </Reveal>
+        </div>
       </section>
 
       {/* FAQ */}
