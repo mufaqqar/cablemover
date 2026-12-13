@@ -111,7 +111,7 @@ export function ZipSearchForm({
           variant === 'hero' ? 'rounded-2xl' : 'rounded-xl',
         )}
       >
-        <SearchIcon className="ml-2 size-5 shrink-0 text-ink-400" />
+        <SearchIcon className="ml-1 hidden size-5 shrink-0 text-ink-400 sm:ml-2 sm:block" />
         <input
           id={inputId}
           value={value}
@@ -125,10 +125,11 @@ export function ZipSearchForm({
           placeholder="Enter your ZIP code"
           aria-invalid={Boolean(error)}
           aria-describedby={error ? `${inputId}-error` : undefined}
-          className="h-11 min-w-0 flex-1 bg-transparent text-base text-ink-950 outline-none placeholder:text-ink-400"
+          className="h-11 min-w-0 flex-1 bg-transparent pl-2 text-base text-ink-950 outline-none placeholder:text-ink-400 sm:pl-0"
         />
-        <Button type="submit" size="md" className="shrink-0">
-          Check availability
+        <Button type="submit" size="md" className="shrink-0 px-4 sm:px-5">
+          <span className="sm:hidden">Search</span>
+          <span className="hidden sm:inline">Check availability</span>
         </Button>
       </div>
       <div className="mt-2 flex min-h-5 items-start justify-between gap-4">

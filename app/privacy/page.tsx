@@ -1,20 +1,28 @@
 import type { ReactNode } from 'react'
+import type { Metadata } from 'next'
 import Link from 'next/link'
 import { ArrowRight, Cookie, Lock, Mail, MapPin, ShieldCheck } from 'lucide-react'
 import { PageHero } from '@/components/page-hero'
 import { StructuredData } from '@/components/structured-data'
 import { absoluteUrl, siteConfig } from '@/config/site'
 
-export const metadata = {
+export const metadata: Metadata = {
   title: 'Privacy policy',
   description:
     'How CableMover handles ZIP codes, usage data, cookies, and affiliate links. Read our privacy policy in plain English.',
   alternates: { canonical: '/privacy' },
+  keywords: [
+    'CableMover privacy policy',
+    'how CableMover uses ZIP codes',
+    'CableMover cookies and analytics',
+    'CableMover affiliate disclosure',
+  ],
   openGraph: {
     title: 'Privacy policy | CableMover',
     description:
       'How CableMover handles location searches, analytics, cookies, and affiliate links.',
     url: absoluteUrl('/privacy'),
+    type: 'website',
   },
 }
 

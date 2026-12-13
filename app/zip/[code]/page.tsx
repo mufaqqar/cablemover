@@ -8,8 +8,10 @@ import { PageHero } from '@/components/page-hero'
 import { PlanCard } from '@/components/plan-card'
 import { ProviderCard } from '@/components/provider-card'
 import { SectionHeading } from '@/components/section-heading'
+import { StructuredData } from '@/components/structured-data'
 import { ButtonLink } from '@/components/ui/button'
 import { ZipSearchForm } from '@/components/zip-search-form'
+import { locationKeywords } from '@/config/keywords'
 import { getProviders, getStates } from '@/lib/data'
 import {
   findZip,
@@ -17,6 +19,16 @@ import {
   providersForState,
   toProviderSummary,
 } from '@/lib/catalog'
+import { seoDescription, seoTitle } from '@/lib/seo/meta'
+import {
+  breadcrumbSchema,
+  itemListSchema,
+  pageUrl,
+  placeSchema,
+  schemaGraph,
+  webPageSchema,
+  type BreadcrumbItem,
+} from '@/lib/seo/schema'
 import { formatPricePerMonth, formatCount } from '@/lib/utilities/format'
 
 export async function generateStaticParams() {
@@ -39,13 +51,37 @@ export async function generateMetadata(
     return {
       title: `Internet providers in ZIP ${code}`,
       description: `Compare internet, TV, home phone, and home security providers for ZIP code ${code}.`,
+      robots: { index: false, follow: true },
     }
   }
 
+  const title = seoTitle(
+    `Internet & TV in ${match.city.name}, ${match.state.code} (${code})`,
+  )
+  const description = seoDescription(
+    `Compare internet, TV, home phone, and home security providers in ZIP code ${code}, ${match.city.name}, ${match.state.name}. See local plans, starting prices, and availability.`,
+  )
+
   return {
-    title: `Internet & home services in ${match.city.name}, ${match.state.code} (${code})`,
-    description: `Compare providers and plans available in ZIP code ${code}, ${match.city.name}, ${match.state.name}. See local internet, TV, home phone, and home security options.`,
+    title: { absolute: title },
+    description,
     alternates: { canonical: `/zip/${code}` },
+    keywords: locationKeywords(`${match.city.name}, ${match.state.code}`, [
+      `internet providers ZIP ${code}`,
+      `cable internet ${match.city.name}`,
+      `providers near ZIP ${code}`,
+    ]),
+    openGraph: {
+      title,
+      description,
+      url: `/zip/${code}`,
+      type: 'website',
+    },
+    twitter: {
+      card: 'summary_large_image',
+      title,
+      description,
+    },
   }
 }
 
@@ -123,8 +159,52 @@ async function ZipDetail({
     .filter((value): value is number => value !== null)
     .sort((a, b) => a - b)[0]
 
+  const path = `/zip/${match.zip.code}`
+  const placeName = `${match.city.name}, ${match.state.name} ${match.zip.code}`
+  const breadcrumb: BreadcrumbItem[] = [
+    { name: 'Home', path: '/' },
+    { name: 'Locations', path: '/locations' },
+    { name: match.state.name, path: `/locations/${match.state.slug}` },
+    { name: `ZIP ${match.zip.code}`, path },
+  ]
+
   return (
     <>
+      <StructuredData
+        data={schemaGraph([
+          webPageSchema({
+            path,
+            name: `Internet & home services in ${match.city.name}, ${match.state.code} (${match.zip.code})`,
+            description: `Compare internet, TV, home phone, and home security providers for ZIP code ${match.zip.code} in ${placeName}.`,
+            type: 'WebPage',
+            about: { '@id': `${pageUrl(path)}#place` },
+            breadcrumb,
+            keywords: locationKeywords(`${match.city.name}, ${match.state.code}`),
+            speakable: ['[data-speakable]'],
+          }),
+          breadcrumbSchema(path, breadcrumb),
+          placeSchema({
+            path,
+            name: placeName,
+            type: 'Place',
+            postalCode: match.zip.code,
+            locality: match.city.name,
+            region: match.state.code,
+            county: match.city.county ?? undefined,
+            population: match.city.population ?? undefined,
+          }),
+          itemListSchema({
+            path,
+            name: `Internet, TV, phone, and home security providers covering ZIP ${match.zip.code}`,
+            description: `Providers in the CableMover catalog that cover ${match.state.name}, where ZIP ${match.zip.code} is located.`,
+            items: summaries.map((provider) => ({
+              name: provider.name,
+              path: `/providers/${provider.slug}`,
+              description: provider.shortDescription,
+            })),
+          }),
+        ])}
+      />
       <PageHero
         breadcrumbs={[
           { label: 'Locations', href: '/locations' },
@@ -283,7 +363,7 @@ async function ZipDetail({
             <h3 className="text-lg font-semibold text-ink-950">
               What to check before you order
             </h3>
-            <ul className="mt-4 space-y-3 text-sm leading-6 text-ink-600">
+            <ul className="mt-4 space-y-3 text-sm leading-6 text-ink-600" data-speakable>
               {[
                 'Confirm the exact street address, not just the ZIP code — coverage can change block by block.',
                 'Ask for the total monthly cost after equipment, taxes, and fees.',

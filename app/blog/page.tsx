@@ -1,4 +1,5 @@
 import { ArrowRight, BookOpen, Clock3, Sparkles } from 'lucide-react'
+import type { Metadata } from 'next'
 import Link from 'next/link'
 import { ArticleCard } from '@/components/article-card'
 import { BlogExplorer } from '@/components/blog-explorer'
@@ -7,24 +8,34 @@ import { PageHero } from '@/components/page-hero'
 import { SectionHeading } from '@/components/section-heading'
 import { StructuredData } from '@/components/structured-data'
 import { ButtonLink } from '@/components/ui/button'
-import { absoluteUrl, siteConfig } from '@/config/site'
+import { keywordsFor } from '@/config/keywords'
+import { absoluteUrl } from '@/config/site'
 import {
   getArticleCategories,
   getArticles,
   toArticleSummary,
 } from '@/lib/articles'
+import {
+  breadcrumbSchema,
+  itemListSchema,
+  pageUrl,
+  schemaGraph,
+  webPageSchema,
+} from '@/lib/seo/schema'
 import { formatDate } from '@/lib/utilities/format'
 
-export const metadata = {
+export const metadata: Metadata = {
   title: 'Guides & articles',
   description:
     'Practical guides to internet, TV, home phone, and home security. Learn how to decode pricing, fix slow Wi-Fi, compare providers, and plan a move.',
   alternates: { canonical: '/blog' },
+  keywords: keywordsFor('blog'),
   openGraph: {
     title: 'CableMover guides & articles',
     description:
       'Practical guides to internet, TV, home phone, and home security from the CableMover team.',
     url: absoluteUrl('/blog'),
+    type: 'website',
   },
 }
 
@@ -34,23 +45,57 @@ export default function BlogPage() {
   const featured = articles[0]
   const summaries = articles.map(toArticleSummary)
 
+  const pagePath = '/blog'
+  const breadcrumb = [
+    { name: 'Home', path: '/' },
+    { name: 'Guides', path: pagePath },
+  ]
+
   return (
     <>
       <StructuredData
-        data={{
-          '@context': 'https://schema.org',
-          '@type': 'CollectionPage',
-          name: 'CableMover guides & articles',
-          url: absoluteUrl('/blog'),
-          description:
-            'Practical guides to internet, TV, home phone, and home security.',
-          isPartOf: {
-            '@type': 'WebSite',
-            name: siteConfig.name,
-            url: siteConfig.url,
+        data={schemaGraph([
+          webPageSchema({
+            path: pagePath,
+            name: 'CableMover guides & articles',
+            description:
+              'Practical guides to internet, TV, home phone, and home security. Learn how to decode pricing, fix slow Wi-Fi, compare providers, and plan a move.',
+            type: 'CollectionPage',
+            breadcrumb,
+            keywords: keywordsFor('blog'),
+          }),
+          breadcrumbSchema(pagePath, breadcrumb),
+          itemListSchema({
+            path: pagePath,
+            name: 'CableMover guides',
+            description:
+              'Plain-English guides to internet, TV, home phone, home security, and moving.',
+            items: summaries.map((article) => ({
+              name: article.title,
+              path: `/blog/${article.slug}`,
+              description: article.excerpt,
+              image: article.image ? absoluteUrl(article.image) : undefined,
+            })),
+          }),
+          {
+            '@type': 'Blog',
+            '@id': `${pageUrl(pagePath)}#blog`,
+            name: 'CableMover Journal',
+            url: pageUrl(pagePath),
+            description:
+              'Plain-English explainers, money-saving tactics, and practical setup guides for home services.',
+            isPartOf: { '@id': `${pageUrl('/')}#website` },
+            publisher: { '@id': `${pageUrl('/')}#organization` },
+            blogPost: summaries.map((article) => ({
+              '@type': 'BlogPosting',
+              headline: article.title,
+              url: pageUrl(`/blog/${article.slug}`),
+              description: article.excerpt,
+              image: article.image ? absoluteUrl(article.image) : undefined,
+              datePublished: article.date,
+            })),
           },
-          numberOfItems: articles.length,
-        }}
+        ])}
       />
 
       <PageHero

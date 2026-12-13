@@ -1,11 +1,27 @@
 import type { Metadata } from 'next'
 import { CategoryPage } from '@/components/category-page'
+import { keywordsFor } from '@/config/keywords'
+
+const title = 'Compare home security systems & monitoring plans'
+const description =
+  'Compare professional and self-monitoring home security plans, cameras, door and motion sensors, smart-home integration, and contract terms.'
 
 export const metadata: Metadata = {
-  title: 'Compare home security providers',
-  description:
-    'Compare professional monitoring, self-monitoring, cameras, sensors, and smart-home integration from home security providers.',
+  title,
+  description,
   alternates: { canonical: '/home-security' },
+  keywords: keywordsFor('homeSecurity'),
+  openGraph: {
+    title,
+    description,
+    url: '/home-security',
+    type: 'website',
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title,
+    description,
+  },
 }
 
 export default function HomeSecurityPage() {

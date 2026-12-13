@@ -1,10 +1,12 @@
 import { ArrowRight, Building2, MapPin, Search } from 'lucide-react'
+import type { Metadata } from 'next'
 import Link from 'next/link'
 import { Suspense } from 'react'
 import { PageHero } from '@/components/page-hero'
 import { ProviderCard } from '@/components/provider-card'
 import { SearchForm } from '@/components/search-form'
 import { ButtonLink } from '@/components/ui/button'
+import { keywordsFor } from '@/config/keywords'
 import { getProviders, getStates } from '@/lib/data'
 import {
   findZip,
@@ -13,11 +15,31 @@ import {
 } from '@/lib/catalog'
 import { formatCount, usStateName } from '@/lib/utilities/format'
 
-export const metadata = {
-  title: 'Search providers by ZIP, city, or state',
-  description:
-    'Search CableMover for internet, TV, home phone, and home security providers by ZIP code, city, state, or provider name.',
+const title = 'Search providers by ZIP, city, or state'
+const description =
+  'Search CableMover for internet, TV, home phone, and home security providers by ZIP code, city, state, or provider name.'
+
+export const metadata: Metadata = {
+  title,
+  description,
+  keywords: keywordsFor('locations'),
   alternates: { canonical: '/search' },
+  openGraph: {
+    title,
+    description,
+    url: '/search',
+    type: 'website',
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title,
+    description,
+  },
+  robots: {
+    index: false,
+    follow: true,
+    googleBot: { index: false, follow: true },
+  },
 }
 
 function SearchSkeleton() {

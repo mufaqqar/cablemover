@@ -1,18 +1,42 @@
 import { ArrowRight, MapPin, Search } from 'lucide-react'
+import type { Metadata } from 'next'
 import Link from 'next/link'
 import { PageHero } from '@/components/page-hero'
 import { SectionHeading } from '@/components/section-heading'
+import { StructuredData } from '@/components/structured-data'
 import { ButtonLink } from '@/components/ui/button'
 import { ZipSearchForm } from '@/components/zip-search-form'
+import { keywordsFor } from '@/config/keywords'
 import { getProviders, getStates } from '@/lib/data'
 import { toStateSummary } from '@/lib/catalog'
+import {
+  breadcrumbSchema,
+  itemListSchema,
+  schemaGraph,
+  webPageSchema,
+} from '@/lib/seo/schema'
 import { formatCount } from '@/lib/utilities/format'
 
-export const metadata = {
-  title: 'Browse internet & home services by location',
-  description:
-    'Browse internet, TV, home phone, and home security providers by state, city, and ZIP code. Find local plans and availability.',
+const title = 'Browse internet & home services by location'
+const description =
+  'Browse internet, TV, home phone, and home security providers by state, city, and ZIP code. Find local plans and availability.'
+
+export const metadata: Metadata = {
+  title,
+  description,
   alternates: { canonical: '/locations' },
+  keywords: keywordsFor('locations'),
+  openGraph: {
+    title,
+    description,
+    url: '/locations',
+    type: 'website',
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title,
+    description,
+  },
 }
 
 export default async function LocationsPage() {
@@ -37,8 +61,39 @@ export default async function LocationsPage() {
   const zipCount = summaries.reduce((total, state) => total + state.zipCount, 0)
   const cityCount = summaries.reduce((total, state) => total + state.cityCount, 0)
 
+  const pagePath = '/locations'
+  const breadcrumb = [
+    { name: 'Home', path: '/' },
+    { name: 'Locations', path: pagePath },
+  ]
+
   return (
     <>
+      <StructuredData
+        data={schemaGraph([
+          webPageSchema({
+            path: pagePath,
+            name: 'Browse internet & home services by location',
+            description:
+              'Browse internet, TV, home phone, and home security providers by state, city, and ZIP code.',
+            type: 'CollectionPage',
+            breadcrumb,
+            keywords: keywordsFor('locations'),
+          }),
+          breadcrumbSchema(pagePath, breadcrumb),
+          itemListSchema({
+            path: pagePath,
+            name: 'States in the CableMover coverage catalog',
+            description:
+              'Every state with mapped cities, ZIP codes, and providers in the CableMover catalog.',
+            items: summaries.map((state) => ({
+              name: state.name,
+              path: `/locations/${state.slug}`,
+              description: `${state.cityCount} cities, ${state.zipCount} ZIP codes, and ${state.providerCount} providers.`,
+            })),
+          }),
+        ])}
+      />
       <PageHero
         breadcrumbs={[{ label: 'Locations' }]}
         eyebrow={

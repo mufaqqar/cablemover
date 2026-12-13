@@ -9,14 +9,26 @@ import { PageHero } from '@/components/page-hero'
 import { PlanCard } from '@/components/plan-card'
 import { ProviderCard } from '@/components/provider-card'
 import { SectionHeading } from '@/components/section-heading'
+import { StructuredData } from '@/components/structured-data'
 import { ButtonLink } from '@/components/ui/button'
 import { ZipSearchForm } from '@/components/zip-search-form'
+import { locationKeywords } from '@/config/keywords'
 import { getProviders, getStateBySlug, getStates } from '@/lib/data'
 import {
   plansInCategory,
   providersForState,
   toProviderSummary,
 } from '@/lib/catalog'
+import { seoDescription, seoTitle } from '@/lib/seo/meta'
+import {
+  breadcrumbSchema,
+  itemListSchema,
+  pageUrl,
+  placeSchema,
+  schemaGraph,
+  webPageSchema,
+  type BreadcrumbItem,
+} from '@/lib/seo/schema'
 import { formatCount, formatPricePerMonth, usStateName } from '@/lib/utilities/format'
 
 export async function generateStaticParams() {
@@ -32,10 +44,31 @@ export async function generateMetadata(
 
   if (!state) return { title: 'Location not found' }
 
+  const title = seoTitle(`Internet & TV providers in ${state.name}`)
+  const description = seoDescription(
+    `Compare internet, TV, home phone, and home security providers available in ${state.name}. Browse ${state.cities.length} cities and local ZIP codes.`,
+  )
+
   return {
-    title: `Internet, TV & home services in ${state.name}`,
-    description: `Compare internet, TV, home phone, and home security providers available in ${state.name}. Browse ${state.cities.length} cities and local ZIP codes.`,
+    title: { absolute: title },
+    description,
     alternates: { canonical: `/locations/${state.slug}` },
+    keywords: locationKeywords(state.name, [
+      `internet providers in ${state.name}`,
+      `TV providers in ${state.name}`,
+      `best internet in ${state.name}`,
+    ]),
+    openGraph: {
+      title,
+      description,
+      url: `/locations/${state.slug}`,
+      type: 'website',
+    },
+    twitter: {
+      card: 'summary_large_image',
+      title,
+      description,
+    },
   }
 }
 
@@ -76,8 +109,56 @@ async function StateDetail({
     .filter((value): value is number => value !== null)
     .sort((a, b) => a - b)[0]
 
+  const path = `/locations/${state.slug}`
+  const breadcrumb: BreadcrumbItem[] = [
+    { name: 'Home', path: '/' },
+    { name: 'Locations', path: '/locations' },
+    { name: state.name, path },
+  ]
+
   return (
     <>
+      <StructuredData
+        data={schemaGraph([
+          webPageSchema({
+            path,
+            name: `Internet, TV & home services in ${state.name}`,
+            description: `Compare internet, TV, home phone, and home security providers available in ${state.name}. Browse ${state.cities.length} cities and local ZIP codes.`,
+            type: 'CollectionPage',
+            about: { '@id': `${pageUrl(path)}#place` },
+            breadcrumb,
+            keywords: locationKeywords(state.name),
+            speakable: ['[data-speakable]'],
+          }),
+          breadcrumbSchema(path, breadcrumb),
+          placeSchema({
+            path,
+            name: state.name,
+            type: 'AdministrativeArea',
+            region: state.code,
+          }),
+          itemListSchema({
+            path,
+            name: `Internet, TV, phone, and home security providers in ${state.name}`,
+            description: `Providers in the CableMover catalog that report coverage in ${state.name}.`,
+            items: summaries.map((provider) => ({
+              name: provider.name,
+              path: `/providers/${provider.slug}`,
+              description: provider.shortDescription,
+            })),
+          }),
+          itemListSchema({
+            path,
+            id: 'cities',
+            name: `Cities and ZIP codes in ${state.name}`,
+            items: state.cities.map((city) => ({
+              name: city.name,
+              path: `/zip/${city.zipCodes[0]?.code ?? ''}`,
+              description: city.county ? `${city.county} County` : undefined,
+            })),
+          }),
+        ])}
+      />
       <PageHero
         breadcrumbs={[
           { label: 'Locations', href: '/locations' },
@@ -153,7 +234,13 @@ async function StateDetail({
         <SectionHeading
           eyebrow="Local providers"
           title={`Providers serving ${state.name}`}
-          description="Based on the statewide coverage each provider reports. Neighborhood availability can still vary, so confirm with your ZIP and the provider."
+          description={
+            <span data-speakable>
+              Based on the statewide coverage each provider reports. Neighborhood
+              availability can still vary, so confirm with your ZIP and the
+              provider.
+            </span>
+          }
           action={{ label: 'Compare all providers', href: '/providers' }}
         />
 

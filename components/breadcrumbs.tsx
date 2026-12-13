@@ -38,7 +38,7 @@ export function Breadcrumbs({
         {items.map((item, index) => {
           const isLast = index === items.length - 1
           return (
-            <li key={`${item.label}-${index}`} className="flex items-center gap-1">
+            <li key={`${item.label}-${index}`} className="flex min-w-0 items-center gap-1">
               <ChevronRightIcon className="size-3.5 shrink-0 opacity-60" />
               {item.href && !isLast ? (
                 <Link

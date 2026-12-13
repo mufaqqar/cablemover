@@ -6,7 +6,9 @@ import bcrypt from 'bcryptjs'
 const prisma = new PrismaClient()
 
 type LocState = { code: string; name: string; slug: string; cities: { name: string; slug: string; county?: string; population?: number; zips: { code: string; lat?: number; lon?: number }[] }[] }
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
 type PlanSeed = any
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
 type ProviderSeed = any
 
 async function main() {

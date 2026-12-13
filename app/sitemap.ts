@@ -1,12 +1,16 @@
 import { cacheLife } from 'next/cache'
 import type { MetadataRoute } from 'next'
-import { categoryContent, categoryOrder } from '@/config/site'
+import {
+  absoluteUrl,
+  categoryContent,
+  categoryOrder,
+  siteConfig,
+} from '@/config/site'
 import { getArticles } from '@/lib/articles'
 import { getProviders, getStates } from '@/lib/data'
+import { toProviderSummary } from '@/lib/catalog'
 
-const baseUrl = (
-  process.env.NEXT_PUBLIC_SITE_URL || 'https://cablemover.net'
-).replace(/\/$/, '')
+const baseUrl = siteConfig.url.replace(/\/$/, '')
 
 async function getLastModified() {
   'use cache'
@@ -67,12 +71,14 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     priority: 0.9,
   }))
 
-  const providerRoutes: MetadataRoute.Sitemap = providers.map((provider) => ({
-    url: `${baseUrl}/providers/${provider.slug}`,
-    lastModified,
-    changeFrequency: 'weekly',
-    priority: 0.8,
-  }))
+  const providerRoutes: MetadataRoute.Sitemap = providers
+    .map(toProviderSummary)
+    .map((provider) => ({
+      url: `${baseUrl}/providers/${provider.slug}`,
+      lastModified,
+      changeFrequency: 'weekly' as const,
+      priority: 0.8,
+    }))
 
   const stateRoutes: MetadataRoute.Sitemap = states.map((state) => ({
     url: `${baseUrl}/locations/${state.slug}`,
@@ -89,6 +95,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       lastModified: Number.isNaN(modified.getTime()) ? lastModified : modified,
       changeFrequency: 'monthly',
       priority: 0.7,
+      images: article.image ? [absoluteUrl(article.image)] : undefined,
     }
   })
 

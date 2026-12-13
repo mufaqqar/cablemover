@@ -10,6 +10,7 @@ import {
   TrendingDown,
   Zap,
 } from 'lucide-react'
+import type { Metadata } from 'next'
 import Link from 'next/link'
 import { ArticleCard } from '@/components/article-card'
 import { CategoryCard } from '@/components/category-card'
@@ -29,7 +30,8 @@ import { Testimonials } from '@/components/testimonials'
 import { ButtonLink } from '@/components/ui/button'
 import { ZipSearchForm } from '@/components/zip-search-form'
 import { homeFaqs } from '@/config/faqs'
-import { absoluteUrl, categoryContent, categoryOrder, siteConfig } from '@/config/site'
+import { keywordsFor } from '@/config/keywords'
+import { categoryContent, categoryOrder } from '@/config/site'
 import { getArticles, toArticleSummary } from '@/lib/articles'
 import { getProviders, getStates } from '@/lib/data'
 import {
@@ -42,7 +44,25 @@ import {
   startingPrice,
   toProviderSummary,
 } from '@/lib/catalog'
-import { formatSpeed } from '@/lib/utilities/format'
+import {
+  faqSchema,
+  howToSchema,
+  itemListSchema,
+  schemaGraph,
+  webPageSchema,
+} from '@/lib/seo/schema'
+import { formatCount, formatSpeed } from '@/lib/utilities/format'
+
+export const metadata: Metadata = {
+  title: {
+    absolute:
+      'CableMover — Compare Internet, TV & Home Services by ZIP Code',
+  },
+  description:
+    'Compare internet, TV, home phone, and home security providers by ZIP code. See advertised prices, speeds, fees, and the price after the promo before you choose.',
+  alternates: { canonical: '/' },
+  keywords: keywordsFor('home'),
+}
 
 function lowestPrice(
   providers: Awaited<ReturnType<typeof getProviders>>,
@@ -143,33 +163,63 @@ export default async function HomePage() {
     .sort()
     .slice(0, 24)
 
-  const websiteSchema = {
-    '@context': 'https://schema.org',
-    '@type': 'WebSite',
-    name: siteConfig.name,
-    url: siteConfig.url,
-    description: siteConfig.description,
-    potentialAction: {
-      '@type': 'SearchAction',
-      target: `${siteConfig.url}/search?q={search_term_string}`,
-      'query-input': 'required name=search_term_string',
+  const howItWorks = [
+    {
+      icon: Search,
+      step: '01',
+      title: 'Enter your ZIP',
+      body: 'We map your address to the providers and technologies that serve your area.',
     },
-  }
+    {
+      icon: SlidersHorizontal,
+      step: '02',
+      title: 'Compare the real options',
+      body: 'Filter by speed, price, contract, and the services you need. See the cost after the promo.',
+    },
+    {
+      icon: BadgeCheck,
+      step: '03',
+      title: 'Choose with confidence',
+      body: 'Go straight to the provider when you are ready. We never add a fee to your order.',
+    },
+  ]
 
-  const faqSchema = {
-    '@context': 'https://schema.org',
-    '@type': 'FAQPage',
-    mainEntity: homeFaqs.map((faq) => ({
-      '@type': 'Question',
-      name: faq.question,
-      acceptedAnswer: { '@type': 'Answer', text: faq.answer },
-    })),
-  }
+  const homeSchema = schemaGraph([
+    webPageSchema({
+      path: '/',
+      name: 'Compare internet, TV, home phone & home security by ZIP code',
+      description:
+        'CableMover helps US households compare internet, TV, home phone, and home security providers by ZIP code, including advertised prices and the price after the promo.',
+      keywords: keywordsFor('home'),
+      speakable: ['h1', '#quick-answer'],
+    }),
+    faqSchema('/', homeFaqs),
+    itemListSchema({
+      path: '/',
+      name: 'Top internet, TV, and home service providers',
+      description:
+        'A starting list of providers ranked by service breadth, coverage, and plan variety.',
+      items: featured.map((provider) => ({
+        name: provider.name,
+        path: `/providers/${provider.slug}`,
+        description: provider.shortDescription,
+      })),
+    }),
+    howToSchema({
+      path: '/',
+      name: 'How to compare internet and home services by ZIP code',
+      description:
+        'Find the providers that serve your new address, compare the real monthly cost, and choose a plan in three steps.',
+      steps: howItWorks.map((item) => ({
+        name: item.title,
+        text: item.body,
+      })),
+    }),
+  ])
 
   return (
     <>
-      <StructuredData data={websiteSchema} />
-      <StructuredData data={faqSchema} />
+      <StructuredData data={homeSchema} />
 
       {/* Hero */}
       <section className="relative isolate overflow-hidden bg-ink-950 pb-16 pt-10 text-white sm:pb-20 sm:pt-14 lg:pb-24 lg:pt-16">
@@ -288,6 +338,78 @@ export default async function HomePage() {
             <div className="min-w-0 flex-1">
               <ProviderMarquee providers={summaries} />
             </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Quick answer — written for featured snippets and answer engines */}
+      <section className="border-b border-ink-200/70 bg-white">
+        <div className="mx-auto w-full max-w-7xl px-4 py-12 sm:px-6 lg:px-8 lg:py-14">
+          <div className="grid gap-8 lg:grid-cols-[1.15fr_0.85fr] lg:items-start">
+            <div>
+              <p className="text-xs font-semibold uppercase tracking-[0.2em] text-brand-700">
+                The short answer
+              </p>
+              <h2 className="mt-2 text-2xl font-semibold tracking-tight text-ink-950 sm:text-3xl">
+                Internet and home services, compared by ZIP code.
+              </h2>
+              <p
+                id="quick-answer"
+                className="mt-3 max-w-2xl text-base leading-7 text-ink-700"
+              >
+                CableMover is a free US comparison service for internet, TV, home
+                phone, and home security. Enter a ZIP code to see the providers
+                that report coverage in your area, advertised starting prices,
+                speeds, equipment fees, contract terms, and the price after any
+                promotional period.
+              </p>
+              <p className="mt-3 max-w-2xl text-sm leading-6 text-ink-600">
+                Every listing links back to the provider so you can confirm the
+                final offer at your exact street address. CableMover may earn a
+                commission from some links, but it never changes the price you
+                pay or the order providers appear in.
+              </p>
+            </div>
+
+            <dl className="grid grid-cols-2 gap-3">
+              {[
+                {
+                  label: 'Coverage',
+                  value: `${states.length} states`,
+                  detail: `${formatCount(cityCount)} cities, ${formatCount(zipCount)} ZIPs`,
+                },
+                {
+                  label: 'Providers',
+                  value: `${providers.length} tracked`,
+                  detail: 'Internet, TV, phone, security',
+                },
+                {
+                  label: 'Price basis',
+                  value: 'Advertised + after promo',
+                  detail: 'Fees and contract terms noted',
+                },
+                {
+                  label: 'Cost to use',
+                  value: 'Free',
+                  detail: 'No account required',
+                },
+              ].map((fact) => (
+                <div
+                  key={fact.label}
+                  className="rounded-2xl border border-ink-200/80 bg-sand-50 p-4"
+                >
+                  <dt className="text-[10px] font-bold uppercase tracking-[0.14em] text-ink-500">
+                    {fact.label}
+                  </dt>
+                  <dd className="mt-1 text-sm font-semibold text-ink-950">
+                    {fact.value}
+                  </dd>
+                  <dd className="mt-0.5 text-xs leading-5 text-ink-500">
+                    {fact.detail}
+                  </dd>
+                </div>
+              ))}
+            </dl>
           </div>
         </div>
       </section>
@@ -539,26 +661,7 @@ export default async function HomePage() {
               className="absolute left-[16%] right-[16%] top-10 hidden border-t-2 border-dashed border-ink-200 md:block"
               aria-hidden="true"
             />
-            {[
-              {
-                icon: Search,
-                step: '01',
-                title: 'Enter your ZIP',
-                body: 'We map your address to the providers and technologies that serve your area.',
-              },
-              {
-                icon: SlidersHorizontal,
-                step: '02',
-                title: 'Compare the real options',
-                body: 'Filter by speed, price, contract, and the services you need. See the cost after the promo.',
-              },
-              {
-                icon: BadgeCheck,
-                step: '03',
-                title: 'Choose with confidence',
-                body: 'Go straight to the provider when you are ready. We never add a fee to your order.',
-              },
-            ].map((item, index) => (
+            {howItWorks.map((item, index) => (
               <Reveal key={item.step} delay={index * 0.08} className="h-full">
                 <div className="relative flex h-full flex-col rounded-3xl border border-ink-200/80 bg-sand-50 p-6 text-center shadow-sm sm:p-8">
                   <span className="relative z-10 mx-auto grid size-20 place-items-center rounded-full border-4 border-white bg-ink-950 text-brand-300 shadow-card">
@@ -688,19 +791,6 @@ export default async function HomePage() {
           </Link>
         </p>
       </section>
-
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{
-          __html: JSON.stringify({
-            '@context': 'https://schema.org',
-            '@type': 'Organization',
-            name: siteConfig.name,
-            url: absoluteUrl('/'),
-            email: siteConfig.email,
-          }).replace(/</g, '\\u003c'),
-        }}
-      />
     </>
   )
 }

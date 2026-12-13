@@ -12,6 +12,7 @@ import {
   Sparkles,
   Users,
 } from 'lucide-react'
+import type { Metadata } from 'next'
 import Link from 'next/link'
 import { CategoryCard } from '@/components/category-card'
 import { CtaBand } from '@/components/cta-band'
@@ -20,6 +21,7 @@ import { Reveal } from '@/components/reveal'
 import { SectionHeading } from '@/components/section-heading'
 import { StructuredData } from '@/components/structured-data'
 import { ButtonLink } from '@/components/ui/button'
+import { keywordsFor } from '@/config/keywords'
 import { absoluteUrl, categoryOrder, siteConfig } from '@/config/site'
 import { getProviders, getStates } from '@/lib/data'
 import {
@@ -27,18 +29,25 @@ import {
   startingPrice,
   toStateSummary,
 } from '@/lib/catalog'
+import {
+  breadcrumbSchema,
+  schemaGraph,
+  webPageSchema,
+} from '@/lib/seo/schema'
 import { formatCount } from '@/lib/utilities/format'
 
-export const metadata = {
+export const metadata: Metadata = {
   title: 'About CableMover',
   description:
     'CableMover is an independent comparison service for internet, TV, home phone, and home security. Learn how we research plans, rank providers, and make money.',
   alternates: { canonical: '/about' },
+  keywords: keywordsFor('about'),
   openGraph: {
     title: 'About CableMover',
     description:
       'How CableMover researches internet, TV, home phone, and home security plans — and how we stay independent.',
     url: absoluteUrl('/about'),
+    type: 'website',
   },
 }
 
@@ -123,18 +132,23 @@ export default async function AboutPage() {
   return (
     <>
       <StructuredData
-        data={{
-          '@context': 'https://schema.org',
-          '@type': 'AboutPage',
-          name: 'About CableMover',
-          url: absoluteUrl('/about'),
-          description: siteConfig.description,
-          publisher: {
-            '@type': 'Organization',
-            name: siteConfig.name,
-            url: siteConfig.url,
-          },
-        }}
+        data={schemaGraph([
+          webPageSchema({
+            path: '/about',
+            name: 'About CableMover',
+            description: siteConfig.description,
+            type: 'AboutPage',
+            breadcrumb: [
+              { name: 'Home', path: '/' },
+              { name: 'About', path: '/about' },
+            ],
+            keywords: keywordsFor('about'),
+          }),
+          breadcrumbSchema('/about', [
+            { name: 'Home', path: '/' },
+            { name: 'About', path: '/about' },
+          ]),
+        ])}
       />
 
       <PageHero

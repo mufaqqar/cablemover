@@ -1,20 +1,45 @@
 import { ArrowRight, LayoutGrid, Search, SlidersHorizontal } from 'lucide-react'
+import type { Metadata } from 'next'
 import Link from 'next/link'
 import { Suspense } from 'react'
 import { PageHero } from '@/components/page-hero'
 import { ProviderCard } from '@/components/provider-card'
 import { Badge } from '@/components/badge'
+import { StructuredData } from '@/components/structured-data'
 import { ButtonLink } from '@/components/ui/button'
+import { keywordsFor } from '@/config/keywords'
 import { categoryLabels, categoryOrder } from '@/config/site'
 import { getProviders } from '@/lib/data'
 import { toProviderSummary, type ProviderSummary } from '@/lib/catalog'
+import {
+  breadcrumbSchema,
+  itemListSchema,
+  schemaGraph,
+  webPageSchema,
+} from '@/lib/seo/schema'
 import type { ServiceCategory } from '@/lib/sanity/types'
 import { cn } from '@/lib/utilities/cn'
 
-export const metadata = {
-  title: 'Compare internet, TV & home service providers',
-  description:
-    'Browse every provider in the CableMover catalog. Compare coverage, starting prices, top speeds, and the services each provider offers.',
+const title = 'Compare internet, TV & home service providers'
+const description =
+  'Browse every provider in the CableMover catalog. Compare coverage, starting prices, top speeds, and the services each provider offers.'
+
+export const metadata: Metadata = {
+  title,
+  description,
+  alternates: { canonical: '/providers' },
+  keywords: keywordsFor('providers'),
+  openGraph: {
+    title,
+    description,
+    url: '/providers',
+    type: 'website',
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title,
+    description,
+  },
 }
 
 const sortOptions = [
@@ -95,8 +120,10 @@ function ProviderGridSkeleton() {
 
 async function ProviderBrowser({
   searchParams,
+  allProviders,
 }: {
   searchParams: Promise<{ [key: string]: string | string[] | undefined }>
+  allProviders: ProviderSummary[]
 }) {
   const params = await searchParams
   const q = typeof params.q === 'string' ? params.q.trim() : ''
@@ -107,7 +134,6 @@ async function ProviderBrowser({
     : undefined
   const sort = typeof params.sort === 'string' ? params.sort : 'recommended'
 
-  const allProviders = (await getProviders()).map(toProviderSummary)
   const query = q.toLowerCase()
 
   const filtered = allProviders.filter((provider) => {
@@ -130,11 +156,11 @@ async function ProviderBrowser({
     <section className="mx-auto w-full max-w-7xl px-4 py-12 sm:px-6 lg:px-8 lg:py-16">
       <div className="rounded-3xl border border-ink-200/80 bg-white p-4 shadow-sm sm:p-5">
         <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
-          <form action="/providers" className="flex flex-1 items-center gap-2">
+          <form action="/providers" className="flex min-w-0 flex-1 items-center gap-2">
             <label htmlFor="provider-search" className="sr-only">
               Search providers
             </label>
-            <div className="flex h-11 w-full items-center gap-2 rounded-full bg-sand-50 px-4 ring-1 ring-inset ring-ink-200 focus-within:ring-2 focus-within:ring-brand-500">
+            <div className="flex h-11 min-w-0 flex-1 items-center gap-2 rounded-full bg-sand-50 px-4 ring-1 ring-inset ring-ink-200 focus-within:ring-2 focus-within:ring-brand-500">
               <Search className="size-4 shrink-0 text-ink-400" />
               <input
                 id="provider-search"
@@ -264,9 +290,41 @@ async function ProviderBrowser({
   )
 }
 
-export default function ProvidersPage(props: PageProps<'/providers'>) {
+export default async function ProvidersPage(props: PageProps<'/providers'>) {
+  const allProviders = (await getProviders()).map(toProviderSummary)
+  const pagePath = '/providers'
+  const breadcrumb = [
+    { name: 'Home', path: '/' },
+    { name: 'Providers', path: pagePath },
+  ]
+
   return (
     <>
+      <StructuredData
+        data={schemaGraph([
+          webPageSchema({
+            path: pagePath,
+            name: 'Compare internet, TV & home service providers',
+            description:
+              'Browse every provider in the CableMover catalog. Compare coverage, starting prices, top speeds, and the services each provider offers.',
+            type: 'CollectionPage',
+            breadcrumb,
+            keywords: keywordsFor('providers'),
+          }),
+          breadcrumbSchema(pagePath, breadcrumb),
+          itemListSchema({
+            path: pagePath,
+            name: 'Internet, TV, phone, and home security providers',
+            description:
+              'Every provider in the CableMover catalog, ranked by service breadth and coverage.',
+            items: allProviders.map((provider) => ({
+              name: provider.name,
+              path: `/providers/${provider.slug}`,
+              description: provider.shortDescription,
+            })),
+          }),
+        ])}
+      />
       <PageHero
         eyebrow="The full catalog"
         title={
@@ -288,7 +346,10 @@ export default function ProvidersPage(props: PageProps<'/providers'>) {
       </PageHero>
 
       <Suspense fallback={<div className="mx-auto w-full max-w-7xl px-4 py-12 sm:px-6 lg:px-8"><ProviderGridSkeleton /></div>}>
-        <ProviderBrowser searchParams={props.searchParams} />
+        <ProviderBrowser
+          searchParams={props.searchParams}
+          allProviders={allProviders}
+        />
       </Suspense>
     </>
   )

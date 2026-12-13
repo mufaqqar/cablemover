@@ -16,13 +16,14 @@ import { PageHero } from '@/components/page-hero'
 import { PlanCard } from '@/components/plan-card'
 import { ProviderCard } from '@/components/provider-card'
 import { SectionHeading } from '@/components/section-heading'
+import { StructuredData } from '@/components/structured-data'
 import { ButtonLink } from '@/components/ui/button'
 import { ZipSearchForm } from '@/components/zip-search-form'
+import { categoryKeywords } from '@/config/keywords'
 import {
   categoryContent,
   categoryLabels,
   categoryOrder,
-  siteConfig,
 } from '@/config/site'
 import { getProviders } from '@/lib/data'
 import {
@@ -31,6 +32,14 @@ import {
   startingPrice,
   toProviderSummary,
 } from '@/lib/catalog'
+import {
+  breadcrumbSchema,
+  faqSchema,
+  itemListSchema,
+  schemaGraph,
+  serviceSchema,
+  webPageSchema,
+} from '@/lib/seo/schema'
 import { formatPricePerMonth } from '@/lib/utilities/format'
 import type { ServiceCategory } from '@/lib/sanity/types'
 
@@ -93,20 +102,47 @@ export async function CategoryPage({ category }: { category: ServiceCategory }) 
     },
   ]
 
-  const itemListSchema = {
-    '@context': 'https://schema.org',
-    '@type': 'ItemList',
-    name: `${categoryLabels[category]} providers`,
-    itemListElement: summaries.slice(0, 10).map((provider, index) => ({
-      '@type': 'ListItem',
-      position: index + 1,
-      name: provider.name,
-      url: `${siteConfig.url}/providers/${provider.slug}`,
-    })),
-  }
+  const path = `/${content.slug}`
+  const breadcrumbs = [
+    { name: 'Home', path: '/' },
+    { name: categoryLabels[category], path },
+  ]
+
+  const categorySchema = schemaGraph([
+    webPageSchema({
+      path,
+      name: `${categoryLabels[category]} providers by ZIP code`,
+      description: copy.description,
+      type: 'CollectionPage',
+      breadcrumb: breadcrumbs,
+      keywords: categoryKeywords(content.slug),
+      speakable: ['h1', '#category-answer'],
+    }),
+    breadcrumbSchema(path, breadcrumbs),
+    serviceSchema({
+      path,
+      category,
+      name: `${categoryLabels[category]} plans and providers`,
+      description: content.description,
+      lowPrice: cheapest,
+      offerCount: inCategory.length,
+    }),
+    itemListSchema({
+      path,
+      name: `${categoryLabels[category]} providers`,
+      description: content.description,
+      items: summaries.slice(0, 12).map((provider) => ({
+        name: provider.name,
+        path: `/providers/${provider.slug}`,
+        description: provider.shortDescription,
+      })),
+    }),
+    faqSchema(path, faqs),
+  ])
 
   return (
     <>
+      <StructuredData data={categorySchema} />
       <PageHero
         breadcrumbs={[{ label: categoryLabels[category] }]}
         eyebrow={
@@ -227,7 +263,10 @@ export async function CategoryPage({ category }: { category: ServiceCategory }) 
                 </div>
               ))}
             </div>
-            <p className="mt-4 text-xs leading-5 text-ink-500">
+            <p
+              id="category-answer"
+              className="mt-4 text-xs leading-5 text-ink-500"
+            >
               {content.intro}
             </p>
           </div>
@@ -308,13 +347,6 @@ export async function CategoryPage({ category }: { category: ServiceCategory }) 
           title={`Find the best ${categoryLabels[category].toLowerCase()} deal at your address.`}
         />
       </section>
-
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{
-          __html: JSON.stringify(itemListSchema).replace(/</g, '\\u003c'),
-        }}
-      />
     </>
   )
 }

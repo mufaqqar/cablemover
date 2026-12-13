@@ -26,6 +26,13 @@ import {
   getRelatedArticles,
   toArticleSummary,
 } from '@/lib/articles'
+import { seoDescription, seoTitle } from '@/lib/seo/meta'
+import {
+  articleSchema,
+  breadcrumbSchema,
+  schemaGraph,
+  webPageSchema,
+} from '@/lib/seo/schema'
 import { formatDate } from '@/lib/utilities/format'
 import { cn } from '@/lib/utilities/cn'
 
@@ -49,10 +56,12 @@ export async function generateMetadata({
   const image = article.image
     ? [{ url: absoluteUrl(article.image), alt: article.title }]
     : undefined
+  const title = seoTitle(article.title)
+  const description = seoDescription(article.excerpt)
 
   return {
-    title: article.title,
-    description: article.excerpt,
+    title: { absolute: title },
+    description,
     keywords: [
       ...article.categories.map((category) => category.name),
       'moving',
@@ -63,8 +72,8 @@ export async function generateMetadata({
     openGraph: {
       type: 'article',
       url,
-      title: article.title,
-      description: article.excerpt,
+      title,
+      description,
       siteName: siteConfig.name,
       publishedTime: article.date,
       modifiedTime: article.modified,
@@ -74,8 +83,8 @@ export async function generateMetadata({
     },
     twitter: {
       card: 'summary_large_image',
-      title: article.title,
-      description: article.excerpt,
+      title,
+      description,
       images: image?.map((item) => item.url),
     },
   }
@@ -98,69 +107,49 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
   const published = articleDate(article.date)
   const updated = articleDate(article.modified)
   const showUpdated = updated.getTime() - published.getTime() > 86_400_000
-  const url = absoluteUrl(`/blog/${article.slug}`)
+  const path = `/blog/${article.slug}`
 
-  const articleSchema = {
-    '@context': 'https://schema.org',
-    '@type': 'BlogPosting',
-    headline: article.title,
-    description: article.excerpt,
-    image: article.image ? [absoluteUrl(article.image)] : undefined,
-    datePublished: published.toISOString(),
-    dateModified: updated.toISOString(),
-    wordCount: article.wordCount,
-    inLanguage: 'en-US',
-    articleSection: article.category.name,
-    author: {
-      '@type': 'Organization',
-      name: `${siteConfig.name} Editorial Team`,
-      url: siteConfig.url,
-    },
-    publisher: {
-      '@type': 'Organization',
-      name: siteConfig.name,
-      url: siteConfig.url,
-    },
-    mainEntityOfPage: {
-      '@type': 'WebPage',
-      '@id': url,
-    },
-    isPartOf: {
-      '@type': 'Blog',
-      name: `${siteConfig.name} Guides`,
-      url: absoluteUrl('/blog'),
-    },
-  }
-
-  const breadcrumbSchema = {
-    '@context': 'https://schema.org',
-    '@type': 'BreadcrumbList',
-    itemListElement: [
-      {
-        '@type': 'ListItem',
-        position: 1,
-        name: 'Home',
-        item: siteConfig.url,
-      },
-      {
-        '@type': 'ListItem',
-        position: 2,
-        name: 'Guides',
-        item: absoluteUrl('/blog'),
-      },
-      {
-        '@type': 'ListItem',
-        position: 3,
-        name: article.title,
-        item: url,
-      },
-    ],
-  }
+  const breadcrumb = [
+    { name: 'Home', path: '/' },
+    { name: 'Guides', path: '/blog' },
+    { name: article.title, path },
+  ]
 
   return (
     <>
-      <StructuredData data={articleSchema} />
-      <StructuredData data={breadcrumbSchema} />
+      <StructuredData
+        data={schemaGraph([
+          webPageSchema({
+            path,
+            name: article.title,
+            description: article.excerpt,
+            type: 'WebPage',
+            breadcrumb,
+            primaryImage: article.image ? absoluteUrl(article.image) : undefined,
+            datePublished: published.toISOString(),
+            dateModified: updated.toISOString(),
+            keywords: [
+              article.title,
+              ...article.categories.map((category) => category.name),
+              'internet comparison',
+              'moving checklist',
+            ],
+            speakable: ['.article-prose h2', '.article-prose h3', '.article-prose p'],
+          }),
+          breadcrumbSchema(path, breadcrumb),
+          articleSchema({
+            path,
+            headline: article.title,
+            description: article.excerpt,
+            image: article.image ? absoluteUrl(article.image) : undefined,
+            datePublished: published.toISOString(),
+            dateModified: updated.toISOString(),
+            wordCount: article.wordCount,
+            section: article.category.name,
+            authorName: `${siteConfig.name} Editorial Team`,
+          }),
+        ])}
+      />
 
       <section className="relative isolate overflow-hidden bg-ink-950 pb-14 pt-10 text-white sm:pb-16 sm:pt-12">
         <div className="absolute inset-0 bg-grid opacity-60" aria-hidden="true" />

@@ -3,7 +3,10 @@ import { Geist, Geist_Mono } from 'next/font/google'
 import { Suspense } from 'react'
 import { SiteFooter } from '@/components/site-footer'
 import { SiteHeader } from '@/components/site-header'
+import { StructuredData } from '@/components/structured-data'
+import { rootKeywords } from '@/config/keywords'
 import { siteConfig } from '@/config/site'
+import { organizationSchema, schemaGraph, websiteSchema } from '@/lib/seo/schema'
 import './globals.css'
 
 const geistSans = Geist({
@@ -18,28 +21,33 @@ const geistMono = Geist_Mono({
   display: 'swap',
 })
 
+const googleVerification = process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION
+const bingVerification = process.env.NEXT_PUBLIC_BING_SITE_VERIFICATION
+
 export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.url),
   title: {
-    default: `${siteConfig.name} — Compare internet, TV & home services by ZIP`,
+    default: `${siteConfig.name} — Compare Internet, TV & Home Services by ZIP Code`,
     template: `%s | ${siteConfig.name}`,
   },
   description: siteConfig.description,
   applicationName: siteConfig.name,
-  keywords: [
-    'internet providers',
-    'compare internet',
-    'cable internet',
-    'fiber internet',
-    'TV providers',
-    'home phone',
-    'home security',
-    'moving internet',
-    'internet by ZIP code',
+  keywords: rootKeywords,
+  authors: [
+    {
+      name: `${siteConfig.name} Editorial Team`,
+      url: `${siteConfig.url.replace(/\/$/, '')}/about`,
+    },
   ],
-  authors: [{ name: siteConfig.name, url: siteConfig.url }],
   creator: siteConfig.name,
-  alternates: { canonical: '/' },
+  publisher: siteConfig.name,
+  alternates: {
+    types: {
+      'application/rss+xml': [
+        { url: '/blog/rss.xml', title: `${siteConfig.name} guides` },
+      ],
+    },
+  },
   openGraph: {
     type: 'website',
     locale: 'en_US',
@@ -63,11 +71,26 @@ export const metadata: Metadata = {
       follow: true,
       'max-image-preview': 'large',
       'max-snippet': -1,
+      'max-video-preview': -1,
     },
   },
-  icons: {
-    icon: '/favicon.ico',
-    shortcut: '/favicon.ico',
+  manifest: '/manifest.webmanifest',
+  verification:
+    googleVerification || bingVerification
+      ? {
+          google: googleVerification,
+          other: bingVerification
+            ? { 'msvalidate.01': [bingVerification] }
+            : undefined,
+        }
+      : undefined,
+  formatDetection: {
+    telephone: false,
+  },
+  appleWebApp: {
+    capable: true,
+    title: siteConfig.name,
+    statusBarStyle: 'default',
   },
 }
 
@@ -98,6 +121,9 @@ export default function RootLayout({ children }: LayoutProps<'/'>) {
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
       <body className="flex min-h-full flex-col bg-sand-50 text-ink-950">
+        <StructuredData
+          data={schemaGraph([organizationSchema(), websiteSchema()])}
+        />
         <a href="#main" className="skip-link">
           Skip to content
         </a>

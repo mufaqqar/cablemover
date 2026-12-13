@@ -13,7 +13,7 @@ async function getCopyrightYear() {
 
 const exploreLinks = [
   { label: 'All providers', href: '/providers' },
-  { label: 'Guides & articles', href: '/blog' },
+  { label: 'Blog & guides', href: '/blog' },
   { label: 'Browse locations', href: '/locations' },
   { label: 'Search by ZIP', href: '/search' },
   { label: 'About CableMover', href: '/about' },

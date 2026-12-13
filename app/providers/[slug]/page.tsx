@@ -14,7 +14,8 @@ import { ProviderMark } from '@/components/provider-mark'
 import { StructuredData } from '@/components/structured-data'
 import { ButtonLink } from '@/components/ui/button'
 import { ZipSearchForm } from '@/components/zip-search-form'
-import { categoryLabels, categoryOrder, siteConfig } from '@/config/site'
+import { providerKeywords } from '@/config/keywords'
+import { categoryLabels, categoryOrder } from '@/config/site'
 import { getProviderBySlug, getProviderSlugs, getProviders } from '@/lib/data'
 import {
   formatTechnology,
@@ -24,6 +25,16 @@ import {
   startingPrice,
   toProviderSummary,
 } from '@/lib/catalog'
+import { seoDescription, seoTitle } from '@/lib/seo/meta'
+import {
+  breadcrumbSchema,
+  faqSchema,
+  itemListSchema,
+  pageUrl,
+  providerSchema,
+  schemaGraph,
+  webPageSchema,
+} from '@/lib/seo/schema'
 import { formatPricePerMonth, formatSpeed, STATE_NAMES } from '@/lib/utilities/format'
 
 export async function generateStaticParams() {
@@ -41,12 +52,28 @@ export async function generateMetadata(
     return { title: 'Provider not found' }
   }
 
-  return {
-    title: `${provider.name} plans, prices & coverage`,
-    description:
-      provider.shortDescription ??
+  const title = seoTitle(`${provider.name} plans & prices`)
+  const description = seoDescription(
+    provider.shortDescription ??
       `Compare ${provider.name} internet, TV, home phone, and home security plans, prices, speeds, and availability.`,
+  )
+
+  return {
+    title: { absolute: title },
+    description,
     alternates: { canonical: `/providers/${provider.slug}` },
+    keywords: providerKeywords(provider.name),
+    openGraph: {
+      title,
+      description,
+      url: `/providers/${provider.slug}`,
+      type: 'website',
+    },
+    twitter: {
+      card: 'summary_large_image',
+      title,
+      description,
+    },
   }
 }
 
@@ -110,20 +137,45 @@ async function ProviderDetail({
           },
         ]
 
-  const providerSchema = {
-    '@context': 'https://schema.org',
-    '@type': 'Organization',
-    name: provider.name,
-    url: provider.officialWebsite ?? siteConfig.url,
-    description: provider.description ?? provider.shortDescription ?? undefined,
-    areaServed: provider.coverageStates.map((code) => STATE_NAMES[code] ?? code),
-    telephone: provider.supportPhone ?? undefined,
-    sameAs: provider.officialWebsite ? [provider.officialWebsite] : undefined,
-  }
+  const path = `/providers/${provider.slug}`
+  const breadcrumb = [
+    { name: 'Home', path: '/' },
+    { name: 'Providers', path: '/providers' },
+    { name: provider.name, path },
+  ]
+  const pageDescription =
+    provider.shortDescription ??
+    `Compare ${provider.name} internet, TV, home phone, and home security plans, prices, speeds, and availability.`
 
   return (
     <>
-      <StructuredData data={providerSchema} />
+      <StructuredData
+        data={schemaGraph([
+          webPageSchema({
+            path,
+            name: `${provider.name} plans, prices & coverage`,
+            description: pageDescription,
+            type: 'WebPage',
+            about: { '@id': `${pageUrl(path)}#organization` },
+            breadcrumb,
+            keywords: providerKeywords(provider.name),
+            speakable: ['[data-speakable]'],
+          }),
+          breadcrumbSchema(path, breadcrumb),
+          providerSchema(provider),
+          faqSchema(path, faqs),
+          itemListSchema({
+            path,
+            name: `${provider.name} plans`,
+            description: `Plans and advertised prices from ${provider.name}.`,
+            items: provider.plans.map((plan) => ({
+              name: plan.name,
+              path,
+              description: plan.description ?? undefined,
+            })),
+          }),
+        ])}
+      />
 
       <PageHero
         breadcrumbs={[{ label: 'Providers', href: '/providers' }, { label: provider.name }]}
@@ -207,7 +259,7 @@ async function ProviderDetail({
       </PageHero>
 
       <section className="mx-auto w-full max-w-7xl px-4 py-12 sm:px-6 lg:px-8 lg:py-16">
-        <div className="grid gap-8 lg:grid-cols-[minmax(0,1fr)_340px]">
+        <div className="grid grid-cols-1 gap-8 lg:grid-cols-[minmax(0,1fr)_340px]">
           <div className="min-w-0">
             <div className="flex flex-wrap items-center justify-between gap-4">
               <div>
@@ -217,7 +269,7 @@ async function ProviderDetail({
                 >
                   {provider.name} plans
                 </h2>
-                <p className="mt-1 text-sm text-ink-500">
+                <p className="mt-1 text-sm text-ink-500" data-speakable>
                   Compare advertised prices, speeds, and contract terms.
                 </p>
               </div>
@@ -367,7 +419,7 @@ async function ProviderDetail({
             <Disclaimer className="mt-8" />
           </div>
 
-          <aside className="space-y-4 lg:sticky lg:top-32 lg:self-start">
+          <aside className="min-w-0 space-y-4 lg:sticky lg:top-32 lg:self-start">
             <div className="rounded-3xl bg-ink-950 p-5 text-white sm:p-6">
               <p className="text-sm font-semibold">Check your address</p>
               <p className="mt-1 text-xs leading-5 text-ink-300">
