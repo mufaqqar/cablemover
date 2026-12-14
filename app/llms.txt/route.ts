@@ -45,6 +45,13 @@ ${categories}
 - [About and methodology](${baseUrl}/about): how plans are researched and ranked, plus the affiliate disclosure.
 - [Privacy policy](${baseUrl}/privacy): data handling, cookies, and analytics.
 
+## Popular guides
+
+- [How Much Internet Speed Do You Really Need in 2026?](${baseUrl}/blog/how-much-internet-speed-do-i-need-2026): Practical speed recommendations by household size and activity.
+- [How to Switch Internet Providers When You Move](${baseUrl}/blog/how-to-switch-internet-providers-when-moving): Step-by-step checklist for moving your internet service.
+- [Cheap Internet Options in 2026](${baseUrl}/blog/cheap-internet-options-how-to-lower-your-bill-2026): Ways to lower your internet bill without losing reliable service.
+- [Fiber vs. Cable vs. 5G Home Internet](${baseUrl}/blog/fiber-vs-cable-vs-5g-home-internet): How the main US home internet technologies compare.
+
 ## Coverage snapshot
 
 - ${providers.length} providers tracked
