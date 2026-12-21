@@ -51,6 +51,24 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       changeFrequency: 'weekly',
     },
     {
+      url: `${baseUrl}/speed-test`,
+      lastModified,
+      priority: 0.6,
+      changeFrequency: 'monthly',
+    },
+    {
+      url: `${baseUrl}/wifi-coverage-calculator`,
+      lastModified,
+      priority: 0.6,
+      changeFrequency: 'monthly',
+    },
+    {
+      url: `${baseUrl}/data-usage-calculator`,
+      lastModified,
+      priority: 0.6,
+      changeFrequency: 'monthly',
+    },
+    {
       url: `${baseUrl}/about`,
       lastModified,
       priority: 0.4,

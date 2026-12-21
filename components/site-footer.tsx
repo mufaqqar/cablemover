@@ -16,6 +16,9 @@ const exploreLinks = [
   { label: 'Blog & guides', href: '/blog' },
   { label: 'Browse locations', href: '/locations' },
   { label: 'Search by ZIP', href: '/search' },
+  { label: 'Internet speed test', href: '/speed-test' },
+  { label: 'Wi-Fi coverage calculator', href: '/wifi-coverage-calculator' },
+  { label: 'Data usage calculator', href: '/data-usage-calculator' },
   { label: 'About CableMover', href: '/about' },
 ]
 

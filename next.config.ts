@@ -14,6 +14,7 @@ type MigratedArticle = {
 const reservedRootSlugs = new Set([
   "about",
   "api",
+  "data-usage-calculator",
   "blog",
   "favicon.ico",
   "home-phone",
@@ -24,9 +25,11 @@ const reservedRootSlugs = new Set([
   "providers",
   "robots.txt",
   "search",
+  "speed-test",
   "sitemap.xml",
   "studio",
   "tv",
+  "wifi-coverage-calculator",
   "zip",
 ]);
 
