@@ -33,7 +33,7 @@ const path = '/data-usage-calculator'
 export const metadata: Metadata = {
   title: 'Internet Data Usage Calculator',
   description:
-    'Estimate your monthly internet data usage from streaming, gaming, video calls, downloads and the number of people in your household. See where your data goes and whether a capped plan fits.',
+    'Estimate monthly internet data usage from streaming, gaming, video calls and downloads to see whether a capped plan fits your household.',
   alternates: { canonical: path },
   keywords: [
     'internet data usage calculator',

@@ -1,26 +1,21 @@
 import { cacheLife, cacheTag } from 'next/cache'
-import { client } from '@/lib/sanity/client'
-import { locationsQuery } from '@/lib/sanity/queries'
 import type { State } from '@/lib/sanity/types'
-import { getFallbackStates } from './fallback'
+import { getCatalogWithFallback } from '@/lib/wordpress/client'
 
 export async function getStates(): Promise<State[]> {
   'use cache'
   cacheLife('hours')
-  cacheTag('location')
+  cacheTag('location', 'wordpress')
 
-  if (!client) return getFallbackStates()
-
-  const states = await client.fetch<State[]>(locationsQuery)
-  // Keep the site usable against a project that exists but has not been seeded yet.
-  return states.length > 0 ? states : getFallbackStates()
+  const { states } = await getCatalogWithFallback()
+  return states
 }
 
 export async function getStateBySlug(slug: string): Promise<State | null> {
   'use cache'
   cacheLife('hours')
-  cacheTag('location', `state:${slug}`)
+  cacheTag('location', `state:${slug}`, 'wordpress')
 
-  const states = await getStates()
+  const { states } = await getCatalogWithFallback()
   return states.find((state) => state.slug === slug) ?? null
 }

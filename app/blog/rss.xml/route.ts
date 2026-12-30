@@ -12,8 +12,8 @@ function escapeXml(value: string): string {
     .replace(/'/g, '&apos;')
 }
 
-export function GET() {
-  const articles = getArticles()
+export async function GET() {
+  const articles = await getArticles()
   const latest = articles
     .map((article) => articleDate(article.modified))
     .sort((a, b) => b.getTime() - a.getTime())[0]

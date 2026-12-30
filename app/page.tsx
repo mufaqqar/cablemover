@@ -75,10 +75,12 @@ function lowestPrice(
 }
 
 export default async function HomePage() {
-  const [providers, states] = await Promise.all([getProviders(), getStates()])
-  const latestGuides = getArticles()
-    .slice(0, 3)
-    .map(toArticleSummary)
+  const [providers, states, articles] = await Promise.all([
+    getProviders(),
+    getStates(),
+    getArticles(),
+  ])
+  const latestGuides = articles.slice(0, 3).map(toArticleSummary)
 
   const summaries = providers.map(toProviderSummary)
   const featured = featuredProviders(providers, 6).map(toProviderSummary)

@@ -25,6 +25,7 @@ import {
   getArticleSlugs,
   getRelatedArticles,
   toArticleSummary,
+  type Article,
 } from '@/lib/articles'
 import { seoDescription, seoTitle } from '@/lib/seo/meta'
 import {
@@ -40,15 +41,16 @@ type ArticlePageProps = {
   params: Promise<{ slug: string }>
 }
 
-export function generateStaticParams() {
-  return getArticleSlugs().map((slug) => ({ slug }))
+export async function generateStaticParams() {
+  const slugs = await getArticleSlugs()
+  return slugs.map((slug) => ({ slug }))
 }
 
 export async function generateMetadata({
   params,
 }: ArticlePageProps): Promise<Metadata> {
   const { slug } = await params
-  const article = getArticleBySlug(slug)
+  const article = await getArticleBySlug(slug)
 
   if (!article) return {}
 
@@ -90,7 +92,7 @@ export async function generateMetadata({
   }
 }
 
-function buildTableOfContents(article: NonNullable<ReturnType<typeof getArticleBySlug>>) {
+function buildTableOfContents(article: Article) {
   const primary = article.headings.filter((heading) => heading.level <= 3)
   const source = primary.length >= 3 ? primary : article.headings
   return source.slice(0, 14)
@@ -98,11 +100,12 @@ function buildTableOfContents(article: NonNullable<ReturnType<typeof getArticleB
 
 export default async function ArticlePage({ params }: ArticlePageProps) {
   const { slug } = await params
-  const article = getArticleBySlug(slug)
+  const article = await getArticleBySlug(slug)
 
   if (!article) notFound()
 
-  const related = getRelatedArticles(article, 3).map(toArticleSummary)
+  const relatedArticles = await getRelatedArticles(article, 3)
+  const related = relatedArticles.map(toArticleSummary)
   const toc = buildTableOfContents(article)
   const published = articleDate(article.date)
   const updated = articleDate(article.modified)

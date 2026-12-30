@@ -1,0 +1,29 @@
+{
+  "generatedAt": "2026-12-24T13:49:21.272Z",
+  "source": "JSON seed + Sanity project 9ic9th31 / production",
+  "sanityDocuments": 984,
+  "totalPosts": 2745,
+  "postsByType": {
+    "cm_provider": 48,
+    "cm_plan": 102,
+    "cm_state": 51,
+    "cm_city": 149,
+    "cm_zip": 207,
+    "cm_coverage": 2014,
+    "cm_affiliate": 48,
+    "cm_price_history": 88,
+    "post": 38
+  },
+  "terms": {
+    "cm_service_category": 4,
+    "cm_technology": 6,
+    "category": 4
+  },
+  "acfFieldGroups": 10,
+  "files": [
+    "export/cablemover-data.json",
+    "export/cablemover-wordpress.xml",
+    "export/acf-field-groups.json",
+    "wordpress/cablemover-core/includes/acf-groups.php"
+  ]
+}

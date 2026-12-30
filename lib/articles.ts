@@ -1,4 +1,6 @@
+import { cacheLife, cacheTag } from 'next/cache'
 import articleData from '@/data/articles.json'
+import { getWpArticles } from '@/lib/wordpress/client'
 
 export type ArticleCategory = {
   name: string
@@ -44,21 +46,32 @@ export type ArticleCategorySummary = ArticleCategory & {
   count: number
 }
 
-export const articles = articleData as Article[]
+const fallbackArticles = (articleData as unknown as Article[]).sort((a, b) =>
+  b.date.localeCompare(a.date),
+)
 
-export function getArticles(): Article[] {
-  return articles
+/** Articles are read from WordPress posts; the local JSON is the migration fallback. */
+export async function getArticles(): Promise<Article[]> {
+  'use cache'
+  cacheLife('hours')
+  cacheTag('wordpress', 'wordpress:articles')
+
+  const wpArticles = await getWpArticles()
+  return wpArticles?.length ? wpArticles : fallbackArticles
 }
 
-export function getArticleBySlug(slug: string): Article | null {
+export async function getArticleBySlug(slug: string): Promise<Article | null> {
+  const articles = await getArticles()
   return articles.find((article) => article.slug === slug) ?? null
 }
 
-export function getArticleSlugs(): string[] {
+export async function getArticleSlugs(): Promise<string[]> {
+  const articles = await getArticles()
   return articles.map((article) => article.slug)
 }
 
-export function getArticleCategories(): ArticleCategorySummary[] {
+export async function getArticleCategories(): Promise<ArticleCategorySummary[]> {
+  const articles = await getArticles()
   const counts = new Map<string, ArticleCategorySummary>()
 
   for (const article of articles) {
@@ -77,7 +90,11 @@ export function getArticleCategories(): ArticleCategorySummary[] {
   return [...counts.values()].sort((a, b) => b.count - a.count)
 }
 
-export function getRelatedArticles(article: Article, limit = 3): Article[] {
+export async function getRelatedArticles(
+  article: Article,
+  limit = 3,
+): Promise<Article[]> {
+  const articles = await getArticles()
   const categorySlugs = new Set(
     (article.categories.length > 0 ? article.categories : [article.category]).map(
       (category) => category.slug,

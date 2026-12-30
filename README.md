@@ -2,7 +2,9 @@
 
 Compare internet, TV, home phone, and home security providers by location.
 
-The content and persistence layer is **Sanity.io**. Prisma and PostgreSQL have been removed.
+The content and persistence layer is **WordPress** (ACF Pro + WPGraphQL + WPGraphQL for ACF + the bundled `CableMover Core` plugin). Sanity is the legacy export source; Prisma and PostgreSQL have been removed.
+
+See [docs/WORDPRESS-MIGRATION.md](docs/WORDPRESS-MIGRATION.md) for the full migration, CPT/taxonomy/ACF setup, and go-live checklist.
 
 ## Data model
 
@@ -23,7 +25,15 @@ The JSON arrays in `data/` are the seed source and the local fallback:
 
 ## Environment
 
-Copy `.env.example` to `.env` and fill in your Sanity project values:
+Copy `.env.example` to `.env`. The frontend reads WordPress GraphQL:
+
+```bash
+WORLDPRESS_API="https://your-site.hostingersite.com/graphql"
+# Optional when /graphql requires auth:
+WORDPRESS_API_TOKEN=""
+```
+
+Sanity variables are only used by `npm run export:wp` to merge the legacy dataset:
 
 ```bash
 NEXT_PUBLIC_SANITY_PROJECT_ID="your-project-id"
@@ -67,10 +77,10 @@ Optional admin bootstrap: set `ADMIN_BOOTSTRAP_EMAIL` and `ADMIN_BOOTSTRAP_PASSW
 
 ## How data is read
 
-- `lib/sanity/client.ts` creates the server-only read client (using `SANITY_API_TOKEN` when present, so private datasets work).
-- `lib/sanity/queries.ts` contains GROQ queries.
-- `lib/data/providers.ts`, `lib/data/locations.ts`, and `lib/data/faqs.ts` expose cached server functions with `use cache` + `cacheLife('hours')`.
-- When no Sanity project is configured, or the configured dataset is still empty, the same functions fall back to the JSON arrays in `data/`.
+- `lib/wordpress/client.ts` queries the WordPress GraphQL endpoint (`cmCatalog`, `cmArticles`), cached with `use cache` + `cacheLife('hours')` + `cacheTag('wordpress', ...)`.
+- `lib/wordpress/schema.ts` is the single source of truth for CPTs, taxonomies, and ACF field keys; `scripts/export-wordpress.ts` generates the export files and PHP ACF registration from it.
+- `lib/wordpress/mappers.ts` converts WordPress data into the same `Provider`, `State`, `Faq`, and `Article` shapes the UI already uses.
+- `lib/data/providers.ts`, `lib/data/locations.ts`, `lib/data/faqs.ts`, and `lib/articles.ts` expose cached server functions. When WordPress is unreachable or empty, they fall back to the JSON arrays in `data/`.
 
 Use these functions from Server Components, Route Handlers, or other server code:
 
@@ -87,7 +97,8 @@ const xfinity = await getProviderBySlug('xfinity')
 | --- | --- |
 | `npm run dev` | Start Next.js (includes Studio at `/studio`) |
 | `npm run build` | Production build |
-| `npm run seed` | Import `data/*.json` into Sanity |
+| `npm run seed` | Import `data/*.json` into Sanity (legacy) |
+| `npm run export:wp` | Export Sanity + JSON data to `export/` and regenerate ACF PHP |
 | `npm run locations` | Regenerate `data/locations.json` |
 | `npm run sanity` | Run the Sanity CLI (`npm run sanity cors add ...`) |
 | `npm run typecheck` | TypeScript check |

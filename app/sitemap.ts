@@ -19,9 +19,10 @@ async function getLastModified() {
 }
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const [providers, states, lastModified] = await Promise.all([
+  const [providers, states, articles, lastModified] = await Promise.all([
     getProviders(),
     getStates(),
+    getArticles(),
     getLastModified(),
   ])
 
@@ -105,7 +106,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     priority: 0.6,
   }))
 
-  const articleRoutes: MetadataRoute.Sitemap = getArticles().map((article) => {
+  const articleRoutes: MetadataRoute.Sitemap = articles.map((article) => {
     const modified = new Date(article.modified)
 
     return {

@@ -55,12 +55,29 @@ function getArticleRedirects() {
   }
 }
 
+const wpGraphqlUrl =
+  process.env.WORDPRESS_API ||
+  process.env.WORLDPRESS_API ||
+  process.env.NEXT_PUBLIC_WORDPRESS_API ||
+  "";
+let wpHostname: string | undefined;
+try {
+  wpHostname = new URL(wpGraphqlUrl).hostname;
+} catch {
+  wpHostname = undefined;
+}
+
 const nextConfig: NextConfig = {
   /* config options here */
   cacheComponents: true,
   partialPrefetching: true,
   images: {
-    remotePatterns: [{ protocol: "https", hostname: "cdn.sanity.io" }],
+    remotePatterns: [
+      { protocol: "https", hostname: "cdn.sanity.io" },
+      ...(wpHostname
+        ? [{ protocol: "https" as const, hostname: wpHostname }]
+        : []),
+    ],
   },
   turbopack: {
     rules: {
@@ -71,7 +88,15 @@ const nextConfig: NextConfig = {
     },
   },
   async redirects() {
-    return getArticleRedirects();
+    return [
+      {
+        source: '/:path*',
+        has: [{ type: 'host', value: 'www.cablemover.net' }],
+        destination: 'https://cablemover.net/:path*',
+        permanent: true,
+      },
+      ...getArticleRedirects(),
+    ];
   },
 };
 
