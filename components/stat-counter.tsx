@@ -1,7 +1,8 @@
 'use client'
 
-import { animate, useInView, useReducedMotion } from 'motion/react'
+import { animate, useInView } from 'motion/react'
 import { useEffect, useRef } from 'react'
+import { usePrefersReducedMotion } from '@/components/use-prefers-reduced-motion'
 
 export function StatCounter({
   value,
@@ -16,7 +17,7 @@ export function StatCounter({
 }) {
   const ref = useRef<HTMLSpanElement>(null)
   const inView = useInView(ref, { once: true, amount: 0.6 })
-  const reduceMotion = useReducedMotion()
+  const reduceMotion = usePrefersReducedMotion()
 
   useEffect(() => {
     const node = ref.current

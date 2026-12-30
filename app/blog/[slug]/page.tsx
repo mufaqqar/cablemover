@@ -157,11 +157,11 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
       <section className="relative isolate overflow-hidden bg-ink-950 pb-14 pt-10 text-white sm:pb-16 sm:pt-12">
         <div className="absolute inset-0 bg-grid opacity-60" aria-hidden="true" />
         <div
-          className="absolute -left-24 top-10 size-80 animate-blob rounded-full bg-brand-500/20 blur-3xl"
+          className="absolute -left-24 top-10 size-80 animate-blob rounded-full glow-brand"
           aria-hidden="true"
         />
         <div
-          className="absolute -right-20 bottom-0 size-80 animate-blob rounded-full bg-accent-400/10 blur-3xl [animation-delay:-6s]"
+          className="absolute -right-20 bottom-0 size-80 animate-blob rounded-full glow-accent [animation-delay:-6s]"
           aria-hidden="true"
         />
 

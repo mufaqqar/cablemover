@@ -28,11 +28,11 @@ export function PageHero({
     >
       <div className="absolute inset-0 bg-grid opacity-60" aria-hidden="true" />
       <div
-        className="absolute -left-24 top-10 size-80 animate-blob rounded-full bg-brand-500/25 blur-3xl"
+        className="absolute -left-24 top-10 size-80 animate-blob rounded-full glow-brand"
         aria-hidden="true"
       />
       <div
-        className="absolute -right-20 bottom-0 size-80 animate-blob rounded-full bg-accent-400/15 blur-3xl [animation-delay:-6s]"
+        className="absolute -right-20 bottom-0 size-80 animate-blob rounded-full glow-accent [animation-delay:-6s]"
         aria-hidden="true"
       />
 

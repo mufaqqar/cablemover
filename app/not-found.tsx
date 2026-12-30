@@ -36,11 +36,11 @@ export default function NotFound() {
     <section className="relative isolate flex flex-1 items-center overflow-hidden bg-ink-950 py-20 text-white sm:py-28">
       <div className="absolute inset-0 bg-grid opacity-60" aria-hidden="true" />
       <div
-        className="absolute -left-24 top-10 size-80 animate-blob rounded-full bg-brand-500/20 blur-3xl"
+        className="absolute -left-24 top-10 size-80 animate-blob rounded-full glow-brand"
         aria-hidden="true"
       />
       <div
-        className="absolute -right-20 bottom-0 size-80 animate-blob rounded-full bg-accent-400/10 blur-3xl [animation-delay:-6s]"
+        className="absolute -right-20 bottom-0 size-80 animate-blob rounded-full glow-accent [animation-delay:-6s]"
         aria-hidden="true"
       />
 
