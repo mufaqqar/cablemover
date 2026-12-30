@@ -39,9 +39,11 @@ export const metadata: Metadata = {
   },
 }
 
-export default function BlogPage() {
-  const articles = getArticles()
-  const categories = getArticleCategories()
+export default async function BlogPage() {
+  const [articles, categories] = await Promise.all([
+    getArticles(),
+    getArticleCategories(),
+  ])
   const featured = articles[0]
   const summaries = articles.map(toArticleSummary)
 
