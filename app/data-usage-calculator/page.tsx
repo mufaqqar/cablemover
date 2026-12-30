@@ -362,7 +362,6 @@ export default function DataUsageCalculatorPage() {
           </div>
         </div>
       </section>
-
       <CtaBand
         eyebrow="Ready to pick a plan?"
         title="Find a plan that fits your real month."

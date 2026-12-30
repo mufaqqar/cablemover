@@ -2,10 +2,18 @@
 
 export { categoryOrder } from '@/lib/catalog'
 
+// Always use the non-www canonical domain for metadataBase, canonicals,
+// sitemap, robots.txt, OG URLs, and JSON-LD — even if an env var has www.
+const rawSiteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://cablemover.net'
+const canonicalSiteUrl = rawSiteUrl.replace(
+  /^https?:\/\/www\.cablemover\.net\/?$/i,
+  'https://cablemover.net',
+)
+
 export const siteConfig = {
   name: 'CableMover',
   domain: 'cablemover.net',
-  url: process.env.NEXT_PUBLIC_SITE_URL || 'https://cablemover.net',
+  url: canonicalSiteUrl,
   tagline: 'Find the Best Internet, TV, Phone & Home Security Deals in Your Area.',
   description:
     'CableMover helps US households compare internet, TV, home phone, and home security providers by ZIP code. Explore plans, pricing, and availability in your area.',
