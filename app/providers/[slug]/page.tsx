@@ -53,9 +53,30 @@ export async function generateMetadata(
   }
 
   const title = seoTitle(`${provider.name} plans & prices`)
+  const categoryList = [
+    ...new Set(provider.categories.map((c) => categoryLabels[c.toUpperCase()] ?? c)),
+  ]
+  const categories =
+    categoryList.length > 2
+      ? `${categoryList.slice(0, -1).join(', ')} & ${categoryList.at(-1)}`
+      : categoryList.join(' and ')
+  const price = startingPrice(provider)
+  const highlights = [
+    categories ? `${categories} plans` : null,
+    price !== null ? `from $${price}/mo` : null,
+    provider.coverageStates.length > 0
+      ? `coverage in ${provider.coverageStates.length} states`
+      : null,
+  ]
+    .filter(Boolean)
+    .join(', ')
+  const summary = provider.shortDescription?.trim()
+  const base = summary
+    ? `${provider.name}: ${summary.replace(/\.$/, '')}.`
+    : `Compare ${provider.name} plans, prices, speeds, and availability.`
+  const extra = highlights ? ` Compare ${highlights} on CableMover.` : ''
   const description = seoDescription(
-    provider.shortDescription ??
-      `Compare ${provider.name} internet, TV, home phone, and home security plans, prices, speeds, and availability.`,
+    base.length + extra.length <= 160 ? `${base}${extra}` : base,
   )
 
   return {

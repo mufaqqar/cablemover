@@ -33,7 +33,7 @@ const path = '/speed-test'
 export const metadata: Metadata = {
   title: 'Internet Speed Test',
   description:
-    'Test your download and upload speed, ping, jitter and ping under load in about 25 seconds. Watch each test draw live, then compare your result with the FCC broadband benchmark and our 300 Mbps minimum.',
+    'Test download and upload speed, ping, and jitter in about 25 seconds, then compare your result with the FCC broadband benchmark.',
   alternates: { canonical: path },
   keywords: [
     'internet speed test',

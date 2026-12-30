@@ -88,7 +88,15 @@ const nextConfig: NextConfig = {
     },
   },
   async redirects() {
-    return getArticleRedirects();
+    return [
+      {
+        source: '/:path*',
+        has: [{ type: 'host', value: 'www.cablemover.net' }],
+        destination: 'https://cablemover.net/:path*',
+        permanent: true,
+      },
+      ...getArticleRedirects(),
+    ];
   },
 };
 

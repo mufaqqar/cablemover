@@ -52,12 +52,12 @@ async function main() {
     faqs?: unknown[]
   }
   const providerCount = data.providers?.length ?? 0
-  const planCount = (data.providers ?? []).reduce(
+  const planCount = (data.providers ?? []).reduce<number>(
     (total, item) => total + ((item as { plans?: unknown[] }).plans?.length ?? 0),
     0,
   )
   const stateCount = data.states?.length ?? 0
-  const cityCount = (data.states ?? []).reduce(
+  const cityCount = (data.states ?? []).reduce<number>(
     (total, item) => total + ((item as { cities?: unknown[] }).cities?.length ?? 0),
     0,
   )
