@@ -120,7 +120,7 @@ wp cm import wp-content/uploads/cablemover-data.json
 
 ## 5. Verify WPGraphQL
 
-Open `https://prosperous-lightpink-peafowl-98.hostingersite.com/graphql` and run:
+Open `https://api.cablemover.net/graphql` and run:
 
 ```graphql
 query Health {
@@ -173,7 +173,7 @@ If `WPGraphQL for ACF` is active but `acfFields` does not appear yet, go to `WPG
 Your `.env` already contains:
 
 ```bash
-WORLDPRESS_API="https://prosperous-lightpink-peafowl-98.hostingersite.com/graphql"
+WORLDPRESS_API="https://api.cablemover.net/graphql"
 ```
 
 The app accepts both `WORLDPRESS_API` (your current spelling) and the canonical `WORDPRESS_API` / `NEXT_PUBLIC_WORDPRESS_API`. Optional extras:

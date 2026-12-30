@@ -3,12 +3,16 @@
 export { categoryOrder } from '@/lib/catalog'
 
 // Always use the non-www canonical domain for metadataBase, canonicals,
-// sitemap, robots.txt, OG URLs, and JSON-LD — even if an env var has www.
+// sitemap, robots.txt, OG URLs, and JSON-LD — even if an env var has www
+// or still points at localhost in a production deployment.
 const rawSiteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://cablemover.net'
-const canonicalSiteUrl = rawSiteUrl.replace(
-  /^https?:\/\/www\.cablemover\.net\/?$/i,
-  'https://cablemover.net',
-)
+const canonicalSiteUrl =
+  process.env.NODE_ENV === 'production'
+    ? 'https://cablemover.net'
+    : rawSiteUrl.replace(
+        /^https?:\/\/www\.cablemover\.net\/?$/i,
+        'https://cablemover.net',
+      )
 
 export const siteConfig = {
   name: 'CableMover',
