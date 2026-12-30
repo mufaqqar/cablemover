@@ -41,7 +41,7 @@ import {
   webPageSchema,
 } from '@/lib/seo/schema'
 import { formatPricePerMonth } from '@/lib/utilities/format'
-import type { ServiceCategory } from '@/lib/sanity/types'
+import type { ServiceCategory } from '@/lib/types'
 
 const icons: Record<ServiceCategory, typeof Wifi> = {
   INTERNET: Wifi,

@@ -3,7 +3,7 @@ import { siteConfig } from '@/config/site'
 
 const baseUrl = siteConfig.url.replace(/\/$/, '')
 
-const disallowedPaths = ['/api/', '/studio', '/search?']
+const disallowedPaths = ['/api/', '/search?']
 
 const aiCrawlers = [
   'GPTBot',

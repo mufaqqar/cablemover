@@ -27,7 +27,6 @@ const reservedRootSlugs = new Set([
   "search",
   "speed-test",
   "sitemap.xml",
-  "studio",
   "tv",
   "wifi-coverage-calculator",
   "zip",
@@ -73,7 +72,6 @@ const nextConfig: NextConfig = {
   partialPrefetching: true,
   images: {
     remotePatterns: [
-      { protocol: "https", hostname: "cdn.sanity.io" },
       ...(wpHostname
         ? [{ protocol: "https" as const, hostname: wpHostname }]
         : []),

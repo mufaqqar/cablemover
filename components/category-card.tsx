@@ -3,7 +3,7 @@ import Link from 'next/link'
 import { categoryContent } from '@/config/site'
 import { formatPricePerMonth } from '@/lib/utilities/format'
 import { cn } from '@/lib/utilities/cn'
-import type { ServiceCategory } from '@/lib/sanity/types'
+import type { ServiceCategory } from '@/lib/types'
 
 const styles: Record<
   ServiceCategory,

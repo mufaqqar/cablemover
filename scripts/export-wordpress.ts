@@ -1,5 +1,5 @@
 /**
- * Export all CableMover content (Sanity live dataset + JSON seed + articles)
+ * Export all CableMover content (JSON seed + articles)
  * into WordPress-importable files.
  *
  * Run with: npm run export:wp
@@ -11,7 +11,6 @@
  *   export/export-report.json            Counts and source diagnostics
  *   wordpress/cablemover-core/includes/acf-groups.php  PHP ACF registration
  */
-import { createClient } from '@sanity/client'
 import { loadEnvFile } from 'node:process'
 import fs from 'node:fs'
 import path from 'node:path'
@@ -99,20 +98,7 @@ const asBool = (value: unknown): boolean => value === true
 const asString = (value: unknown): string | null =>
   typeof value === 'string' && value.length > 0 ? value : null
 
-/** Merge Sanity document fields over JSON seed fields, ignoring undefined/null blanks. */
-function mergeDefined(base: Entity, override: Entity): Entity {
-  const out: Entity = { ...base }
-  for (const [key, value] of Object.entries(override)) {
-    if (value === undefined || value === '_id' || value === '_type' || value === '_rev' || value === '_createdAt' || value === '_updatedAt') {
-      continue
-    }
-    if (value === null && out[key] !== undefined && out[key] !== null) continue
-    out[key] = value
-  }
-  return out
-}
-
-/** Build baseline entities from the JSON seed files (which are a superset of the initial Sanity seed). */
+/** Build normalized entities from the JSON seed files. */
 function buildFromJson() {
   const entities: Record<string, Map<string, Entity>> = {
     cm_provider: new Map(),
@@ -256,185 +242,6 @@ function buildFromJson() {
   }
 
   return entities
-}
-
-const SANITY_TYPES = [
-  'provider',
-  'plan',
-  'state',
-  'city',
-  'zipCode',
-  'providerCoverage',
-  'affiliateLink',
-  'faq',
-  'priceHistory',
-]
-
-async function fetchSanityDocuments(): Promise<{ docs: Entity[]; source: string } | null> {
-  const projectId = process.env.NEXT_PUBLIC_SANITY_PROJECT_ID
-  const dataset = process.env.NEXT_PUBLIC_SANITY_DATASET ?? 'production'
-  const apiVersion = process.env.NEXT_PUBLIC_SANITY_API_VERSION ?? '2026-03-01'
-  const token = process.env.SANITY_API_TOKEN
-  if (!projectId || !token) return null
-
-  const client = createClient({ projectId, dataset, apiVersion, token, useCdn: false })
-  try {
-    const docs = await client.fetch<Entity[]>(
-      '*[_type in $types]',
-      { types: SANITY_TYPES },
-    )
-    return { docs, source: `Sanity project ${projectId} / ${dataset}` }
-  } catch (error) {
-    console.warn('Could not read live Sanity dataset; continuing with local JSON.', error)
-    return null
-  }
-}
-
-/** Merge live Sanity documents over the JSON baseline. Sanity edits always win. */
-function mergeSanity(entities: Record<string, Map<string, Entity>>, docs: Entity[]) {
-  const idToSlug = new Map<string, string>()
-  const byType = new Map<string, Entity[]>()
-  for (const doc of docs) {
-    const list = byType.get(String(doc._type)) ?? []
-    list.push(doc)
-    byType.set(String(doc._type), list)
-  }
-
-  const docSlug = (doc: Entity, fallback = ''): string => {
-    const raw = doc.slug
-    if (typeof raw === 'string') return raw
-    if (raw && typeof raw === 'object' && typeof (raw as Entity).current === 'string') {
-      return String((raw as Entity).current)
-    }
-    return fallback
-  }
-
-  const resolveSlug = (ref: unknown): string | null => {
-    const id =
-      typeof ref === 'string'
-        ? ref
-        : ref && typeof ref === 'object' && typeof (ref as Entity)._ref === 'string'
-          ? String((ref as Entity)._ref)
-          : null
-    if (!id) return null
-    const fallback = id.replace(/^(provider|plan|state|city|zip|coverage|affiliate|price|faq)-/, '')
-    if (id.startsWith('state-')) return stateCodeToSlug(fallback)
-    return idToSlug.get(id) ?? fallback
-  }
-
-  for (const state of byType.get('state') ?? []) {
-    const slug = docSlug(state, String(state.code ?? '').toLowerCase())
-    if (slug) idToSlug.set(String(state._id), slug)
-  }
-  for (const city of byType.get('city') ?? []) {
-    const slug = docSlug(city)
-    if (slug) idToSlug.set(String(city._id), slug)
-  }
-  for (const zip of byType.get('zipCode') ?? []) {
-    const slug = String(zip.code ?? '')
-    if (slug) idToSlug.set(String(zip._id), slug)
-  }
-  for (const provider of byType.get('provider') ?? []) {
-    const slug = docSlug(provider)
-    if (slug) idToSlug.set(String(provider._id), slug)
-  }
-  for (const plan of byType.get('plan') ?? []) {
-    const slug = docSlug(plan)
-    if (slug) idToSlug.set(String(plan._id), slug)
-  }
-  for (const coverage of byType.get('providerCoverage') ?? []) {
-    const slug = String(coverage._id ?? '').replace(/^coverage-/, '')
-    if (slug) idToSlug.set(String(coverage._id), slug)
-  }
-  for (const affiliate of byType.get('affiliateLink') ?? []) {
-    const slug = String(affiliate._id ?? '').replace(/^affiliate-/, '')
-    if (slug) idToSlug.set(String(affiliate._id), slug)
-  }
-  for (const price of byType.get('priceHistory') ?? []) {
-    const slug = String(price._id ?? '').replace(/^price-/, '')
-    if (slug) idToSlug.set(String(price._id), slug)
-  }
-
-  const set = (type: string, slug: string, entity: Entity) => {
-    entities[type].set(slug, mergeDefined(entities[type].get(slug) ?? {}, entity))
-  }
-
-  for (const doc of byType.get('state') ?? []) {
-    const slug = docSlug(doc, String(doc.code ?? '').toLowerCase())
-    if (slug) set('cm_state', slug, { ...doc, slug, name: doc.name ?? doc.code })
-  }
-  for (const doc of byType.get('city') ?? []) {
-    const slug = docSlug(doc)
-    if (slug) set('cm_city', slug, {
-      ...doc,
-      slug,
-      stateSlug: resolveSlug(doc.state) ?? entities.cm_city.get(slug)?.stateSlug ?? null,
-    })
-  }
-  for (const doc of byType.get('zipCode') ?? []) {
-    const slug = String(doc.code ?? '')
-    if (slug) set('cm_zip', slug, {
-      ...doc,
-      slug,
-      name: slug,
-      citySlug: resolveSlug(doc.city) ?? entities.cm_zip.get(slug)?.citySlug ?? null,
-      stateSlug: resolveSlug(doc.state) ?? entities.cm_zip.get(slug)?.stateSlug ?? null,
-    })
-  }
-  for (const doc of byType.get('provider') ?? []) {
-    const slug = docSlug(doc)
-    if (slug) set('cm_provider', slug, { ...doc, slug })
-  }
-  for (const doc of byType.get('plan') ?? []) {
-    const slug = docSlug(doc)
-    if (slug) set('cm_plan', slug, {
-      ...doc,
-      slug,
-      providerSlug: resolveSlug(doc.provider) ?? entities.cm_plan.get(slug)?.providerSlug ?? null,
-    })
-  }
-  for (const doc of byType.get('providerCoverage') ?? []) {
-    const slug = String(doc._id ?? '').replace(/^coverage-/, '')
-    if (slug) set('cm_coverage', slug, {
-      ...doc,
-      slug,
-      name: `${entities.cm_provider.get(resolveSlug(doc.provider) ?? '')?.name ?? resolveSlug(doc.provider) ?? 'Provider'} — ${resolveSlug(doc.state)?.toUpperCase() ?? ''}`.trim(),
-      providerSlug: resolveSlug(doc.provider),
-      stateSlug: resolveSlug(doc.state),
-      citySlug: resolveSlug(doc.city),
-      zipSlug: resolveSlug(doc.zipCode),
-    })
-  }
-  for (const doc of byType.get('affiliateLink') ?? []) {
-    const slug = String(doc._id ?? '').replace(/^affiliate-/, '')
-    if (slug) set('cm_affiliate', slug, {
-      ...doc,
-      slug,
-      name: doc.label ?? 'Affiliate link',
-      providerSlug: resolveSlug(doc.provider),
-    })
-  }
-  for (const doc of byType.get('priceHistory') ?? []) {
-    const slug = String(doc._id ?? '').replace(/^price-/, '')
-    if (slug) set('cm_price_history', slug, {
-      ...doc,
-      slug,
-      name: `${slug} price snapshot`,
-      planSlug: resolveSlug(doc.plan),
-      providerSlug: resolveSlug(doc.provider),
-    })
-  }
-  for (const [index, doc] of (byType.get('faq') ?? []).entries()) {
-    const slug = slugify(String(doc.slug ?? doc._id ?? `faq-${index}`))
-    set('cm_faq', slug, {
-      ...doc,
-      slug,
-      name: doc.question ?? `FAQ ${index + 1}`,
-      question: doc.question ?? null,
-      answer: doc.answer ?? null,
-      providerSlug: resolveSlug(doc.provider),
-    })
-  }
 }
 
 /** Convert a normalized entity into a WordPress post with ACF field keys. */
@@ -777,7 +584,7 @@ ${extraMetaXml}
 <channel>
   <title>CableMover WordPress Migration</title>
   <link>${esc(siteUrl)}</link>
-  <description>Full export of Sanity + local dataset into WordPress CPTs, taxonomies, and ACF Pro fields.</description>
+  <description>Full export of CableMover data into WordPress CPTs, taxonomies, and ACF Pro fields.</description>
   <pubDate>${new Date().toUTCString()}</pubDate>
   <language>en-US</language>
   <wp:wxr_version>1.2</wp:wxr_version>
@@ -836,9 +643,7 @@ return ${toPhpLiteral(groups)};
 }
 
 async function main() {
-  const sanity = await fetchSanityDocuments()
   const entities = buildFromJson()
-  if (sanity) mergeSanity(entities, sanity.docs)
 
   const terms: TaxonomyTerms = {
     cm_service_category: Object.fromEntries(SERVICE_CATEGORIES.map((c) => [c.slug, c.name])),
@@ -877,7 +682,7 @@ async function main() {
   const payload: ExportPayload = {
     version: 1,
     generatedAt: new Date().toISOString(),
-    source: sanity ? `JSON seed + ${sanity.source}` : 'JSON seed (Sanity not reachable)',
+    source: 'JSON seed',
     postTypes: POST_TYPES,
     taxonomies: TAXONOMIES,
     terms,
@@ -907,7 +712,6 @@ async function main() {
   const report = {
     generatedAt: payload.generatedAt,
     source: payload.source,
-    sanityDocuments: sanity?.docs.length ?? 0,
     totalPosts: posts.length,
     postsByType: counts,
     terms: Object.fromEntries(

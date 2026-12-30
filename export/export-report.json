@@ -1,7 +1,6 @@
 {
   "generatedAt": "2026-12-24T13:49:21.272Z",
-  "source": "JSON seed + Sanity project 9ic9th31 / production",
-  "sanityDocuments": 984,
+  "source": "JSON seed",
   "totalPosts": 2745,
   "postsByType": {
     "cm_provider": 48,

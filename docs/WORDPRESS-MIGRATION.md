@@ -1,4 +1,4 @@
-# Sanity → WordPress Migration Guide
+# WordPress Migration Guide
 
 WordPress is now the **content source of truth**; the Next.js app stays as the front end and reads from WPGraphQL.
 
@@ -17,7 +17,7 @@ The local JSON files in `data/` remain as a safety fallback while you migrate. O
 npm run export:wp
 ```
 
-The script reads the live Sanity dataset (`NEXT_PUBLIC_SANITY_PROJECT_ID` + `SANITY_API_TOKEN`) **and** the JSON seed files, merges them (Sanity edits win), and writes:
+The script reads the JSON seed files and article data, and writes:
 
 | File | Purpose |
 | --- | --- |
@@ -28,8 +28,6 @@ The script reads the live Sanity dataset (`NEXT_PUBLIC_SANITY_PROJECT_ID` + `SAN
 | `wordpress/cablemover-core/includes/acf-groups.php` | Auto-generated PHP ACF field registration used by the plugin. |
 
 Counts in the current export: 48 providers, 102 plans, 51 states, 149 cities, 207 ZIP codes, 2,014 coverage records, 48 affiliate links, 88 price snapshots, 38 articles.
-
-> **Not migrated:** Sanity `adminUser` (credential hashes) and `affiliateClick` (analytics events). Keep them out of WordPress for security.
 
 ---
 
@@ -54,17 +52,17 @@ The plugin automatically registers **every custom post type, taxonomy, and ACF f
 
 All CPTs are `show_in_graphql = true`, `show_in_rest = true`, `public = false` (no public WordPress URLs that could conflict with your Next.js routes).
 
-| WordPress CPT | GraphQL type | Source in Sanity |
+| WordPress CPT | GraphQL type | Source |
 | --- | --- | --- |
-| `cm_provider` | `CmProvider` / `CmProviders` | `provider` |
-| `cm_plan` | `CmPlan` / `CmPlans` | `plan` |
-| `cm_state` | `CmState` / `CmStates` | `state` |
-| `cm_city` | `CmCity` / `CmCities` | `city` |
-| `cm_zip` | `CmZip` / `CmZips` | `zipCode` |
-| `cm_coverage` | `CmCoverage` / `CmCoverages` | `providerCoverage` |
-| `cm_affiliate` | `CmAffiliate` / `CmAffiliates` | `affiliateLink` |
-| `cm_faq` | `CmFaq` / `CmFaqs` | `faq` |
-| `cm_price_history` | `CmPriceHistory` / `CmPriceHistories` | `priceHistory` |
+| `cm_provider` | `CmProvider` / `CmProviders` | `data/providers.json` |
+| `cm_plan` | `CmPlan` / `CmPlans` | `data/providers.json` |
+| `cm_state` | `CmState` / `CmStates` | `data/locations.json` |
+| `cm_city` | `CmCity` / `CmCities` | `data/locations.json` |
+| `cm_zip` | `CmZip` / `CmZips` | `data/locations.json` |
+| `cm_coverage` | `CmCoverage` / `CmCoverages` | `data/providers.json` |
+| `cm_affiliate` | `CmAffiliate` / `CmAffiliates` | `data/providers.json` |
+| `cm_faq` | `CmFaq` / `CmFaqs` | `data/faqs.json` / `data/providers.json` |
+| `cm_price_history` | `CmPriceHistory` / `CmPriceHistories` | `data/providers.json` |
 | `post` (built-in) | `Post` / `Posts` | `data/articles.json` |
 
 To create one manually: `WP Admin → Custom Post Types → Add New` (if using a CPT UI plugin), set **Show in GraphQL = Yes**, **GraphQL Single Name** and **GraphQL Plural Name** to the values above, **Show in REST = Yes**, and **Public = No**. Using the bundled plugin avoids doing this nine times.
@@ -210,7 +208,6 @@ The plugin clears its own 6-hour transients whenever a CPT or article is saved. 
 - [ ] Spot-check `/providers/xfinity`, `/locations/alabama`, `/zip/35203`, `/blog`
 - [ ] Images under `public/blog/images/` and `public/logos/` remain deployed with Next.js (media paths are relative URLs)
 - [ ] WP permalinks / front-end are not intended to serve the site — WordPress is headless; keep the Next.js deployment as the public site
-- [ ] Once verified, remove or disable the Sanity Studio route and revoke `SANITY_API_TOKEN`
 
 ---
 

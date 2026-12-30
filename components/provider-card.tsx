@@ -6,7 +6,7 @@ import { categoryLabels } from '@/config/site'
 import type { ProviderSummary } from '@/lib/catalog'
 import { formatPricePerMonth, formatSpeed } from '@/lib/utilities/format'
 import { cn } from '@/lib/utilities/cn'
-import type { ServiceCategory } from '@/lib/sanity/types'
+import type { ServiceCategory } from '@/lib/types'
 
 export function ProviderCard({
   provider,

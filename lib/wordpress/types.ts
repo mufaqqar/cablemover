@@ -4,7 +4,7 @@ import type {
   ServiceCategory,
   State,
   InternetTechnology,
-} from '@/lib/sanity/types'
+} from '@/lib/types'
 
 export type WpPlan = {
   slug?: string | null

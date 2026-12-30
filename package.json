@@ -8,8 +8,6 @@
     "start": "next start",
     "lint": "eslint",
     "typecheck": "tsc --noEmit",
-    "sanity": "sanity",
-    "seed": "tsx scripts/seed-sanity.ts",
     "package:wp": "tsx scripts/package-plugin.ts",
     "deploy:wp": "tsx scripts/deploy-wordpress.ts",
     "export:wp": "tsx scripts/export-wordpress.ts",
@@ -17,19 +15,14 @@
     "locations": "tsx scripts/generate-locations.ts"
   },
   "dependencies": {
-    "@sanity/client": "^8.18.0",
-    "@sanity/image-url": "^2.2.0",
-    "@sanity/vision": "^7.0.0",
+    "clsx": "^2.1.1",
     "jose": "^6.3.1",
     "lucide-react": "^1.91.0",
     "motion": "^15.0.2",
     "next": "16.5.1",
-    "next-sanity": "^13.5.2",
     "react": "19.3.1",
     "react-dom": "19.3.1",
-    "sanity": "^7.0.0",
     "server-only": "^0.0.1",
-    "styled-components": "^6.7.0",
     "tailwind-merge": "^3.7.3"
   },
   "devDependencies": {

@@ -7,7 +7,7 @@ import type {
   Provider,
   ServiceCategory,
   State,
-} from '@/lib/sanity/types'
+} from '@/lib/types'
 import type { Article } from '@/lib/articles'
 import type { WpAffiliateLink, WpArticle, WpCatalog, WpFaq, WpPlan, WpProvider, WpState } from './types'
 

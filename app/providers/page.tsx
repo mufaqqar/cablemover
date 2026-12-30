@@ -17,7 +17,7 @@ import {
   schemaGraph,
   webPageSchema,
 } from '@/lib/seo/schema'
-import type { ServiceCategory } from '@/lib/sanity/types'
+import type { ServiceCategory } from '@/lib/types'
 import { cn } from '@/lib/utilities/cn'
 
 const title = 'Compare internet, TV & home service providers'

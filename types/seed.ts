@@ -1,4 +1,4 @@
-import type { InternetTechnology, Plan, ServiceCategory } from '@/lib/sanity/types'
+import type { InternetTechnology, Plan, ServiceCategory } from '@/lib/types'
 
 export type PlanSeed = {
   name: string

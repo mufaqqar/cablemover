@@ -1,7 +1,7 @@
 {
   "version": 1,
   "generatedAt": "2026-12-24T13:49:21.272Z",
-  "source": "JSON seed + Sanity project 9ic9th31 / production",
+  "source": "JSON seed",
   "postTypes": [
     {
       "name": "cm_provider",

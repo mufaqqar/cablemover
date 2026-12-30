@@ -6,7 +6,7 @@ import type {
   ServiceCategory,
   State,
   ZipCode,
-} from '@/lib/sanity/types'
+} from '@/lib/types'
 import { formatDataCap, formatSpeed } from '@/lib/utilities/format'
 
 export const categoryOrder: ServiceCategory[] = [

@@ -1,5 +1,5 @@
 import { cacheLife, cacheTag } from 'next/cache'
-import type { Provider } from '@/lib/sanity/types'
+import type { Provider } from '@/lib/types'
 import { getCatalogWithFallback } from '@/lib/wordpress/client'
 
 export async function getProviders(): Promise<Provider[]> {

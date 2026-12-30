@@ -9,7 +9,7 @@
 <channel>
   <title>CableMover WordPress Migration</title>
   <link>http://localhost:3000</link>
-  <description>Full export of Sanity + local dataset into WordPress CPTs, taxonomies, and ACF Pro fields.</description>
+  <description>Full export of CableMover data into WordPress CPTs, taxonomies, and ACF Pro fields.</description>
   <pubDate>Thu, 24 Dec 2026 13:49:21 GMT</pubDate>
   <language>en-US</language>
   <wp:wxr_version>1.2</wp:wxr_version>

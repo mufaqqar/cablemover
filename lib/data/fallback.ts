@@ -1,6 +1,6 @@
 import locationsSeed from '@/data/locations.json'
 import providersSeed from '@/data/providers.json'
-import type { Provider, Plan, AffiliateLink, Faq, State } from '@/lib/sanity/types'
+import type { Provider, Plan, AffiliateLink, Faq, State } from '@/lib/types'
 import type { LocationSeed, PlanSeed, ProviderSeed } from '@/types/seed'
 
 function toPlan(providerSlug: string, plan: PlanSeed, index: number): Plan {

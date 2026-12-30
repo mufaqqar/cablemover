@@ -1,6 +1,6 @@
 import { absoluteUrl, categoryLabels, siteConfig } from '@/config/site'
 import { planMonthlyPrice } from '@/lib/catalog'
-import type { Plan, Provider, ServiceCategory } from '@/lib/sanity/types'
+import type { Plan, Provider, ServiceCategory } from '@/lib/types'
 
 export type JsonLd = Record<string, unknown>
 

@@ -1,4 +1,4 @@
-﻿import type { ServiceCategory } from '@/lib/sanity/types'
+﻿﻿import type { ServiceCategory } from '@/lib/types'
 
 export { categoryOrder } from '@/lib/catalog'
 

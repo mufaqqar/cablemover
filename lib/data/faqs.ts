@@ -1,5 +1,5 @@
 import { cacheLife, cacheTag } from 'next/cache'
-import type { Faq } from '@/lib/sanity/types'
+import type { Faq } from '@/lib/types'
 import { getCatalogWithFallback } from '@/lib/wordpress/client'
 
 export async function getFaqs(): Promise<Faq[]> {
