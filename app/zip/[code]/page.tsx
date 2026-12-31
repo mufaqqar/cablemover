@@ -1,7 +1,7 @@
 import { ArrowRight, MapPin, Navigation } from 'lucide-react'
 import type { Metadata } from 'next'
 import Link from 'next/link'
-import { Suspense } from 'react'
+import { notFound } from 'next/navigation'
 import { Badge } from '@/components/badge'
 import { CtaBand } from '@/components/cta-band'
 import { PageHero } from '@/components/page-hero'
@@ -19,7 +19,12 @@ import {
   providersForState,
   toProviderSummary,
 } from '@/lib/catalog'
-import { seoDescription, seoTitle } from '@/lib/seo/meta'
+import {
+  defaultSocialImage,
+  seoDescription,
+  seoTitle,
+  socialImages,
+} from '@/lib/seo/meta'
 import {
   breadcrumbSchema,
   itemListSchema,
@@ -49,9 +54,8 @@ export async function generateMetadata(
 
   if (!match) {
     return {
-      title: `Internet providers in ZIP ${code}`,
-      description: `Compare internet, TV, home phone, and home security providers for ZIP code ${code}.`,
-      robots: { index: false, follow: true },
+      title: 'ZIP code not found',
+      robots: { index: false, follow: false },
     }
   }
 
@@ -75,78 +79,23 @@ export async function generateMetadata(
       title,
       description,
       url: `/zip/${code}`,
+      images: socialImages(),
       type: 'website',
     },
     twitter: {
       card: 'summary_large_image',
       title,
       description,
+    
+      images: [defaultSocialImage],
     },
   }
 }
 
-function ZipSkeleton() {
-  return (
-    <div className="mx-auto w-full max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
-      <div className="h-10 w-1/2 animate-pulse rounded-full bg-ink-200/60" />
-      <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-        {Array.from({ length: 6 }).map((_, index) => (
-          <div key={index} className="h-60 animate-pulse rounded-3xl bg-ink-100" />
-        ))}
-      </div>
-    </div>
-  )
-}
+type ZipMatch = NonNullable<ReturnType<typeof findZip>>
 
-async function ZipDetail({
-  params,
-}: Pick<PageProps<'/zip/[code]'>, 'params'>) {
-  const { code } = await params
-  const [states, providers] = await Promise.all([getStates(), getProviders()])
-  const match = findZip(states, code)
-
-  if (!match) {
-    return (
-      <>
-        <PageHero
-          breadcrumbs={[{ label: 'Search', href: '/search' }, { label: `ZIP ${code}` }]}
-          eyebrow={
-            <>
-              <MapPin className="size-4" />
-              ZIP {code}
-            </>
-          }
-          title={
-            <>
-              We have not mapped ZIP {code}{' '}
-              <span className="text-gradient">yet.</span>
-            </>
-          }
-          description="This ZIP code is not in our current dataset. You can still search by city or state, or check availability directly with providers."
-          side={
-            <div className="rounded-3xl border border-white/10 bg-white/[0.06] p-5 backdrop-blur sm:p-6">
-              <p className="text-sm font-semibold text-white">
-                Try a nearby ZIP or city
-              </p>
-              <div className="mt-4">
-                <ZipSearchForm variant="panel" />
-              </div>
-            </div>
-          }
-        >
-          <div className="flex flex-wrap gap-2">
-            <ButtonLink href="/locations" variant="white" size="md">
-              Browse locations
-            </ButtonLink>
-            <ButtonLink href="/providers" variant="dark" size="md">
-              Compare providers
-            </ButtonLink>
-          </div>
-        </PageHero>
-      </>
-    )
-  }
-
+async function ZipDetail({ code, match }: { code: string; match: ZipMatch }) {
+  const providers = await getProviders()
   const localProviders = providersForState(providers, match.state.code)
   const summaries = localProviders.map(toProviderSummary)
   const plans = plansInCategory(localProviders, 'INTERNET').slice(0, 3)
@@ -391,10 +340,12 @@ async function ZipDetail({
   )
 }
 
-export default function ZipPage(props: PageProps<'/zip/[code]'>) {
-  return (
-    <Suspense fallback={<ZipSkeleton />}>
-      <ZipDetail params={props.params} />
-    </Suspense>
-  )
+export default async function ZipPage(props: PageProps<'/zip/[code]'>) {
+  const { code } = await props.params
+  const states = await getStates()
+  const match = findZip(states, code)
+
+  if (!match) notFound()
+
+  return <ZipDetail code={code} match={match} />
 }

@@ -1,3 +1,4 @@
+import { socialImages } from '@/lib/seo/meta'
 import {
   ArrowRight,
   BadgeCheck,
@@ -37,7 +38,7 @@ import {
 import { formatCount } from '@/lib/utilities/format'
 
 export const metadata: Metadata = {
-  title: 'About CableMover',
+  title: { absolute: 'About CableMover' },
   description:
     'CableMover is an independent comparison service for internet, TV, home phone, and home security. Learn how we research plans, rank providers, and make money.',
   alternates: { canonical: '/about' },
@@ -48,7 +49,9 @@ export const metadata: Metadata = {
       'How CableMover researches internet, TV, home phone, and home security plans — and how we stay independent.',
     url: absoluteUrl('/about'),
     type: 'website',
-  },
+  
+      images: socialImages(),
+    },
 }
 
 const principles = [
@@ -69,8 +72,8 @@ const principles = [
   },
   {
     icon: BadgeCheck,
-    title: 'Fresh data, clear labels',
-    body: 'We show when pricing was last verified and flag anything we could not confirm instead of guessing.',
+    title: 'Clear labels, no guesswork',
+    body: 'We flag prices that still need a check and show the fine print so you can confirm the final offer with the provider.',
   },
 ]
 
@@ -200,7 +203,7 @@ export default async function AboutPage() {
         }
       >
         <div className="flex flex-wrap gap-2">
-          {['No paid rankings', 'Verified pricing dates', 'Plain-English fine print'].map(
+          {['No paid rankings', 'Price-check flags', 'Plain-English fine print'].map(
             (item) => (
               <span
                 key={item}

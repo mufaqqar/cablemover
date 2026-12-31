@@ -28,6 +28,9 @@ export type Article = {
   readingTime: number
   image: string | null
   sourceUrl: string
+  /** Editor-chosen SEO title/description (Yoast), when available. */
+  seoTitle?: string | null
+  seoDescription?: string | null
 }
 
 export type ArticleSummary = Pick<
@@ -46,9 +49,31 @@ export type ArticleCategorySummary = ArticleCategory & {
   count: number
 }
 
-const fallbackArticles = (articleData as unknown as Article[]).sort((a, b) =>
-  b.date.localeCompare(a.date),
-)
+function countArticleWords(content: string): number {
+  const text = content
+    .replace(/<[^>]+>/g, ' ')
+    .replace(/&nbsp;/gi, ' ')
+    .replace(/\s+/g, ' ')
+    .trim()
+  return text ? text.split(' ').length : 0
+}
+
+const fallbackArticles = (articleData as unknown as Article[])
+  .map((article) => {
+    const wordCount =
+      article.wordCount > 0
+        ? article.wordCount
+        : countArticleWords(article.content ?? '')
+    return {
+      ...article,
+      wordCount,
+      readingTime:
+        article.readingTime > 0
+          ? article.readingTime
+          : Math.max(1, Math.round(wordCount / 220)),
+    }
+  })
+  .sort((a, b) => b.date.localeCompare(a.date))
 
 /** Articles are read from WordPress posts; the local JSON is the migration fallback. */
 export async function getArticles(): Promise<Article[]> {

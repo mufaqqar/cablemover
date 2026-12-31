@@ -6,6 +6,7 @@ import { SiteHeader } from '@/components/site-header'
 import { StructuredData } from '@/components/structured-data'
 import { rootKeywords } from '@/config/keywords'
 import { siteConfig } from '@/config/site'
+import { defaultSocialImage } from '@/lib/seo/meta'
 import { organizationSchema, schemaGraph, websiteSchema } from '@/lib/seo/schema'
 import './globals.css'
 
@@ -55,25 +56,19 @@ export const metadata: Metadata = {
     siteName: siteConfig.name,
     title: `${siteConfig.name} — Every connection at your new address, sorted`,
     description: siteConfig.description,
+    images: [{ url: defaultSocialImage, alt: siteConfig.name }],
   },
   twitter: {
     card: 'summary_large_image',
     title: `${siteConfig.name} — Compare internet, TV & home services`,
     description: siteConfig.description,
+    images: [defaultSocialImage],
     site: '@cablemover',
   },
   category: 'technology',
-  robots: {
-    index: true,
-    follow: true,
-    googleBot: {
-      index: true,
-      follow: true,
-      'max-image-preview': 'large',
-      'max-snippet': -1,
-      'max-video-preview': -1,
-    },
-  },
+  // Do not set a global robots directive: Next.js injects `noindex` for
+  // notFound()/404 responses, and a root `index, follow` tag would conflict
+  // with it on 404 pages.
   manifest: '/manifest.webmanifest',
   verification:
     googleVerification || bingVerification

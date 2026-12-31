@@ -27,7 +27,12 @@ import {
   toArticleSummary,
   type Article,
 } from '@/lib/articles'
-import { seoDescription, seoTitle } from '@/lib/seo/meta'
+import {
+  defaultSocialImage,
+  seoDescription,
+  seoTitle,
+  socialImages,
+} from '@/lib/seo/meta'
 import {
   articleSchema,
   breadcrumbSchema,
@@ -55,11 +60,13 @@ export async function generateMetadata({
   if (!article) return {}
 
   const url = absoluteUrl(`/blog/${article.slug}`)
-  const image = article.image
-    ? [{ url: absoluteUrl(article.image), alt: article.title }]
-    : undefined
-  const title = seoTitle(article.title)
-  const description = seoDescription(article.excerpt)
+  const images = socialImages(article.image)
+  const title = article.seoTitle
+    ? article.seoTitle
+    : seoTitle(article.title)
+  const description = article.seoDescription
+    ? seoDescription(article.seoDescription)
+    : seoDescription(article.excerpt)
 
   return {
     title: { absolute: title },
@@ -81,13 +88,13 @@ export async function generateMetadata({
       modifiedTime: article.modified,
       section: article.category.name,
       tags: article.categories.map((category) => category.name),
-      images: image,
+      images,
     },
     twitter: {
       card: 'summary_large_image',
       title,
       description,
-      images: image?.map((item) => item.url),
+      images: images.map((item) => item.url),
     },
   }
 }

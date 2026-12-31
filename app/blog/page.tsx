@@ -1,3 +1,4 @@
+import { socialImages } from '@/lib/seo/meta'
 import { ArrowRight, BookOpen, Clock3, Sparkles } from 'lucide-react'
 import type { Metadata } from 'next'
 import Link from 'next/link'
@@ -36,7 +37,9 @@ export const metadata: Metadata = {
       'Practical guides to internet, TV, home phone, and home security from the CableMover team.',
     url: absoluteUrl('/blog'),
     type: 'website',
-  },
+  
+      images: socialImages(),
+    },
 }
 
 export default async function BlogPage() {

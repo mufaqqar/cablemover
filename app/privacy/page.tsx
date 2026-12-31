@@ -1,3 +1,4 @@
+import { socialImages } from '@/lib/seo/meta'
 import type { ReactNode } from 'react'
 import type { Metadata } from 'next'
 import Link from 'next/link'
@@ -23,7 +24,9 @@ export const metadata: Metadata = {
       'How CableMover handles location searches, analytics, cookies, and affiliate links.',
     url: absoluteUrl('/privacy'),
     type: 'website',
-  },
+  
+      images: socialImages(),
+    },
 }
 
 const lastUpdated = 'December 12, 2026'

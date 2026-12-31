@@ -1,3 +1,4 @@
+import { defaultSocialImage, socialImages } from '@/lib/seo/meta'
 import {
   Download,
   Gamepad2,
@@ -50,13 +51,17 @@ export const metadata: Metadata = {
       'Find out how many gigabytes your household uses each month and which plan fit makes sense.',
     url: absoluteUrl(path),
     type: 'website',
-  },
+  
+      images: socialImages(),
+    },
   twitter: {
     card: 'summary_large_image',
     title: 'Internet Data Usage Calculator | CableMover',
     description:
       'Streaming, gaming, calls, downloads and users — estimate your monthly data in seconds.',
-  },
+  
+      images: [defaultSocialImage],
+    },
 }
 
 const steps = [

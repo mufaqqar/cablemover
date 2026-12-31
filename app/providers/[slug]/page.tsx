@@ -2,7 +2,6 @@ import { ArrowRight, Check, ExternalLink, MapPin, X } from 'lucide-react'
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
-import { Suspense } from 'react'
 import { Badge } from '@/components/badge'
 import { Disclaimer } from '@/components/disclaimer'
 import { FaqAccordion, type FaqItem } from '@/components/faq-accordion'
@@ -25,7 +24,12 @@ import {
   startingPrice,
   toProviderSummary,
 } from '@/lib/catalog'
-import { seoDescription, seoTitle } from '@/lib/seo/meta'
+import {
+  defaultSocialImage,
+  seoDescription,
+  seoTitle,
+  socialImages,
+} from '@/lib/seo/meta'
 import {
   breadcrumbSchema,
   faqSchema,
@@ -49,10 +53,14 @@ export async function generateMetadata(
   const provider = await getProviderBySlug(slug)
 
   if (!provider) {
-    return { title: 'Provider not found' }
+    return {
+      title: 'Provider not found',
+      robots: { index: false, follow: false },
+    }
   }
 
-  const title = seoTitle(`${provider.name} plans & prices`)
+  const price = startingPrice(provider)
+  const title = seoTitle(`${provider.name} Plans & Prices 2026`)
   const categoryList = [
     ...new Set(provider.categories.map((c) => categoryLabels[c.toUpperCase()] ?? c)),
   ]
@@ -60,24 +68,14 @@ export async function generateMetadata(
     categoryList.length > 2
       ? `${categoryList.slice(0, -1).join(', ')} & ${categoryList.at(-1)}`
       : categoryList.join(' and ')
-  const price = startingPrice(provider)
-  const highlights = [
-    categories ? `${categories} plans` : null,
-    price !== null ? `from $${price}/mo` : null,
-    provider.coverageStates.length > 0
-      ? `coverage in ${provider.coverageStates.length} states`
-      : null,
-  ]
-    .filter(Boolean)
-    .join(', ')
-  const summary = provider.shortDescription?.trim()
-  const base = summary
-    ? `${provider.name}: ${summary.replace(/\.$/, '')}.`
-    : `Compare ${provider.name} plans, prices, speeds, and availability.`
-  const extra = highlights ? ` Compare ${highlights} on CableMover.` : ''
-  const description = seoDescription(
-    base.length + extra.length <= 160 ? `${base}${extra}` : base,
-  )
+  const lead =
+    price !== null
+      ? `${provider.name} plans start at ${formatPricePerMonth(price)}.`
+      : `Compare ${provider.name} plans and pricing.`
+  const detail = categories
+    ? ` See ${categories.toLowerCase()} options, speeds, and availability.`
+    : ' See speeds, fees, and availability.'
+  const description = seoDescription(`${lead}${detail}`)
 
   return {
     title: { absolute: title },
@@ -88,40 +86,20 @@ export async function generateMetadata(
       title,
       description,
       url: `/providers/${provider.slug}`,
+      images: socialImages(),
       type: 'website',
     },
     twitter: {
       card: 'summary_large_image',
       title,
       description,
+    
+      images: [defaultSocialImage],
     },
   }
 }
 
-function ProviderDetailSkeleton() {
-  return (
-    <div className="mx-auto w-full max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
-      <div className="h-48 animate-pulse rounded-3xl bg-ink-200/50" />
-      <div className="mt-6 grid gap-4 lg:grid-cols-3">
-        {Array.from({ length: 3 }).map((_, index) => (
-          <div
-            key={index}
-            className="h-64 animate-pulse rounded-3xl bg-ink-100"
-          />
-        ))}
-      </div>
-    </div>
-  )
-}
-
-async function ProviderDetail({
-  params,
-}: Pick<PageProps<'/providers/[slug]'>, 'params'>) {
-  const { slug } = await params
-  const provider = await getProviderBySlug(slug)
-
-  if (!provider) notFound()
-
+async function ProviderDetail({ provider }: { provider: NonNullable<Awaited<ReturnType<typeof getProviderBySlug>>> }) {
   const allProviders = await getProviders()
   const related = allProviders
     .filter(
@@ -150,7 +128,10 @@ async function ProviderDetail({
           },
           {
             question: `How much does ${provider.name} cost per month?`,
-            answer: `Plans in our dataset start at ${formatPricePerMonth(price)}. That figure is an advertised starting price and may not include equipment, installation, taxes, or fees. Check the plan details and confirm the full monthly cost with ${provider.name}.`,
+            answer:
+              price !== null
+                ? `Plans in our dataset start at ${formatPricePerMonth(price)}. That figure is an advertised starting price and may not include equipment, installation, taxes, or fees. Check the plan details and confirm the full monthly cost with ${provider.name}.`
+                : `Pricing varies by plan and location. Advertised prices may not include equipment, installation, taxes, or fees. Check the plan details and confirm the full monthly cost with ${provider.name}.`,
           },
           {
             question: `Does ${provider.name} require a contract?`,
@@ -225,10 +206,10 @@ async function ProviderDetail({
             <dl className="mt-5 grid grid-cols-2 gap-2">
               <div className="rounded-2xl bg-white/5 p-3">
                 <dt className="text-[10px] font-bold uppercase tracking-[0.12em] text-ink-400">
-                  Plans from
+                  {price !== null ? 'Plans from' : 'Pricing'}
                 </dt>
                 <dd className="mt-1 text-lg font-semibold text-white">
-                  {formatPricePerMonth(price)}
+                  {price !== null ? formatPricePerMonth(price) : 'See plans'}
                 </dd>
               </div>
               <div className="rounded-2xl bg-white/5 p-3">
@@ -527,10 +508,11 @@ async function ProviderDetail({
   )
 }
 
-export default function ProviderPage(props: PageProps<'/providers/[slug]'>) {
-  return (
-    <Suspense fallback={<ProviderDetailSkeleton />}>
-      <ProviderDetail params={props.params} />
-    </Suspense>
-  )
+export default async function ProviderPage(props: PageProps<'/providers/[slug]'>) {
+  const { slug } = await props.params
+  const provider = await getProviderBySlug(slug)
+
+  if (!provider) notFound()
+
+  return <ProviderDetail provider={provider} />
 }

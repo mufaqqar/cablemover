@@ -1,3 +1,4 @@
+import { defaultSocialImage, socialImages } from '@/lib/seo/meta'
 import type { Metadata } from 'next'
 import { CategoryPage } from '@/components/category-page'
 import { keywordsFor } from '@/config/keywords'
@@ -16,12 +17,16 @@ export const metadata: Metadata = {
     description,
     url: '/home-security',
     type: 'website',
-  },
+  
+      images: socialImages(),
+    },
   twitter: {
     card: 'summary_large_image',
     title,
     description,
-  },
+  
+      images: [defaultSocialImage],
+    },
 }
 
 export default function HomeSecurityPage() {

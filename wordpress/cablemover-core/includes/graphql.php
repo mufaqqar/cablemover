@@ -934,6 +934,48 @@ function cm_iso_date( $value ) {
 }
 
 /**
+ * Read Yoast SEO title/description for one post from the bulk postmeta map.
+ *
+ * `_yoast_head_json` is Yoast's rendered head payload, so its title and
+ * description already have replacement variables resolved. Falls back to the
+ * raw Yoast postmeta keys when the JSON head is unavailable.
+ *
+ * @param int $post_id Post ID.
+ * @return array{title: string, metaDesc: string, ogTitle: string, ogDescription: string, canonical: string}
+ */
+function cm_get_yoast_seo( $post_id ) {
+	$meta   = cm_get_meta_map_for_post( $post_id );
+	$seo    = array(
+		'title'         => '',
+		'metaDesc'      => '',
+		'ogTitle'       => '',
+		'ogDescription' => '',
+		'canonical'     => '',
+	);
+	$head_raw = isset( $meta['_yoast_head_json'] ) ? $meta['_yoast_head_json'] : '';
+
+	if ( is_string( $head_raw ) && '' !== trim( $head_raw ) ) {
+		$head = json_decode( $head_raw, true );
+		if ( is_array( $head ) ) {
+			$seo['title']         = isset( $head['title'] ) && is_string( $head['title'] ) ? trim( $head['title'] ) : '';
+			$seo['metaDesc']      = isset( $head['description'] ) && is_string( $head['description'] ) ? trim( $head['description'] ) : '';
+			$seo['ogTitle']       = isset( $head['og_title'] ) && is_string( $head['og_title'] ) ? trim( $head['og_title'] ) : '';
+			$seo['ogDescription'] = isset( $head['og_description'] ) && is_string( $head['og_description'] ) ? trim( $head['og_description'] ) : '';
+			$seo['canonical']     = isset( $head['canonical'] ) && is_string( $head['canonical'] ) ? trim( $head['canonical'] ) : '';
+		}
+	}
+
+	if ( '' === $seo['title'] && isset( $meta['_yoast_wpseo_title'] ) && is_string( $meta['_yoast_wpseo_title'] ) ) {
+		$seo['title'] = trim( $meta['_yoast_wpseo_title'] );
+	}
+	if ( '' === $seo['metaDesc'] && isset( $meta['_yoast_wpseo_metadesc'] ) && is_string( $meta['_yoast_wpseo_metadesc'] ) ) {
+		$seo['metaDesc'] = trim( $meta['_yoast_wpseo_metadesc'] );
+	}
+
+	return $seo;
+}
+
+/**
  * Build the normalized articles payload.
  *
  * @return array
@@ -975,6 +1017,7 @@ function cm_build_articles() {
 			'readingTime' => cm_get_post_field( $post->ID, 'post', 'readingTime' ),
 			'image'       => cm_get_post_field( $post->ID, 'post', 'articleImage' ),
 			'sourceUrl'   => cm_get_post_field( $post->ID, 'post', 'sourceUrl' ),
+			'seo'         => cm_get_yoast_seo( $post->ID ),
 		);
 	}
 

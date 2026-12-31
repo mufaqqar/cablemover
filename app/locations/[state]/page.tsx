@@ -19,7 +19,12 @@ import {
   providersForState,
   toProviderSummary,
 } from '@/lib/catalog'
-import { seoDescription, seoTitle } from '@/lib/seo/meta'
+import {
+  defaultSocialImage,
+  seoDescription,
+  seoTitle,
+  socialImages,
+} from '@/lib/seo/meta'
 import {
   breadcrumbSchema,
   itemListSchema,
@@ -62,12 +67,15 @@ export async function generateMetadata(
       title,
       description,
       url: `/locations/${state.slug}`,
+      images: socialImages(),
       type: 'website',
     },
     twitter: {
       card: 'summary_large_image',
       title,
       description,
+    
+      images: [defaultSocialImage],
     },
   }
 }

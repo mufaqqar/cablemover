@@ -26,7 +26,6 @@ import { SavingsCalculator, type CalcPlan } from '@/components/savings-calculato
 import { SectionHeading } from '@/components/section-heading'
 import { StatCounter } from '@/components/stat-counter'
 import { StructuredData } from '@/components/structured-data'
-import { Testimonials } from '@/components/testimonials'
 import { ButtonLink } from '@/components/ui/button'
 import { ZipSearchForm } from '@/components/zip-search-form'
 import { homeFaqs } from '@/config/faqs'
@@ -691,20 +690,6 @@ export default async function HomePage() {
             </ButtonLink>
           </div>
         </div>
-      </section>
-
-      {/* Testimonials */}
-      <section className="mx-auto w-full max-w-7xl px-4 py-20 sm:px-6 lg:px-8 lg:py-24">
-        <Reveal>
-          <SectionHeading
-            eyebrow="Happy movers"
-            title="People who skipped the guesswork."
-            description="Real scenarios from households comparing internet, TV, and home services during a move."
-          />
-        </Reveal>
-        <Reveal delay={0.08} className="mt-10">
-          <Testimonials />
-        </Reveal>
       </section>
 
       {/* Latest guides */}

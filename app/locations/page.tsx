@@ -1,3 +1,4 @@
+import { defaultSocialImage, socialImages } from '@/lib/seo/meta'
 import { ArrowRight, MapPin, Search } from 'lucide-react'
 import type { Metadata } from 'next'
 import Link from 'next/link'
@@ -31,12 +32,16 @@ export const metadata: Metadata = {
     description,
     url: '/locations',
     type: 'website',
-  },
+  
+      images: socialImages(),
+    },
   twitter: {
     card: 'summary_large_image',
     title,
     description,
-  },
+  
+      images: [defaultSocialImage],
+    },
 }
 
 export default async function LocationsPage() {

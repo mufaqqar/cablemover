@@ -1,12 +1,6 @@
 'use client'
 
-import {
-  BadgeCheck,
-  Check,
-  SignalHigh,
-  TrendingDown,
-  Zap,
-} from 'lucide-react'
+import { BadgeCheck, Check, SignalHigh, Zap } from 'lucide-react'
 import { m } from 'motion/react'
 import { MotionFeatures } from '@/components/motion-features'
 import { ProviderMark } from '@/components/provider-mark'
@@ -152,26 +146,28 @@ export function HeroVisual({
             </div>
             <p className="text-[11px] font-medium leading-4 text-ink-500">
               <span className="font-semibold text-ink-950">
-                {providers.length + 11} providers
+                {providers.length} providers
               </span>{' '}
-              compared in your area
+              shown in this comparison
             </p>
           </div>
         </m.div>
 
-        {/* Floating savings card */}
+        {/* Floating price-clarity card */}
         <m.div
           {...float(0)}
           className="absolute -left-4 bottom-6 z-20 hidden items-center gap-3 rounded-2xl border border-white/15 bg-ink-950/95 px-4 py-3 shadow-xl backdrop-blur sm:flex"
         >
           <span className="grid size-9 place-items-center rounded-xl bg-brand-400/15 text-brand-300">
-            <TrendingDown className="size-5" />
+            <BadgeCheck className="size-5" />
           </span>
           <div>
             <p className="text-[10px] font-bold uppercase tracking-[0.14em] text-ink-400">
-              Avg. annual savings
+              Price details
             </p>
-            <p className="text-lg font-semibold text-white">$486</p>
+            <p className="text-sm font-semibold text-white">
+              Promo &amp; post-promo rates
+            </p>
           </div>
         </m.div>
 

@@ -140,6 +140,14 @@ export type WpCatalog = {
   faqs?: WpFaq[]
 }
 
+export type WpYoastSeo = {
+  title?: string | null
+  metaDesc?: string | null
+  ogTitle?: string | null
+  ogDescription?: string | null
+  canonical?: string | null
+}
+
 export type WpArticle = {
   id?: number
   slug: string
@@ -155,6 +163,14 @@ export type WpArticle = {
   readingTime?: number
   image?: string | null
   sourceUrl?: string
+  /** Yoast SEO fields exposed by WPGraphQL (or the cmArticles JSON payload). */
+  seo?: WpYoastSeo | null
+  seoTitle?: string | null
+  seoDescription?: string | null
+  yoastTitle?: string | null
+  yoastDescription?: string | null
+  metaTitle?: string | null
+  metaDescription?: string | null
 }
 
 export type { Faq, Provider, State }

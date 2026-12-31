@@ -87,19 +87,39 @@ export async function CategoryPage({ category }: { category: ServiceCategory }) 
     .filter((value): value is number => value !== null)
   const cheapest = prices.length > 0 ? Math.min(...prices) : null
 
+  const providerCountLabel =
+    inCategory.length > 0
+      ? `${inCategory.length} provider${inCategory.length === 1 ? '' : 's'} in our dataset offer ${categoryLabels[category].toLowerCase()} service`
+      : `Providers in our dataset offer ${categoryLabels[category].toLowerCase()} service`
+  const priceAnswer =
+    cheapest !== null
+      ? `Advertised prices in our dataset start at ${formatPricePerMonth(cheapest)}. The final bill can include equipment, installation, taxes, and fees, and promotional prices may increase after the term. Compare the total monthly cost, not just the headline price.`
+      : `Pricing varies by plan and location. The final bill can include equipment, installation, taxes, and fees, and promotional prices may increase after the term. Enter your ZIP to see available offers, then compare the total monthly cost with the provider.`
+
   const faqs = [
     {
       question: `Which ${categoryLabels[category].toLowerCase()} providers are available near me?`,
-      answer: `Availability depends on your address. ${inCategory.length} providers in our dataset offer ${categoryLabels[category].toLowerCase()} service, and the list changes by ZIP code. Enter your ZIP to narrow it down, then confirm with the provider.`,
+      answer: `Availability depends on your address. ${providerCountLabel}, and the list changes by ZIP code. Enter your ZIP to narrow it down, then confirm with the provider.`,
     },
     {
       question: `How much does ${categoryLabels[category].toLowerCase()} cost per month?`,
-      answer: `Advertised prices in our dataset start at ${formatPricePerMonth(cheapest)}. The final bill can include equipment, installation, taxes, and fees, and promotional prices may increase after the term. Compare the total monthly cost, not just the headline price.`,
+      answer: priceAnswer,
     },
-    {
-      question: `Should I bundle ${categoryLabels[category].toLowerCase()} with internet?`,
-      answer: 'Bundling can lower the total, but only when you need both services and the bundle price lasts. Compare the bundle against buying each service separately, and check the price after any promotional period.',
-    },
+    ...(category === 'INTERNET'
+      ? [
+          {
+            question: 'Should I bundle internet with TV or phone?',
+            answer:
+              'Bundling can lower the total, but only when you need both services and the bundle price lasts. Compare the bundle against buying each service separately, and check the price after any promotional period.',
+          },
+        ]
+      : [
+          {
+            question: `Should I bundle ${categoryLabels[category].toLowerCase()} with internet?`,
+            answer:
+              'Bundling can lower the total, but only when you need both services and the bundle price lasts. Compare the bundle against buying each service separately, and check the price after any promotional period.',
+          },
+        ]),
   ]
 
   const path = `/${content.slug}`

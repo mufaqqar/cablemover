@@ -70,10 +70,10 @@ export function ProviderCard({
       <div className="relative mt-auto grid grid-cols-2 gap-2 pt-5">
         <div className="rounded-2xl bg-sand-50 p-3 ring-1 ring-inset ring-ink-100">
           <p className="text-[10px] font-bold uppercase tracking-[0.12em] text-ink-400">
-            From
+            {price !== null ? 'From' : 'Pricing'}
           </p>
           <p className="mt-0.5 text-lg font-semibold text-ink-950">
-            {formatPricePerMonth(price)}
+            {price !== null ? formatPricePerMonth(price) : 'See plans'}
           </p>
         </div>
         <div className="rounded-2xl bg-sand-50 p-3 ring-1 ring-inset ring-ink-100">

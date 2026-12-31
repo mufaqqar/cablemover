@@ -1,3 +1,4 @@
+import { defaultSocialImage, socialImages } from '@/lib/seo/meta'
 import {
   Activity,
   ArrowDownToLine,
@@ -51,13 +52,17 @@ export const metadata: Metadata = {
       'Download, upload, ping, jitter and ping under load — measured live in about 25 seconds and compared with the FCC benchmark.',
     url: absoluteUrl(path),
     type: 'website',
-  },
+  
+      images: socialImages(),
+    },
   twitter: {
     card: 'summary_large_image',
     title: 'Internet Speed Test | CableMover',
     description:
       'See what your connection can handle in about 25 seconds, then compare it with the FCC benchmark and our 300 Mbps minimum.',
-  },
+  
+      images: [defaultSocialImage],
+    },
 }
 
 const steps = [

@@ -1,3 +1,4 @@
+import { defaultSocialImage, socialImages } from '@/lib/seo/meta'
 import {
   Boxes,
   House,
@@ -47,13 +48,17 @@ export const metadata: Metadata = {
       'Find the right number of mesh Wi-Fi nodes from your home size, floors and current router placement.',
     url: absoluteUrl(path),
     type: 'website',
-  },
+  
+      images: socialImages(),
+    },
   twitter: {
     card: 'summary_large_image',
     title: 'Wi-Fi Coverage Calculator | CableMover',
     description:
       'See how much Wi-Fi your home really needs, and where mesh nodes should go.',
-  },
+  
+      images: [defaultSocialImage],
+    },
 }
 
 const steps = [

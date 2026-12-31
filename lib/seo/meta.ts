@@ -1,9 +1,21 @@
-import { siteConfig } from '@/config/site'
+import { absoluteUrl, siteConfig } from '@/config/site'
 
 const brandSuffix = ` | ${siteConfig.name}`
 
-const trailingNoise = /[\s,;:&/|–—-]+$/
-const trailingOpenPunctuation = /["'“”‘’(\[]+$/
+const trailingNoise = /[\s,;:&/|—–-]+$/
+const trailingOpenPunctuation = /["'“‘(~[]+$/
+
+/** Default OG/Twitter card used when a page has no dedicated image. */
+export const defaultSocialImage = absoluteUrl('/opengraph-image')
+
+export function socialImages(image?: string | null) {
+  return [
+    {
+      url: image ? absoluteUrl(image) : defaultSocialImage,
+      alt: `${siteConfig.name} — compare internet, TV, home phone, and home security`,
+    },
+  ]
+}
 
 function cleanText(value: string): string {
   return value.replace(/\s+/g, ' ').trim()
@@ -27,12 +39,13 @@ function truncateAtWord(value: string, max: number): string {
  *
  * The returned string already includes the brand suffix, so use it with
  * `title: { absolute: seoTitle(...) }` to avoid the root layout template
- * appending the brand a second time.
+ * appending the brand a second time. Titles are never cut off with an
+ * ellipsis; long titles drop the brand suffix instead.
  */
 export function seoTitle(
   title: string,
   {
-    max = 60,
+    max = 65,
     brand = brandSuffix,
   }: { max?: number; brand?: string } = {},
 ): string {
@@ -45,14 +58,15 @@ export function seoTitle(
     return `${clean}${suffix}`
   }
 
-  const available = Math.max(12, max - suffix.length - 1)
-  return `${truncateAtWord(clean, available)}…${suffix}`
+  if (clean.length <= max) return clean
+
+  return truncateAtWord(clean, max)
 }
 
 /**
  * Builds a meta/social description that fits the recommended ~160 character
  * range. It prefers a sentence boundary when one is close to the limit, then
- * falls back to a word boundary and adds an ellipsis.
+ * falls back to a word boundary without leaving a truncated word.
  */
 export function seoDescription(description: string, max = 160): string {
   const clean = cleanText(description)
@@ -70,5 +84,5 @@ export function seoDescription(description: string, max = 160): string {
     return clean.slice(0, sentenceEnd + 1)
   }
 
-  return `${truncateAtWord(clean, max - 1)}…`
+  return truncateAtWord(clean, max)
 }

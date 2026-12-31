@@ -89,10 +89,10 @@ export function CategoryCard({
       <div className="relative mt-auto flex items-end justify-between gap-3 pt-6">
         <div>
           <p className="text-[10px] font-bold uppercase tracking-[0.14em] text-ink-400">
-            Plans from
+            {startingPrice !== null ? 'Plans from' : 'Pricing'}
           </p>
           <p className={cn('mt-0.5 text-lg font-semibold', style.accent)}>
-            {formatPricePerMonth(startingPrice)}
+            {startingPrice !== null ? formatPricePerMonth(startingPrice) : 'See plans'}
           </p>
         </div>
         <p className="text-xs font-medium text-ink-500">
